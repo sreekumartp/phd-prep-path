@@ -860,6 +860,23 @@ const RD={
 "11-4":["Knows the test date, venue and mode","Knows every document and ID you need","Has packed the documents and checked the route and timing","Arrives calm and ready, and passes the final mixed test at 75% or more"]
 };
 
+const RLK=[
+["g:Babbie The Practice of Social Research human inquiry and science","g:Dooley Social Research Methods introduction"],
+["g:Hammersley objectivity in social research","https://plato.stanford.edu/entries/popper/"],
+["g:Rubin Babbie Research Methods for Social Work problem formulation measurement","g:Alston Bowles Research for Social Workers planning research"],
+["g:Babbie theory and research conceptualization operationalization measurement","g:Maxim Quantitative Research Methods in the Social Sciences theory hypotheses"],
+["g:Babbie the logic of sampling","g:Grimm Statistical Applications for the Behavioral Sciences sampling distributions"],
+["g:Grimm Statistical Applications for the Behavioral Sciences descriptive statistics","https://libguides.library.kent.edu/SPSS/CreateData"],
+["g:Bartholomew Analysis of Multivariate Social Science Data","g:Babbie reading and writing social research"],
+["g:Corey Theory and Practice of Counseling and Psychotherapy","g:marriage and family therapy approaches overview"],
+["g:Barlow Durand Abnormal Psychology an integrative approach","https://ugcnet.nta.ac.in/"],
+["s:Goode 1960 \"A theory of role strain\" American Sociological Review","https://www.simplypsychology.org/self-efficacy.html"],
+["https://claude.ai/artifact/TGbwL59Az8ZeC6ES48ssgs","g:site:amrita.edu Amritapuri psychology faculty publications"],
+["https://ugcnet.nta.ac.in/","#mock"]];
+const rlHref=(i,n)=>{const v=RLK[i]&&RLK[i][n];if(!v)return ["https://www.google.com/search?q="+encodeURIComponent(W[i].read[n]),"Google search"];
+ if(v.startsWith("g:"))return ["https://www.google.com/search?q="+encodeURIComponent(v.slice(2)),"Google search"];
+ if(v.startsWith("s:"))return ["https://scholar.google.com/scholar?q="+encodeURIComponent(v.slice(2)),"Google Scholar search"];
+ return [v,""]};
 const KEY="amrita-phd-path-v1";
 const RN=["","I","K","S","S"],RL=["Not started","Information","Knowledge","Skill","Success"],RC=["","var(--r1)","var(--r2)","var(--r3)","var(--r4)"];
 let st={done:{},rung:{},best:null,open:0,start:null};
@@ -917,8 +934,8 @@ function renderWeeks(){
   const n=Math.min(10,Q.filter(q=>+q.k.split("-")[0]===i).length);
   return `<details class="wkc" id="wk${i}" ${st.open===i?"open":""}>
   <summary><span class="wn">${i+1}</span><span class="wt"><h3>${esc(w.t)}</h3><small>${esc(w.unit)}</small></span><span class="wp" id="wp${i}"></span></summary>
-  <div class="wb"><div><h4>Topics, sources and practice</h4>${w.topics.map((t,j)=>`<div class="tp" id="tp${i}-${j}"><span class="tn">${esc(t.t)}</span><div class="rungs" role="group" aria-label="Rung for ${esc(t.t)}">${[1,2,3,4].map(r=>`<button data-k="${i}-${j}" data-r="${r}" title="${RL[r]}: ${esc(RD[i+"-"+j][r-1])}" aria-label="${RL[r]}">${RN[r]}</button>`).join("")}</div><div class="tx"><details class="rdw"><summary>What I · K · S · S means for this topic</summary>${rdList(i+"-"+j)}</details><div class="lk">${t.l.map(k=>`<a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])}</a>`).join("")}</div><button class="tt" data-tt="${i}-${j}">Test this topic · ${tqN(i+"-"+j)} questions</button><details class="pr"><summary>Practice</summary><p>${esc(t.p)}</p><details class="ma"><summary>Show model answer</summary><p>${esc(t.a)}</p></details></details><div class="tq" id="tq${i}-${j}" hidden></div></div></div>`).join("")}</div>
-  <div><h4>Read</h4><ul>${w.read.map(r=>`<li>${esc(r)}</li>`).join("")}</ul><div class="task"><h4 style="margin-top:0">Do (builds Skill)</h4>${esc(w.task)}</div>
+  <div class="wb"><div><h4>Topics, sources and practice</h4>${w.topics.map((t,j)=>`<div class="tp" id="tp${i}-${j}"><span class="tn">${esc(t.t)}</span><div class="rungs" role="group" aria-label="Rung for ${esc(t.t)}">${[1,2,3,4].map(r=>`<button data-k="${i}-${j}" data-r="${r}" title="${RL[r]}: ${esc(RD[i+"-"+j][r-1])}" aria-label="${RL[r]}">${RN[r]}</button>`).join("")}</div><div class="tx"><details class="rdw" open><summary>What I · K · S · S means for this topic</summary>${rdList(i+"-"+j)}</details><div class="lk">${t.l.map(k=>`<a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])}</a>`).join("")}</div><button class="tt" data-tt="${i}-${j}">Test this topic · ${tqN(i+"-"+j)} questions</button><details class="pr"><summary>Practice</summary><p>${esc(t.p)}</p><details class="ma"><summary>Show model answer</summary><p>${esc(t.a)}</p></details></details><div class="tq" id="tq${i}-${j}" hidden></div></div></div>`).join("")}</div>
+  <div><h4>Read</h4><ul class="rdlinks">${w.read.map((r,n)=>{const [u,s]=rlHref(i,n);return `<li><a href="${u}"${u[0]==="#"?"":' target="_blank" rel="noopener"'}>${esc(r)}</a>${s?` <span class="tag">· ${s}</span>`:""}</li>`}).join("")}</ul><div class="task"><h4 style="margin-top:0">Do (builds Skill)</h4>${esc(w.task)}</div>
   ${n?`<button class="primary" data-quiz="${i}">Check yourself (${n} questions)</button>`:`<p class="tag">Each topic above has its own test. Use them, then the timed mock below.</p>`}</div></div>
   <div class="quiz" id="qz${i}" hidden></div></details>`}).join("");
  W.forEach((_,i)=>updWeek(i));
