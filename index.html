@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhD entrance prep path</title>
-<meta name="claude:search" content="An interactive twelve-week study path, with free reading links and practice questions for every topic, for a PhD entrance test in social and behavioural sciences, built on the K.I.S.S. ladder: each topic moves up from Information to Knowledge, Skill and Success. It has a goal plan that says whether you are on track, a funnel of topics on each rung, week cards with readings, tasks and self-check quizzes, and a timed mock test. It looks like a plum-coloured study planner with a row of week steps. Also a revision tracker, mastery ladder, exam syllabus checklist.">
+<meta name="claude:search" content="An interactive twelve-week study path with a clickable prerequisite learning map, free reading links and practice questions for every topic, for a PhD entrance test in social and behavioural sciences, built on the K.I.S.S. ladder: each topic moves up from Information to Knowledge, Skill and Success. It has a goal plan that says whether you are on track, a funnel of topics on each rung, week cards with readings, tasks and self-check quizzes, and a timed mock test. It looks like a plum-coloured study planner. Also a revision tracker, mastery ladder, exam syllabus checklist.">
 <meta name="theme-color" content="#3b1a4f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -93,6 +93,72 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
   <nav class="path" id="path" aria-label="Weeks"></nav>
  </div>
 </header>
+
+<style>
+.mapsec{padding-top:clamp(24px,3vw,40px)}
+.maphead{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;margin-bottom:12px}
+.maphead h2{font-size:clamp(26px,3.5vw,36px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--soft)}
+.chip i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.ctl{display:flex;flex-wrap:wrap;gap:6px}
+.ctl button{min-height:40px;padding:6px 12px;font-size:14px}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:16px;align-items:start}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.mapwrap{position:relative;overflow:auto;height:min(70vh,640px);border:1px solid var(--line);border-radius:14px;background:light-dark(#fbf8fc,#160d1d);touch-action:pan-x pan-y;cursor:grab}
+.mapwrap.drag{cursor:grabbing;user-select:none}
+.msz{position:relative}
+.minner{position:absolute;left:0;top:0;transform-origin:0 0}
+.minner svg{position:absolute;left:0;top:0;overflow:visible}
+.minner path{fill:none;stroke:light-dark(#cbbfd4,#4a3958);stroke-width:1.2}
+.minner path.hi{stroke:var(--acc);stroke-width:2.2}
+.minner path.dim{opacity:.18}
+.lvh{position:absolute;top:8px;font:600 12px/1 Inter,sans-serif;color:var(--soft)}
+.nd{position:absolute;width:180px;height:52px;padding:6px 8px 6px 10px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 8px;align-items:center;text-align:left;border-radius:10px;border:1px solid var(--line);border-left:5px solid;background:var(--bg);font-size:12.5px;line-height:1.2;min-height:0;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.nd .nb{grid-row:1/3;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font:700 12px/1 Inter,sans-serif;color:#fff;background:var(--line)}
+.nd .nt{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-weight:500}
+.nd.dim{opacity:.28}
+.nd.hi{border-color:var(--acc);border-left-color:inherit}
+.nd.sel{box-shadow:0 0 0 3px var(--acc)}
+.nd.next{outline:2px dashed var(--acc);outline-offset:2px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel)}
+.panel h3{font-size:19px;margin:2px 0 4px}
+.panel .meta{font-size:13.5px;color:var(--soft);margin-bottom:10px}
+.panel .rungs{margin:6px 0 12px}
+.panel h4{font-size:13.5px;color:var(--soft);margin:12px 0 6px;font-weight:600}
+.rel{display:flex;flex-wrap:wrap;gap:6px}
+.rel button{min-height:34px;padding:4px 10px;font-size:13px;text-align:left}
+.panel .lk{display:flex;flex-direction:column;gap:6px}
+.panel .lk a{color:light-dark(#6b2f8c,#d6a8f0);text-underline-offset:3px;font-size:14.5px}
+.panel details{margin-top:8px}
+.panel summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+.panel .ans{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 12px}
+</style>
+<section class="band mapsec" aria-labelledby="mapH">
+ <div class="wrap">
+  <div class="maphead">
+   <div>
+    <h2 id="mapH">Learning map</h2>
+    <p class="tag" style="margin:6px 0 0">Topics flow left to right; each line means "is a prerequisite for". Tap a topic to trace what it builds on or what it unlocks. Drag to pan.</p>
+   </div>
+   <div class="ctl" role="group" aria-label="Map controls">
+    <button id="mPre" aria-pressed="true">Builds on</button><button id="mPost" aria-pressed="false">Unlocks</button>
+    <button id="mClear">Clear</button><button id="zOut" aria-label="Zoom out">−</button><button id="zIn" aria-label="Zoom in">+</button><button id="zFit">Fit</button>
+   </div>
+  </div>
+  <div class="chips" style="margin-bottom:12px">
+   <span class="chip"><i style="background:#5b6cff"></i>Research methodology</span>
+   <span class="chip"><i style="background:#e0a100"></i>Psychology subject</span>
+   <span class="chip"><i style="background:#1f9e8f"></i>Interview and revision</span>
+   <span class="chip"><i style="outline:2px dashed var(--acc);background:none"></i>Next up</span>
+  </div>
+  <div class="mapgrid">
+   <div class="mapwrap" id="mapWrap"><div class="msz" id="mSz"><div class="minner" id="mIn"><svg id="mSvg" aria-hidden="true"></svg></div></div></div>
+   <aside class="panel" id="mPanel" aria-live="polite"></aside>
+  </div>
+ </div>
+</section>
 
 <style>
 .fun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
@@ -489,7 +555,66 @@ function updWeek(i){
  W[i].topics.forEach((_,j)=>{const k=i+"-"+j,r=R(k);document.querySelectorAll(`[data-k="${k}"]`).forEach(b=>{const on=+b.dataset.r===r;b.classList.toggle("on",on);b.style.background=on?RC[r]:"";b.setAttribute("aria-pressed",on)})});
  $("wp"+i).textContent=`${learned(i)}/${W[i].topics.length} at K+`;
 }
-const refresh=()=>{renderGoal();renderPath();renderFunnel()};
+
+const E=[["0-0","0-1"],["0-0","0-2"],["0-0","0-3"],["0-0","0-4"],["0-0","1-0"],["1-0","1-1"],["1-0","1-2"],["0-3","1-1"],["0-3","1-3"],["1-2","1-3"],["1-2","3-5"],["0-4","2-0"],["0-2","2-0"],["2-0","2-1"],["2-1","2-2"],["2-2","2-3"],["2-2","2-4"],["2-2","3-1"],["2-2","3-2"],["2-2","3-0"],["2-4","3-4"],["1-1","3-3"],["3-3","3-4"],["3-3","3-5"],["3-1","3-6"],["2-3","3-6"],["2-3","8-3"],["2-1","4-0"],["4-0","4-1"],["4-1","4-2"],["4-1","4-3"],["4-1","4-4"],["4-1","4-5"],["2-2","5-0"],["5-0","5-2"],["3-1","5-3"],["5-3","5-1"],["5-3","5-4"],["5-4","5-5"],["5-5","6-0"],["2-4","6-0"],["4-2","6-0"],["6-0","6-1"],["6-0","6-2"],["5-3","6-1"],["6-1","6-3"],["6-2","6-3"],["6-2","6-4"],["3-6","6-4"],["6-1","6-5"],["6-2","6-5"],["7-0","7-4"],["7-1","7-4"],["7-2","7-4"],["7-3","7-4"],["8-0","8-1"],["8-1","8-2"],["8-3","8-4"],["8-0","8-4"],["9-0","9-1"],["9-2","9-1"],["9-1","9-4"],["9-3","9-4"],["2-1","10-0"],["3-2","10-0"],["9-1","10-0"],["9-3","10-0"],["10-0","10-1"],["4-2","10-1"],["6-1","10-1"],["10-4","10-2"],["10-0","10-2"],["10-0","10-3"],["6-5","11-0"],["7-4","11-0"],["8-4","11-0"],["9-4","11-0"],["11-0","11-1"],["11-0","11-2"],["11-0","11-3"],["11-1","11-4"],["10-1","11-4"]];
+const PRE={},POST={};E.forEach(([a,b])=>{(PRE[b]=PRE[b]||[]).push(a);(POST[a]=POST[a]||[]).push(b)});
+const LV={};const lv=k=>LV[k]!=null?LV[k]:(LV[k]=PRE[k]?1+Math.max(...PRE[k].map(lv)):0);all.forEach(x=>lv(x.k));
+const NL=Math.max(...Object.values(LV))+1,NW=180,NH=52,GX=70,GY=14,TOP=34;
+const COLS=Array.from({length:NL},(_,c)=>all.filter(x=>LV[x.k]===c));
+const MR=Math.max(...COLS.map(c=>c.length));
+const MW=NL*(NW+GX)+16,MH=TOP+MR*(NH+GY)+16;
+const POS={};COLS.forEach((c,ci)=>{const y0=TOP+(MR-c.length)*(NH+GY)/2;c.forEach((x,r)=>POS[x.k]={x:16+ci*(NW+GX),y:y0+r*(NH+GY)})});
+const dom=i=>W[i].u[0]==="U"?"#5b6cff":W[i].u[0]==="S"?"#e0a100":"#1f9e8f";
+const tk=k=>all.find(x=>x.k===k);
+let sel=null,mode="pre",zoom=1;
+function closure(k,m){const g=m==="pre"?PRE:POST,s=new Set([k]),st=[k];while(st.length){const n=st.pop();(g[n]||[]).forEach(p=>{if(!s.has(p)){s.add(p);st.push(p)}})}return s}
+function drawMap(){
+ const mi=$("mIn");mi.style.width=MW+"px";mi.style.height=MH+"px";
+ const sv=$("mSvg");sv.setAttribute("width",MW);sv.setAttribute("height",MH);
+ sv.innerHTML=E.map(([a,b])=>{const p=POS[a],q=POS[b],x1=p.x+NW,y1=p.y+NH/2,x2=q.x,y2=q.y+NH/2;return `<path data-e="${a}|${b}" d="M${x1} ${y1}C${x1+GX/2} ${y1},${x2-GX/2} ${y2},${x2} ${y2}"/>`}).join("");
+ mi.insertAdjacentHTML("beforeend",COLS.map((c,ci)=>`<span class="lvh" style="left:${16+ci*(NW+GX)}px">Step ${ci+1}</span>`).join("")+all.map(x=>`<button class="nd" data-n="${x.k}" style="left:${POS[x.k].x}px;top:${POS[x.k].y}px;border-left-color:${dom(x.i)}" aria-label="${esc(x.t)}, week ${x.i+1}"><span class="nb"></span><span class="nt">${esc(x.t)}</span></button>`).join(""));
+ setZoom(innerWidth<700?.8:1);
+}
+function setZoom(z){zoom=Math.max(.35,Math.min(1.4,z));$("mIn").style.transform=`scale(${zoom})`;$("mSz").style.width=MW*zoom+"px";$("mSz").style.height=MH*zoom+"px"}
+function mapBadges(){
+ const nx=all.find(x=>R(x.k)<2);
+ document.querySelectorAll(".nd").forEach(b=>{const k=b.dataset.n,r=R(k),nb=b.firstElementChild;nb.textContent=r?RN[r]:"";nb.style.background=r?RC[r]:"";b.classList.toggle("next",!!nx&&nx.k===k)});
+}
+function mapSelect(k,scroll){
+ sel=k;const s=k?closure(k,mode):null;
+ document.querySelectorAll(".nd").forEach(b=>{const n=b.dataset.n;b.classList.toggle("sel",n===k);b.classList.toggle("hi",!!s&&s.has(n)&&n!==k);b.classList.toggle("dim",!!s&&!s.has(n))});
+ document.querySelectorAll("#mSvg path").forEach(p=>{const [a,b]=p.dataset.e.split("|"),on=!!s&&s.has(a)&&s.has(b);p.classList.toggle("hi",on);p.classList.toggle("dim",!!s&&!on)});
+ renderPanel();
+ if(k&&scroll){const w=$("mapWrap"),p=POS[k];w.scrollTo({left:Math.max(0,p.x*zoom-w.clientWidth/2+NW*zoom/2),top:Math.max(0,p.y*zoom-w.clientHeight/2),behavior:"smooth"})}
+}
+function renderPanel(){
+ const P=$("mPanel");
+ if(!sel){P.innerHTML=`<h3>Pick a topic</h3><p class="tag">Tap any topic on the map to see what it builds on, what it unlocks, where to read about it and a practice question. The dashed outline marks your next topic.</p>`;return}
+ const x=tk(sel),t=W[x.i].topics[x.j],rel=a=>(a||[]).map(k=>`<button data-sel="${k}">${esc(tk(k).t)}</button>`).join("")||`<span class="tag">None</span>`;
+ const n=closure(sel,"pre").size-1;
+ P.innerHTML=`<div class="meta">Week ${x.i+1} · ${esc(W[x.i].unit)} · step ${LV[sel]+1}</div><h3>${esc(x.t)}</h3>
+ <div class="rungs" role="group" aria-label="Your rung">${[1,2,3,4].map(r=>`<button data-k="${sel}" data-r="${r}" title="${RL[r]}" aria-label="${RL[r]}">${RN[r]}</button>`).join("")}</div>
+ <p class="tag" style="margin:0">${n?`Builds on ${n} earlier topic${n>1?"s":""}.`:"A starting point: no prerequisites."}</p>
+ <h4>Builds on directly</h4><div class="rel">${rel(PRE[sel])}</div>
+ <h4>Unlocks directly</h4><div class="rel">${rel(POST[sel])}</div>
+ <h4>Learn it</h4><div class="lk">${t.l.map(k=>`<a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])}</a>`).join("")}</div>
+ <details><summary>Practice</summary><p>${esc(t.p)}</p><details class="ans"><summary>Show model answer</summary><p>${esc(t.a)}</p></details></details>
+ <p style="margin:12px 0 0"><button data-go="${sel}">Open in week ${x.i+1}</button></p>`;
+ updWeek(x.i);
+}
+$("mapWrap").addEventListener("click",e=>{const b=e.target.closest(".nd");if(b){mapSelect(b.dataset.n===sel?null:b.dataset.n,false);return}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sel]");if(b)mapSelect(b.dataset.sel,true)});
+$("mPre").onclick=()=>{mode="pre";$("mPre").setAttribute("aria-pressed","true");$("mPost").setAttribute("aria-pressed","false");mapSelect(sel)};
+$("mPost").onclick=()=>{mode="post";$("mPost").setAttribute("aria-pressed","true");$("mPre").setAttribute("aria-pressed","false");mapSelect(sel)};
+$("mClear").onclick=()=>mapSelect(null);
+$("zIn").onclick=()=>setZoom(zoom+.15);$("zOut").onclick=()=>setZoom(zoom-.15);
+$("zFit").onclick=()=>{const w=$("mapWrap");setZoom(Math.min((w.clientWidth-8)/MW,(w.clientHeight-8)/MH))};
+{let d=null;const w=$("mapWrap");
+ w.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.target.closest("button"))return;d={x:e.clientX,y:e.clientY,l:w.scrollLeft,t:w.scrollTop};w.classList.add("drag")});
+ addEventListener("pointermove",e=>{if(!d)return;w.scrollLeft=d.l-(e.clientX-d.x);w.scrollTop=d.t-(e.clientY-d.y)});
+ addEventListener("pointerup",()=>{d=null;w.classList.remove("drag")});}
+
+const refresh=()=>{renderGoal();renderPath();renderFunnel();mapBadges();if(sel)renderPanel()};
 const setR=(k,r)=>{st.rung[k]=r;delete st.done[k];save();updWeek(+k.split("-")[0]);refresh()};
 
 function quiz(box,qs,onEnd){
@@ -548,7 +673,7 @@ function startMock(){
 $("startMock").onclick=startMock;
 
 addEventListener("claude:export",e=>e.detail.setRows("#weeks",all.map(x=>({Week:String(x.i+1),Area:W[x.i].unit,Topic:x.t,Sources:W[x.i].topics[x.j].l.map(k=>L[k][0]+" "+L[k][1]).join("; "),Practice:W[x.i].topics[x.j].p,"Model answer":W[x.i].topics[x.j].a,Rung:RL[R(x.k)]}))));
-renderWeeks();refresh();
+renderWeeks();drawMap();refresh();mapSelect(null);{const nx=all.find(x=>R(x.k)<2);if(nx){const w=$("mapWrap"),q=POS[nx.k];w.scrollLeft=Math.max(0,q.x*zoom-24);w.scrollTop=Math.max(0,q.y*zoom-w.clientHeight/3)}}
 }
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
