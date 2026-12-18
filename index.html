@@ -445,7 +445,7 @@ function weekNow(){const [y,m,d]=st.start.split("-").map(Number);const s=new Dat
 
 function renderGoal(){
  const wk=weekNow(),done=all.filter(x=>R(x.k)>=2).length;
- const plan=W.slice(0,wk-1).reduce((n,w)=>n+w.topics.length,0)+Math.round(W[wk-1].topics.length/2);
+ const [sy,sm,sd]=st.start.split("-").map(Number),nw=new Date();nw.setHours(0,0,0,0);const dIn=Math.min(7,Math.max(0,Math.floor((nw-new Date(sy,sm-1,sd))/864e5)-(wk-1)*7));const plan=W.slice(0,wk-1).reduce((n,w)=>n+w.topics.length,0)+Math.floor(W[wk-1].topics.length*dIn/7);
  $("gWeek").textContent=`Week ${wk} of 12`;
  const [y,m,d]=st.start.split("-").map(Number);const end=new Date(y,m-1,d+83);
  $("gMeta").textContent=`${done} of ${total} topics at Knowledge or above · finish around ${end.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}`;
