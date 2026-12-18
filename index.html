@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhD entrance prep path</title>
+<meta name="claude:search" content="An interactive twelve-week study path, with free reading links and practice questions for every topic, for a PhD entrance test in social and behavioural sciences, built on the K.I.S.S. ladder: each topic moves up from Information to Knowledge, Skill and Success. It has a goal plan that says whether you are on track, a funnel of topics on each rung, week cards with readings, tasks and self-check quizzes, and a timed mock test. It looks like a plum-coloured study planner with a row of week steps. Also a revision tracker, mastery ladder, exam syllabus checklist.">
+<meta name="theme-color" content="#3b1a4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120a18);--ink:light-dark(#1d1424,#f2ebf6);--soft:light-dark(#5f5468,#b9aec2);--plum:#3b1a4f;--panel:light-dark(#f6f1f8,#1e1327);--line:light-dark(#e4dbe9,#33253f);--acc:#ff5a3c;--ok:light-dark(#1f7a4d,#5fd39a);--bad:light-dark(#b3261e,#ff8a80);--r1:#9b8aa8;--r2:#7d4a9c;--r3:#d9436b;--r4:#ff5a3c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Sans",Inter,sans-serif;line-height:1.1;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input{font:inherit;color:var(--ink)}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 16px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.tag{font-size:13.5px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--plum);color:#fff}
+.hero h1{font-size:clamp(32px,5vw,50px)}
+.hero .sub{color:#e2d4ec;margin:10px 0 22px;max-width:60ch}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.weights{display:flex;height:44px;border-radius:10px;overflow:hidden;font-size:14px;font-weight:600}
+.weights div{display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden}
+.wl{color:#e2d4ec;font-size:14px;margin:6px 0 0}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+@media(max-width:560px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ladder div{background:rgba(255,255,255,.07);border-radius:10px;padding:10px 12px;font-size:13.5px;color:#e2d4ec;line-height:1.35}
+.ladder b{display:flex;gap:8px;align-items:center;color:#fff;font:700 16px/1.2 "Instrument Sans",sans-serif;margin-bottom:4px}
+.lt{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font:700 13px/1 Inter,sans-serif;color:#fff;flex:none}
+.goal{background:#fff;color:#1d1424;border-radius:16px;padding:18px 20px}
+.goal h2{font-size:15px;color:#5f5468;font-weight:600}
+.goal .wk{font:700 34px/1.05 "Instrument Sans",sans-serif;margin:6px 0 2px}
+.goal .meta{font-size:14px;color:#5f5468}
+.flag{border-radius:10px;padding:8px 12px;margin:12px 0;font-size:14px;font-weight:600}
+.flag.behind{background:#ffe6e0;color:#a3260f}.flag.ahead{background:#e2f4ea;color:#1f6b45}
+.next{border-top:1px solid #ece4f0;padding-top:12px;margin-top:4px}
+.next .t{font-weight:600;margin:2px 0 8px}
+.goal label{display:flex;gap:10px;align-items:center;font-size:14px;color:#5f5468;margin-top:12px;flex-wrap:wrap}
+.goal input{font-size:16px;min-height:44px;border:1px solid #d9cfe0;border-radius:10px;padding:6px 10px;color:#1d1424;background:#fff}
+.path{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:24px}
+@media(max-width:860px){.path{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.step{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:10px;padding:8px 6px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:84px}
+.step b{font:700 18px/1 "Instrument Sans",sans-serif}
+.step span{font-size:12.5px;color:#e2d4ec;line-height:1.25}
+.step .m{display:flex;height:5px;border-radius:9px;margin-top:auto;overflow:hidden;background:rgba(255,255,255,.18)}
+.step.now{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div class="split">
+   <div>
+    <h1>PhD entrance prep path</h1>
+    <p class="sub">Twelve weeks for Amrita's Social and Behavioural Sciences entrance test at Amritapuri, on the K.I.S.S. ladder: move every topic up from knowing it exists to owning it in your proposal and interview.</p>
+    <div class="weights" aria-label="Selection weighting">
+     <div style="flex:35;background:var(--acc)">Research methods 35%</div>
+     <div style="flex:35;background:#7d4a9c">Subject 35%</div>
+     <div style="flex:30;background:#24102f">Interview 30%</div>
+    </div>
+    <p class="wl">Written test 70% (half research methodology, half subject), interview 30%, per Amrita's PhD policy. A UGC NET pass waives the written test.</p>
+    <div class="ladder" aria-label="The four rungs">
+     <div><b><span class="lt" style="background:var(--r1)">I</span>Information</b>You know what it is, what it is for and where it sits in the syllabus.</div>
+     <div><b><span class="lt" style="background:var(--r2)">K</span>Knowledge</b>You can teach it without notes and pass its self-check questions.</div>
+     <div><b><span class="lt" style="background:var(--r3)">S</span>Skill</b>You can apply it to a new problem, such as choosing the right test for your own data.</div>
+     <div><b><span class="lt" style="background:var(--r4)">S</span>Success</b>It shows in your work: used correctly in your proposal, defended in the interview, taught to a peer.</div>
+    </div>
+   </div>
+   <aside class="goal" aria-label="My goal">
+    <h2>My goal: entrance test ready in 12 weeks</h2>
+    <div class="wk" id="gWeek">Week 1 of 12</div>
+    <div class="meta" id="gMeta"></div>
+    <div class="flag" id="gFlag" hidden></div>
+    <div class="next"><div class="meta">Next up</div><div class="t" id="gNext"></div><button class="primary" id="gMark">Mark as knowledge</button></div>
+    <label for="start">Started on <input type="date" id="start"></label>
+   </aside>
+  </div>
+  <nav class="path" id="path" aria-label="Weeks"></nav>
+ </div>
+</header>
+
+<style>
+.fun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
+@media(max-width:860px){.fun{grid-template-columns:minmax(0,1fr)}}
+.fun h2{font-size:clamp(26px,3.5vw,36px);margin-bottom:8px}
+.frow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:12px;align-items:center;margin:10px 0}
+.frow .fb{height:22px;background:var(--panel);border-radius:6px;overflow:hidden}
+.frow .fb i{display:block;height:100%}
+.frow span:first-child{display:flex;gap:8px;align-items:center;font-weight:600;font-size:15px}
+.frow span:last-child{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:620px){.moves{grid-template-columns:minmax(0,1fr)}}
+.moves div{background:var(--panel);border-radius:12px;padding:14px}
+.moves h3{font-size:15px;margin-bottom:8px}
+.moves button{display:block;width:100%;text-align:left;margin-top:6px;font-size:14px;padding:8px 10px;background:var(--bg)}
+</style>
+<section class="band" aria-labelledby="funH">
+ <div class="wrap fun">
+  <div>
+   <h2 id="funH">Your K.I.S.S. funnel</h2>
+   <p class="tag" style="margin:0 0 12px">How many of the plan's topics sit on each rung. Push them up the ladder.</p>
+   <div id="funnel"></div>
+  </div>
+  <div class="moves" id="moves"></div>
+ </div>
+</section>
+
+<style>
+.note{background:var(--panel);border-left:4px solid var(--acc);padding:14px 18px;border-radius:8px;max-width:80ch;margin:0 0 24px}
+.weeks{display:grid;gap:14px}
+details.wkc{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+details.wkc[open]{background:var(--panel)}
+details.wkc summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;min-height:44px}
+details.wkc summary::-webkit-details-marker{display:none}
+.wn{font:700 26px/1 "Instrument Sans",sans-serif;color:var(--acc);width:2.2ch}
+.wt h3{font-size:19px}
+.wt small{color:var(--soft);font-size:13.5px}
+.wp{font-weight:600;font-size:14px;color:var(--soft);text-align:right}
+.wb{padding:0 18px 18px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}
+@media(max-width:780px){.wb{grid-template-columns:minmax(0,1fr)}}
+.wb h4{font-size:14px;margin:4px 0 8px;color:var(--soft);font-weight:600}
+.tp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.tn{font-weight:500}
+.tx{grid-column:1/-1;font-size:14.5px}
+.lk{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:4px}
+.lk a{color:light-dark(#6b2f8c,#d6a8f0);text-underline-offset:3px}
+.pr summary,.ma summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+.pr>p{margin:4px 0 6px}
+.ma{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 12px;margin-bottom:6px}
+.ma p{margin:4px 0 10px;color:var(--ink)}
+.rungs{display:flex;gap:4px}
+.rungs button{min-height:40px;min-width:40px;padding:0;font-weight:700;font-size:14px;border-radius:8px;color:var(--soft)}
+.rungs button.on{color:#fff;border-color:transparent}
+.wb ul{margin:0;padding-left:18px}
+.wb li{margin-bottom:6px}
+.task{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.quiz{border-top:1px solid var(--line);margin:0 18px;padding:16px 0 18px}
+.q{font-weight:600;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;background:var(--bg)}
+.opts button.right{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opts button.wrong{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.fbk{margin:10px 0;font-size:15px}
+.qbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+</style>
+<main class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2 style="font-size:clamp(26px,3.5vw,36px);margin-bottom:12px">Week by week</h2>
+  <p class="note"><b>Mark your rung on each topic</b> with I, K, S or S (tap the current rung again to step back). A self-check score of 80% or more lets you lift the week's topics to Knowledge. <b>About the subject half:</b> the syllabus you downloaded covers only Research Methodology for Social Sciences (Units I–V). Weeks 8–10 use standard postgraduate and UGC NET Psychology topics; confirm them with the department. Every topic has free sources to read and a practice item with a model answer: write your own answer before opening it.</p>
+  <div class="weeks" id="weeks"></div>
+ </div>
+</main>
+
+<style>
+.mock{background:var(--panel)}
+.mock .head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end;margin-bottom:16px}
+.mock h2{font-size:clamp(26px,3.5vw,36px)}
+.timer{font:700 40px/1 "Instrument Sans",sans-serif;color:var(--acc)}
+#mockBox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;min-height:120px}
+.res{display:grid;gap:8px;margin-top:12px}
+.res .row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px}
+.res .rb{height:12px;background:var(--line);border-radius:9px;overflow:hidden}
+.res .rb i{display:block;height:100%;background:var(--acc)}
+</style>
+<section class="band mock" id="mock">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h2>Timed mock test</h2>
+    <p class="tag" style="margin:6px 0 0">25 questions drawn at random from every unit, 30 minutes, scored by unit. <span id="best"></span></p>
+   </div>
+   <div class="timer" id="timer">30:00</div>
+  </div>
+  <div id="mockBox"><button class="primary" id="startMock">Start mock test</button></div>
+ </div>
+</section>
+
+<style>
+.refs ol{padding-left:20px;max-width:80ch}
+.refs li{margin-bottom:6px}
+.refs footer{color:var(--soft);font-size:13.5px;margin-top:20px;max-width:80ch}
+</style>
+<section class="band refs">
+ <div class="wrap">
+  <h2 style="font-size:28px;margin-bottom:12px">Syllabus references</h2>
+  <ol>
+   <li>Babbie, E. <i>The Practice of Social Research</i>. Wadsworth.</li>
+   <li>Dooley, D. <i>Social Research Methods</i>, 4th ed. Prentice Hall, 2007.</li>
+   <li>Grinnell, R. M. <i>Social Work Research and Evaluation</i>, 3rd ed. Peacock, 1988.</li>
+   <li>Rubin, A. and Babbie, E. <i>Essential Research Methods for Social Work</i>. Brooks/Cole, 2007.</li>
+   <li>Bartholomew, D. J., Steele, F., Moustaki, I. and Galbraith, J. <i>Analysis of Multivariate Social Science Data</i>. Chapman and Hall, 2008.</li>
+   <li>Grimm, J. W. et al. <i>Basic Social Statistics and Quantitative Research Methods</i>. Wadsworth, 1990.</li>
+   <li>Hammersley, M. <i>Social Research</i>. Sage, 1993.</li>
+   <li>Maxim, P. S. <i>Quantitative Research Methods in the Social Sciences</i>. OUP, 1999.</li>
+   <li>Alston, M. <i>Research for Social Work</i>. Rawat, 2007.</li>
+  </ol>
+  <footer>Units and references are from the Amritapuri Social and Behavioral Sciences entrance syllabus. The Information, Knowledge, Skill, Success ladder follows the K.I.S.S. model. Quiz questions, practice items and model answers were written for this page, not taken from past Amrita papers. Linked sources are free external sites. Your rungs, start date and best score are kept on this device only. On Android, open the browser menu and choose Install app or Add to Home screen to use it offline.</footer>
+ </div>
+</section>
+
+<script>
+{
+const W=[
+ {u:"U1",unit:"Unit I",t:"Scientific method and types of research",topics:["Science and scientific research; the scientific method","Pure vs applied research","Descriptive, exploratory, explanatory and evaluation research","Qualitative vs quantitative approaches","Stages of conducting a research study"],read:["Babbie: the opening chapters on human inquiry and science","Dooley: introduction to social research methods"],task:"Classify five abstracts from a psychology journal by type (pure/applied; descriptive/exploratory/explanatory/evaluation) and by approach."},
+ {u:"U1",unit:"Unit I",t:"Canons of science and their critics",topics:["Purpose and assumptions of the scientific method","Idiographic vs nomothetic explanation","Objectivity, verifiability and falsifiability, replicability","Subjectivist critique of applying science to social reality"],read:["Hammersley: debates on objectivity in social research","Popper on falsification (any introductory summary)"],task:"Write a 200-word answer: can counselling outcomes be studied nomothetically? Argue both sides."},
+ {u:"U2",unit:"Unit II",t:"The survey research process",topics:["Identifying and formulating a research problem","Conceptual framework and objectives","Concepts and variables","Validity and reliability (types of each)","Assumptions and hypotheses"],read:["Rubin and Babbie: problem formulation; measurement","Alston: planning research for social work"],task:"Draft a one-page conceptual framework for your own proposal: problem, objectives, variables, two hypotheses."},
+ {u:"U3",unit:"Unit III",t:"Variables, theory and hypotheses",topics:["Units of analysis (and the ecological fallacy)","Conceptualisation and operationalisation","Independent, intervening and dependent variables","Induction vs deduction; the rejection of induction","Hypothetico-deductive method; features of sound theories and hypotheses","Verification vs falsification","Reliability and validity of Likert scales"],read:["Babbie: theory and research; conceptualisation and measurement","Maxim: theory and hypotheses in quantitative research"],task:"Operationalise 'role strain' and 'leadership self-efficacy': name a scale for each, its response format and how you would check its reliability."},
+ {u:"U4",unit:"Unit IV",t:"Sampling",topics:["Principles of sampling; population and sampling frame","Probability vs non-probability sampling","Simple random, stratified, systematic sampling","Cluster and multi-stage sampling","Purposive and other non-probability methods","Sample size determination"],read:["Babbie: the logic of sampling","Grimm et al.: sampling distributions"],task:"Design a sampling plan to reach 150 women in corporate roles in Kerala. Justify the method and state its main bias."},
+ {u:"U5",unit:"Unit V",t:"Data handling and descriptive statistics",topics:["Structuring, coding and sorting data","Tables and graphs","Building a database; data entry in SPSS","Levels of measurement: nominal, ordinal, interval, ratio","Central tendency: mean, median, mode","Dispersion: range, mean deviation, standard deviation"],read:["Grimm et al.: descriptive statistics","Any SPSS beginner's guide: variable view, value labels, data entry"],task:"Enter 20 rows of made-up survey data in SPSS (or PSPP, a free equivalent) and produce a frequency table, mean, median and SD."},
+ {u:"U5",unit:"Unit V",t:"Inferential and multivariate analysis, reporting",topics:["Hypothesis testing; Type I and Type II errors","Chi-square, t test, ANOVA: when to use each","Correlation and regression","MANOVA and discriminant analysis","Factor analysis and cluster analysis","Principles of research reporting and dissemination"],read:["Bartholomew et al.: overview chapters on each multivariate method","Babbie: reading and writing social research"],task:"For each of your proposal's hypotheses, name the test you would run and why. Then list what a good report must contain."},
+ {u:"S1",unit:"Subject",t:"Counselling psychology: theory and practice",topics:["Person-centred approach and Rogers' core conditions","CBT: cognitive model, restructuring, behavioural activation","Psychodynamic and humanistic-existential approaches","Family systems approaches (Bowen, structural)","Counselling process, relationship and ethics"],read:["A standard counselling theories text (for example Corey's)","Your M.Sc. notes on marriage and family therapy"],task:"Compare two approaches you use in practice: assumptions, techniques and the evidence for each."},
+ {u:"S2",unit:"Subject",t:"Abnormal psychology and assessment",topics:["Classification: DSM-5-TR and ICD-11","Anxiety, mood and stress-related disorders","Diathesis-stress and biopsychosocial models","Psychometrics: reliability, validity, norms","Common assessment tools in Indian practice"],read:["An abnormal psychology textbook (for example Barlow and Durand)","UGC NET Psychology past papers: assessment questions"],task:"Write short notes on three assessment tools you use: what they measure, reliability, and Indian norms."},
+ {u:"S3",unit:"Subject",t:"Social, developmental and positive psychology",topics:["Social cognition, attitudes and social influence","Gender roles and role theory (role strain)","Lifespan development (Erikson; adulthood)","Self-efficacy and social cognitive theory (Bandura)","Wellbeing and positive psychology"],read:["Goode (1960), 'A theory of role strain'","Bandura's work on self-efficacy (any review)"],task:"Write 300 words linking role strain and self-efficacy theory to your proposal's research question."},
+ {u:"IV",unit:"Interview",t:"Proposal and interview",topics:["Two-page proposal: problem, gap, questions, method","Explain your design choices in two minutes","Answer: why this topic, why Amrita, why this guide","Answer: how will you manage a part-time PhD?","Read two recent papers by your preferred guide"],read:["Your proposal doc","Faculty publication pages on amrita.edu"],task:"Record yourself answering the five interview questions above; listen back and tighten each answer to under 90 seconds."},
+ {u:"MK",unit:"Revision",t:"Mock tests and revision",topics:["Take the mock test below at least three times","Revise the two weakest units from your mock results","Solve one UGC NET Paper 1 research-aptitude section","Solve one UGC NET Psychology Paper 2","Final check: exam date, documents, ID"],read:["UGC NET past papers (ugcnet.nta.ac.in)","Your notes and mistakes list"],task:"Keep a mistakes list: every wrong mock answer, why it was wrong and the correct rule."}
+];
+
+const Q=[
+ {u:"U1",q:"Research done to expand theoretical knowledge, with no immediate practical use in mind, is called:",o:["Applied research","Pure (basic) research","Action research","Evaluation research"],a:1,e:"Pure or basic research seeks knowledge for its own sake; applied research targets a practical problem."},
+ {u:"U1",q:"A study asking why women with high role strain report lower wellbeing is best described as:",o:["Descriptive","Exploratory","Explanatory","Evaluative"],a:2,e:"Explanatory research looks for causes and mechanisms: the 'why'."},
+ {u:"U1",q:"A nomothetic approach aims to:",o:["Understand one case in full depth","Find general laws that hold across many cases","Describe a culture from inside it","Evaluate a single programme"],a:1,e:"Nomothetic means law-seeking across cases; idiographic means understanding the unique case."},
+ {u:"U1",q:"Karl Popper's criterion for separating science from non-science is:",o:["Verifiability","Falsifiability","Objectivity","Parsimony"],a:1,e:"Popper held that a scientific claim must be open to being proved false."},
+ {u:"U1",q:"Replicability means that:",o:["Results apply to every population","Other researchers following the same procedure can obtain similar results","The sample is representative","The study has a control group"],a:1,e:"Replication by independent researchers is what lets findings be trusted."},
+ {u:"U1",q:"A study testing whether a six-week counselling programme reduces stress is:",o:["Exploratory research","Evaluation research","Pure research","Historical research"],a:1,e:"Evaluation research judges whether a programme or intervention works."},
+ {u:"U1",q:"The subjectivist critique of the scientific method in social research argues that:",o:["Social facts are things and can be measured like objects","Social reality is built from meanings people give it, so it cannot be studied exactly like nature","Statistics are always biased","Only experiments are valid"],a:1,e:"Subjectivists (interpretivists) stress meaning and interpretation over natural-science measurement."},
+ {u:"U2",q:"Reliability refers to:",o:["Whether a measure captures what it claims to","The consistency of a measure","How large the sample is","Whether findings generalise"],a:1,e:"Reliability is consistency; validity is whether you measure the intended construct."},
+ {u:"U2",q:"A bathroom scale that always reads 2 kg too heavy is:",o:["Valid but not reliable","Reliable but not valid","Both reliable and valid","Neither reliable nor valid"],a:1,e:"It is consistent (reliable) but systematically wrong (not valid)."},
+ {u:"U2",q:"Giving the same test to the same people two weeks apart checks:",o:["Internal consistency","Test-retest reliability","Construct validity","Inter-rater reliability"],a:1,e:"Test-retest reliability measures stability over time."},
+ {u:"U2",q:"A hypothesis is best defined as:",o:["A general theory of behaviour","A testable statement of the expected relationship between variables","A research objective","An assumption that is not tested"],a:1,e:"A hypothesis predicts a relationship that data can support or reject."},
+ {u:"U2",q:"Content validity asks whether a scale:",o:["Correlates with a later outcome","Covers the full range of the construct it measures","Gives the same result twice","Agrees between two raters"],a:1,e:"Content validity concerns coverage of the construct's domain."},
+ {u:"U2",q:"A conceptual framework in a study:",o:["Lists the statistical tests","Shows the key concepts and how they are expected to relate","Is the same as the sampling plan","Is written after data analysis"],a:1,e:"It maps concepts and assumed relationships, guiding variables and hypotheses."},
+ {u:"U3",q:"If role strain increases guilt, which then lowers wellbeing, guilt is:",o:["An independent variable","An intervening (mediating) variable","A dependent variable","A control variable"],a:1,e:"An intervening variable carries the effect of the independent variable to the dependent variable."},
+ {u:"U3",q:"Deductive reasoning in research moves:",o:["From observations to theory","From theory to hypotheses to observations","From cases to general laws","From data to concepts"],a:1,e:"Deduction derives testable hypotheses from theory; induction builds generalisations from observations."},
+ {u:"U3",q:"Popper rejected induction because:",o:["It needs too much data","No number of confirming observations can prove a universal statement","It cannot use statistics","It ignores theory"],a:1,e:"However many white swans you see, the next may be black: confirmation never proves a universal claim."},
+ {u:"U3",q:"Operationalisation means:",o:["Defining a concept in words","Specifying exactly how a concept will be measured","Choosing a sample","Running the analysis"],a:1,e:"It turns an abstract concept into measurable procedures or items."},
+ {u:"U3",q:"Concluding that individuals are depressed because their district has a high depression rate is:",o:["The ecological fallacy","Reductionism","A Type II error","Sampling bias"],a:0,e:"Drawing individual-level conclusions from group-level data is the ecological fallacy."},
+ {u:"U3",q:"Cronbach's alpha for a Likert scale measures:",o:["Test-retest reliability","Internal consistency","Construct validity","Sample adequacy"],a:1,e:"Alpha estimates how consistently the items measure the same construct."},
+ {u:"U3",q:"The null hypothesis states that:",o:["There is a relationship between variables","There is no relationship or difference","The sample is biased","The theory is true"],a:1,e:"H0 assumes no effect; the test asks whether data make that unlikely."},
+ {u:"U4",q:"Dividing a population into groups by department and randomly sampling within each is:",o:["Cluster sampling","Stratified random sampling","Quota sampling","Systematic sampling"],a:1,e:"Stratified sampling samples randomly within every stratum, ensuring each is represented."},
+ {u:"U4",q:"Choosing every 10th name from a list after a random start is:",o:["Simple random sampling","Systematic sampling","Snowball sampling","Purposive sampling"],a:1,e:"Systematic sampling uses a fixed interval after a random start."},
+ {u:"U4",q:"Randomly selecting whole schools and surveying all teachers in them is:",o:["Stratified sampling","Cluster sampling","Quota sampling","Convenience sampling"],a:1,e:"Cluster sampling selects groups, not individuals; useful when no list of individuals exists."},
+ {u:"U4",q:"A sampling frame is:",o:["The study's conceptual framework","The list of units from which the sample is drawn","The final sample","The sample size formula"],a:1,e:"The frame is the operational list of the population."},
+ {u:"U4",q:"To halve the standard error of a mean, the sample size must be:",o:["Doubled","Quadrupled","Halved","Increased by 50%"],a:1,e:"Standard error falls with the square root of n, so halving it needs four times the sample."},
+ {u:"U4",q:"Which is a non-probability method?",o:["Stratified random","Systematic","Purposive","Multi-stage cluster"],a:2,e:"Purposive sampling picks people by judgement, so selection chances are unknown."},
+ {u:"U4",q:"Snowball sampling is most useful for:",o:["Large national surveys","Hidden or hard-to-reach populations","Experiments","Stratified designs"],a:1,e:"Participants refer others, reaching groups with no sampling frame."},
+ {u:"U5",q:"Ranking participants as 1st, 2nd and 3rd is which level of measurement?",o:["Nominal","Ordinal","Interval","Ratio"],a:1,e:"Ordinal data have order but unequal or unknown gaps."},
+ {u:"U5",q:"Monthly income in rupees is measured at the:",o:["Nominal level","Ordinal level","Interval level","Ratio level"],a:3,e:"It has equal intervals and a true zero, so it is ratio."},
+ {u:"U5",q:"For a strongly skewed variable such as income, the best measure of central tendency is usually the:",o:["Mean","Median","Mode","Range"],a:1,e:"The median resists extreme values that pull the mean."},
+ {u:"U5",q:"Which measure of central tendency can be used with nominal data?",o:["Mean","Median","Mode","Standard deviation"],a:2,e:"Only the mode applies to unordered categories."},
+ {u:"U5",q:"To test whether marital status (single/married) is associated with job type (IT/non-IT), use:",o:["Independent t test","Chi-square test","One-way ANOVA","Pearson correlation"],a:1,e:"Chi-square tests association between two categorical variables."},
+ {u:"U5",q:"Comparing mean wellbeing scores across three age groups needs:",o:["Paired t test","Chi-square","One-way ANOVA","Factor analysis"],a:2,e:"ANOVA compares means of three or more groups."},
+ {u:"U5",q:"Comparing the mean scores of an intervention group and a control group after treatment uses:",o:["Independent-samples t test","Chi-square","Correlation","Cluster analysis"],a:0,e:"Two independent group means: independent t test."},
+ {u:"U5",q:"A Type I error is:",o:["Failing to reject a false null hypothesis","Rejecting a true null hypothesis","Using the wrong test","Having too small a sample"],a:1,e:"Type I is a false positive; its probability is alpha (often .05)."},
+ {u:"U5",q:"Reducing 40 questionnaire items to a few underlying dimensions uses:",o:["Cluster analysis","Factor analysis","Discriminant analysis","Regression"],a:1,e:"Factor analysis groups correlated items into latent factors."},
+ {u:"U5",q:"Predicting which group a person belongs to (e.g. leader vs non-leader) from several scores uses:",o:["Discriminant analysis","Factor analysis","Chi-square","ANOVA"],a:0,e:"Discriminant analysis predicts group membership from predictors."},
+ {u:"U5",q:"A correlation of r = −0.80 between role strain and wellbeing means:",o:["A weak positive relationship","A strong negative relationship","Role strain causes low wellbeing","No relationship"],a:1,e:"Strong and negative: as one rises the other falls. Correlation alone does not show cause."},
+ {u:"U5",q:"Standard deviation tells you:",o:["The middle value","How spread out scores are around the mean","The most frequent score","The difference between highest and lowest"],a:1,e:"SD summarises typical distance from the mean; the range is highest minus lowest."},
+ {u:"S1",q:"Rogers' core conditions for therapeutic change are:",o:["Insight, catharsis and transference","Empathy, unconditional positive regard and congruence","Assessment, goal-setting and homework","Warmth, advice and reassurance"],a:1,e:"These three are central to the person-centred approach."},
+ {u:"S1",q:"In CBT, identifying and challenging distorted automatic thoughts is called:",o:["Systematic desensitisation","Cognitive restructuring","Free association","Reflection of feeling"],a:1,e:"Cognitive restructuring targets unhelpful thinking patterns."},
+ {u:"S1",q:"'Differentiation of self' is a key concept in:",o:["Structural family therapy","Bowen family systems theory","Solution-focused therapy","Gestalt therapy"],a:1,e:"Bowen described the ability to stay oneself while emotionally connected to family."},
+ {u:"S3",q:"Self-efficacy, a person's belief in their capability to succeed at a task, was proposed by:",o:["Rotter","Bandura","Seligman","Maslow"],a:1,e:"Bandura's social cognitive theory; Rotter proposed locus of control."},
+ {u:"S3",q:"'A theory of role strain' (1960) was written by:",o:["Erving Goffman","William J. Goode","Talcott Parsons","Robert Merton"],a:1,e:"Goode described role strain as the felt difficulty of meeting role obligations."},
+ {u:"S3",q:"In Erikson's theory, the central task of young adulthood is:",o:["Identity vs role confusion","Intimacy vs isolation","Generativity vs stagnation","Industry vs inferiority"],a:1,e:"Intimacy vs isolation follows the adolescent identity stage."},
+ {u:"S2",q:"The current text revision of the American diagnostic manual is:",o:["DSM-IV-TR","DSM-5-TR","ICD-10","DSM-5.1"],a:1,e:"DSM-5-TR was published in 2022; ICD-11 is the WHO classification."},
+ {u:"S2",q:"Cohen's d reports:",o:["Statistical significance","Effect size for a difference between two means","Reliability","Sample size"],a:1,e:"d expresses a mean difference in standard-deviation units."},
+ {u:"S2",q:"In a wait-list control design:",o:["The control group never receives the intervention","The control group receives the intervention after the trial period","There is no randomisation","Participants choose their group"],a:1,e:"Controls wait, then get the intervention: ethical and still comparable."}
+];
+
+const L={
+ bh:["Bhattacherjee, Social Science Research (free book)","https://digitalcommons.usf.edu/oa_textbooks/3/"],
+ jh:["Jhangiani et al., Research Methods in Psychology (free book)","https://opentextbc.ca/researchmethods/"],
+ sm:["Stanford Encyclopedia: Scientific Method","https://plato.stanford.edu/entries/scientific-method/"],
+ pop:["Stanford Encyclopedia: Karl Popper","https://plato.stanford.edu/entries/popper/"],
+ ind:["Stanford Encyclopedia: The Problem of Induction","https://plato.stanford.edu/entries/induction-problem/"],
+ ql:["Scribbr: Qualitative vs quantitative research","https://www.scribbr.com/methodology/qualitative-quantitative-research/"],
+ ex:["Scribbr: Explanatory research","https://www.scribbr.com/methodology/explanatory-research/"],
+ rp:["Scribbr: Defining a research problem","https://www.scribbr.com/methodology/research-problem/"],
+ cf:["Scribbr: Conceptual framework","https://www.scribbr.com/methodology/conceptual-framework/"],
+ iv:["Scribbr: Independent vs dependent variables","https://www.scribbr.com/methodology/independent-and-dependent-variables/"],
+ rv:["Scribbr: Reliability vs validity","https://www.scribbr.com/methodology/reliability-vs-validity/"],
+ rvj:["Jhangiani: Reliability and validity of measurement","https://opentextbc.ca/researchmethods/chapter/reliability-and-validity-of-measurement/"],
+ hy:["Scribbr: Writing a strong hypothesis","https://www.scribbr.com/methodology/hypothesis/"],
+ med:["Scribbr: Mediator vs moderator variables","https://www.scribbr.com/methodology/mediator-vs-moderator/"],
+ idr:["Scribbr: Inductive vs deductive approach","https://www.scribbr.com/methodology/inductive-deductive-reasoning/"],
+ op:["Scribbr: Operationalization","https://www.scribbr.com/methodology/operationalization/"],
+ eco:["Scribbr: Ecological fallacy","https://www.scribbr.com/research-bias/ecological-fallacy/"],
+ smp:["Scribbr: Sampling methods","https://www.scribbr.com/methodology/sampling-methods/"],
+ prob:["Scribbr: Probability sampling","https://www.scribbr.com/methodology/probability-sampling/"],
+ nonp:["Scribbr: Non-probability sampling","https://www.scribbr.com/methodology/non-probability-sampling/"],
+ strat:["Scribbr: Stratified sampling","https://www.scribbr.com/methodology/stratified-sampling/"],
+ clus:["Scribbr: Cluster sampling","https://www.scribbr.com/methodology/cluster-sampling/"],
+ desc:["Scribbr: Descriptive statistics","https://www.scribbr.com/statistics/descriptive-statistics/"],
+ ct:["Scribbr: Mean, median and mode","https://www.scribbr.com/statistics/central-tendency/"],
+ sd:["Scribbr: Standard deviation","https://www.scribbr.com/statistics/standard-deviation/"],
+ spss:["Kent State: Creating data in SPSS","https://libguides.library.kent.edu/SPSS/CreateData"],
+ pspp:["GNU PSPP, a free SPSS alternative","https://www.gnu.org/software/pspp/"],
+ os:["OpenStax Introductory Statistics 2e (free book)","https://openstax.org/books/introductory-statistics-2e/pages/1-introduction"],
+ err:["Scribbr: Type I and Type II errors","https://www.scribbr.com/statistics/type-i-and-type-ii-errors/"],
+ chi:["Scribbr: Chi-square tests","https://www.scribbr.com/statistics/chi-square-tests/"],
+ tt:["Scribbr: t tests","https://www.scribbr.com/statistics/t-test/"],
+ an:["Scribbr: One-way ANOVA","https://www.scribbr.com/statistics/one-way-anova/"],
+ anv:["OpenStax: F distribution and ANOVA","https://openstax.org/books/introductory-statistics-2e/pages/13-introduction"],
+ cor:["Scribbr: Correlation coefficient","https://www.scribbr.com/statistics/correlation-coefficient/"],
+ efa:["Wikiversity: Exploratory factor analysis","https://en.wikiversity.org/wiki/Exploratory_factor_analysis"],
+ rog:["Simply Psychology: Person-centred therapy","https://www.simplypsychology.org/client-centred-therapy.html"],
+ cbt:["Simply Psychology: Cognitive behavioural therapy","https://www.simplypsychology.org/cognitive-therapy.html"],
+ bow:["Bowen Center: Bowen theory","https://www.thebowencenter.org/core-concepts-diagrams"],
+ apa:["APA Ethical Principles and Code of Conduct","https://www.apa.org/ethics/code"],
+ ther:["OpenStax Psychology 2e: Therapy and treatment","https://openstax.org/books/psychology-2e/pages/16-introduction"],
+ icd:["WHO ICD-11 browser","https://icd.who.int/"],
+ ef:["Simply Psychology: Self-efficacy","https://www.simplypsychology.org/self-efficacy.html"],
+ eri:["Simply Psychology: Erikson's stages","https://www.simplypsychology.org/erik-erikson.html"],
+ rs:["Simply Psychology: Role strain","https://www.simplypsychology.org/what-is-role-strain-in-sociology.html"],
+ ugc:["UGC NET past papers (NTA)","https://ugcnet.nta.ac.in/"],
+ nptel:["NPTEL: Research Methodology in Humanities and Social Sciences","https://nptel.ac.in/courses/109107741"],
+ amr:["Amrita PhD in Social and Behavioral Sciences","https://www.amrita.edu/program/ph-d-in-social-and-behavioral-sciences/"]
+};
+const TX=[
+ [
+  {l:["sm","bh"],p:"In three sentences, explain how the scientific method differs from common-sense knowing.",a:"Science relies on systematic, planned observation rather than casual experience; its claims are stated so they can be tested and possibly shown wrong; and its procedures are public so others can check and repeat them. Common sense draws on authority, tradition or intuition and is rarely tested in this way."},
+  {l:["bh"],p:"Classify: (a) a study of how memory consolidates during sleep; (b) a study to reduce dropout in a Kerala college counselling service.",a:"(a) Pure (basic) research: it builds theory with no immediate application. (b) Applied research: it addresses a specific practical problem."},
+  {l:["ex","bh"],p:"For each type, write one research question on working women: descriptive, exploratory, explanatory, evaluation.",a:"Descriptive: what proportion of women in Kochi IT firms report high role strain? Exploratory: how do women returning from maternity leave describe their first month back? Explanatory: does guilt explain why role strain lowers wellbeing? Evaluation: does a six-week ACT group reduce guilt compared with a wait-list?"},
+  {l:["ql"],p:"Give two strengths and one limitation each of qualitative and quantitative approaches for studying role strain.",a:"Qualitative: captures meanings and context; discovers unexpected themes; but findings are hard to generalise. Quantitative: tests hypotheses on large samples; allows statistical comparison; but may miss how women themselves experience strain. Mixed methods combine both."},
+  {l:["jh","bh"],p:"List the stages of a research study in order, from idea to report.",a:"Identify a problem and review literature; state questions and hypotheses; define concepts and variables; choose a design; choose a sample; build or select instruments; collect data; process and analyse data; interpret findings; write and disseminate the report."}
+ ],
+ [
+  {l:["sm"],p:"Name three assumptions the scientific method makes about the world.",a:"Nature is orderly (events have regular patterns); the world can be known through observation; and events have causes that can be discovered. Science also assumes knowledge is provisional and can be revised."},
+  {l:["bh"],p:"Is a single detailed case study of one client idiographic or nomothetic? Give a nomothetic version of the same interest.",a:"Idiographic: it seeks to understand one unique case in depth. A nomothetic version would survey many clients to find general patterns, for example whether early therapeutic alliance predicts outcome across 200 clients."},
+  {l:["pop"],p:"Turn this unfalsifiable claim into a falsifiable hypothesis: 'Counselling helps people in ways that cannot always be seen.'",a:"Example: 'Clients who attend six sessions of person-centred counselling will score at least 5 points lower on the PHQ-9 than wait-list controls after eight weeks.' This states an observable outcome that data could contradict."},
+  {l:["sm","bh"],p:"State the subjectivist (interpretivist) critique in your own words and give one reply a positivist might make.",a:"Critique: social life is made of meanings people create, so researchers must interpret those meanings rather than measure them like physical objects. Positivist reply: meanings can still be measured reliably with validated scales, and systematic methods reduce the researcher's bias."}
+ ],
+ [
+  {l:["rp"],p:"Rewrite this vague problem as a researchable one: 'Women have stress at work.'",a:"Example: 'Among women in corporate roles in Kerala, to what extent does role strain predict lower psychological wellbeing, and is this link explained by guilt?' It names a population, variables and a relationship."},
+  {l:["cf"],p:"Sketch in words a conceptual framework linking expectations, role strain, guilt and wellbeing.",a:"Conflicting role expectations (independent variable) raise role strain; role strain increases guilt (mediator); guilt lowers wellbeing (dependent variable). Spousal support may weaken the strain-to-guilt link (moderator)."},
+  {l:["iv"],p:"Distinguish a concept from a variable, with one example.",a:"A concept is an abstract idea, such as 'wellbeing'. A variable is a measurable form of it that takes different values, such as a WHO-5 score from 0 to 25."},
+  {l:["rv","rvj"],p:"Name three types of reliability and three types of validity, one line each.",a:"Reliability: test-retest (stable over time), internal consistency (items agree), inter-rater (observers agree). Validity: content (covers the construct), criterion (predicts a related outcome), construct (relates to other measures as theory expects)."},
+  {l:["hy"],p:"Write a null and an alternative hypothesis for: does role strain differ between married and unmarried women?",a:"H0: mean role strain does not differ between married and unmarried women. H1: mean role strain differs between married and unmarried women (two-tailed), or is higher in married women (one-tailed)."}
+ ],
+ [
+  {l:["eco"],p:"A study finds districts with more working women have higher divorce rates. What can and can't you conclude about individual women?",a:"You can describe a district-level association. You cannot conclude that working women themselves divorce more: that would be the ecological fallacy, drawing individual conclusions from group data."},
+  {l:["op"],p:"Operationalise 'leadership self-efficacy': give the instrument, response format and scoring.",a:"For example, a validated leadership self-efficacy scale with items such as 'I can motivate a team', rated 1 to 7 (strongly disagree to strongly agree); score = mean of items, higher = more self-efficacy."},
+  {l:["med","iv"],p:"In 'long hours lead to fatigue, which lowers patience with clients', name the IV, the intervening variable and the DV.",a:"IV: long hours. Intervening (mediating) variable: fatigue. DV: patience with clients."},
+  {l:["idr","ind"],p:"Explain why Popper rejected induction, using an example.",a:"Induction moves from particular observations to general laws, but no number of confirming cases proves a universal claim. Seeing a thousand women who report strain does not prove all do; one counter-example can refute it. Popper replaced verification with falsification."},
+  {l:["idr"],p:"Lay out the hypothetico-deductive steps for testing role strain theory.",a:"Start from theory (Goode's role strain); deduce a hypothesis (more roles predict more strain); operationalise variables; collect data; test the hypothesis; if it fails, revise or reject the theory, and if it holds, the theory survives this test."},
+  {l:["pop","ind"],p:"Contrast verification and falsification as ways of testing a theory.",a:"Verification seeks confirming instances, but these can never prove a universal theory. Falsification looks for evidence that could refute it: a theory is scientific if it risks being wrong, and it gains credibility by surviving serious attempts to falsify it."},
+  {l:["rvj","rv"],p:"Your 10-item Likert scale gives Cronbach's alpha = 0.58. What does this mean and what do you do?",a:"Internal consistency is low (0.70 or above is usually expected). Check item-total correlations, remove or rewrite weak items, check for reverse-scored items not recoded, and re-test."}
+ ],
+ [
+  {l:["smp"],p:"Define population, sampling frame and sample for a study of women in Kerala's IT parks.",a:"Population: all women employed in Kerala's IT parks. Sampling frame: the actual list you can draw from, such as company employee lists that agree to participate. Sample: the women actually selected and surveyed."},
+  {l:["prob","nonp"],p:"Why can probability samples support generalisation while non-probability samples cannot?",a:"In probability sampling every unit has a known, non-zero chance of selection, so sampling error can be estimated and results generalised. In non-probability sampling selection chances are unknown, so bias cannot be quantified."},
+  {l:["strat","prob"],p:"You need equal representation of junior, mid and senior women. Which method, and how?",a:"Stratified random sampling: divide the frame by seniority (strata), then draw a random sample from each stratum, either proportionate to size or equal-sized to compare groups."},
+  {l:["clus"],p:"No list of employees exists, but there is a list of 40 companies. Design a two-stage sample.",a:"Stage 1: randomly select, say, 10 companies (clusters). Stage 2: within each, randomly select women from company lists or invite all. This is multi-stage cluster sampling; it is cheaper but has larger sampling error."},
+  {l:["nonp"],p:"When is purposive sampling the right choice? Give an example from your field.",a:"When you need information-rich cases rather than statistical representativeness, as in qualitative work. Example: interviewing 15 women who returned to senior roles after maternity leave."},
+  {l:["os"],p:"Your pilot gives SD = 10 on a wellbeing scale. Roughly how many people do you need to estimate the mean within ±2 points at 95% confidence?",a:"n = (1.96 × SD / margin)² = (1.96 × 10 / 2)² ≈ 96. Round up and add for non-response, so about 110."}
+ ],
+ [
+  {l:["spss"],p:"How would you code a 'marital status' question for data entry?",a:"Create a numeric variable with value labels, for example 1 = single, 2 = married, 3 = separated or divorced, 4 = widowed, and a code such as 99 = missing, declared as a missing value."},
+  {l:["desc","os"],p:"Which graph suits each: (a) job type counts, (b) wellbeing scores, (c) strain vs wellbeing?",a:"(a) Bar chart, (b) histogram, (c) scatterplot."},
+  {l:["spss","pspp"],p:"What is the difference between SPSS Variable View and Data View?",a:"Variable View defines each variable: name, type, labels, value labels, missing values and measure level. Data View is the grid where each row is a case (person) and each column a variable."},
+  {l:["desc"],p:"Classify: age in years, satisfaction rank, temperature in °C, religion, Likert item.",a:"Age: ratio. Rank: ordinal. °C: interval (no true zero). Religion: nominal. A single Likert item: ordinal (summed scales are often treated as interval)."},
+  {l:["ct"],p:"Scores 4, 5, 5, 6, 30. Compute mean, median and mode and say which best describes the data.",a:"Mean = 50 ÷ 5 = 10; median = 5; mode = 5. The median describes the data best because 30 is an outlier pulling the mean up."},
+  {l:["sd"],p:"Compute the range and standard deviation of 2, 4, 4, 4, 6 (population formula).",a:"Range = 6 − 2 = 4. Mean = 4; squared deviations 4, 0, 0, 0, 4 sum to 8; variance = 8 ÷ 5 = 1.6; SD = √1.6 ≈ 1.26."}
+ ],
+ [
+  {l:["err"],p:"In your intervention trial, describe a Type I and a Type II error in plain words.",a:"Type I: concluding the intervention works when it does not (false positive, probability alpha). Type II: concluding it does not work when it does (false negative, probability beta); larger samples reduce it."},
+  {l:["chi","tt","an"],p:"Pick the test: (a) job type vs burnout yes/no; (b) wellbeing in two groups; (c) wellbeing across three age groups; (d) same women before and after.",a:"(a) Chi-square test of independence; (b) independent-samples t test; (c) one-way ANOVA; (d) paired-samples t test."},
+  {l:["cor"],p:"r = 0.45 between guilt and role strain, p < .01, n = 150. Interpret it.",a:"A moderate positive relationship: women with more role strain tend to report more guilt. It is statistically significant. r² ≈ 0.20, so about 20% of variance is shared. It does not show causation."},
+  {l:["anv"],p:"When would you use MANOVA instead of several ANOVAs?",a:"When comparing groups on two or more related dependent variables at once (for example wellbeing and self-efficacy). MANOVA controls the inflated Type I error of running many separate ANOVAs and uses the correlation between DVs."},
+  {l:["efa"],p:"You have 30 items on work-family experience. Which method finds the underlying dimensions, and what do you report?",a:"Exploratory factor analysis. Report the sampling adequacy (KMO), extraction method, number of factors retained and why (eigenvalues, scree plot), rotation, factor loadings and variance explained."},
+  {l:["bh"],p:"List five criteria of a good research report.",a:"Clear problem and objectives; methods described well enough to replicate; results reported fully, including non-significant ones; conclusions that follow from the data with limitations stated; and correct citation and ethical reporting."}
+ ],
+ [
+  {l:["rog"],p:"Define Rogers' three core conditions and give a client response showing each.",a:"Empathy: 'You feel torn between being there for your child and proving yourself at work.' Unconditional positive regard: accepting the client without judging the choice she makes. Congruence: being genuine, for example acknowledging honestly when you need to understand more."},
+  {l:["cbt"],p:"A client thinks 'If I leave at 5, they'll think I'm not committed.' Apply cognitive restructuring.",a:"Identify the automatic thought; rate belief in it; examine evidence for and against; spot the distortion (mind-reading); generate a balanced thought such as 'Some may notice, but my output is what's judged'; re-rate belief and emotion."},
+  {l:["ther"],p:"Compare psychodynamic and humanistic approaches in two lines.",a:"Psychodynamic: unconscious conflict and early experience shape symptoms; insight through interpretation and the therapeutic relationship. Humanistic: people strive toward growth; the therapist provides conditions for self-directed change, focusing on present experience."},
+  {l:["bow"],p:"Explain 'differentiation of self' and how it might relate to role strain.",a:"It is the ability to keep one's own thinking and goals while staying emotionally connected to family. A woman with low differentiation may absorb family expectations as her own, raising guilt and role strain when she cannot meet them all."},
+  {l:["apa"],p:"Name four ethical principles a counsellor-researcher must uphold.",a:"Informed consent (including the right to withdraw), confidentiality, avoiding harm, and avoiding dual relationships, for example not recruiting your own current clients without safeguards."}
+ ],
+ [
+  {l:["icd","ther"],p:"Name the two main classification systems and one difference between them.",a:"DSM-5-TR (American Psychiatric Association, 2022) and ICD-11 (World Health Organization, in effect since 2022). ICD-11 is free and used for health statistics worldwide, including India; DSM gives more detailed criteria and is widely used in research."},
+  {l:["ther"],p:"List three core features of generalised anxiety disorder and of a major depressive episode.",a:"GAD: excessive, hard-to-control worry about many things; restlessness or muscle tension; sleep problems, lasting months. Depression: low mood or loss of interest most of the day; changes in sleep or appetite; feelings of worthlessness or guilt, for at least two weeks."},
+  {l:["ther"],p:"Explain the diathesis-stress model with an example.",a:"Disorder results from a vulnerability (diathesis) interacting with stress. A woman with a family history of depression (diathesis) may develop it under sustained role overload (stress), while another with the same stress may not."},
+  {l:["rvj"],p:"What are norms, and why do Indian norms matter for a test?",a:"Norms are scores from a reference group used to interpret an individual's score. Norms built on Western samples may misclassify Indian clients because of cultural and language differences in how items are understood."},
+  {l:["ugc"],p:"Pick a depression or anxiety screen you use. State what it measures, its range and its cut-offs.",a:"Example: PHQ-9 measures depressive symptoms over two weeks, 9 items scored 0 to 3, total 0 to 27; 5, 10, 15 and 20 mark mild, moderate, moderately severe and severe."}
+ ],
+ [
+  {l:["jh"],p:"Define conformity and give an example from workplace behaviour.",a:"Conformity is changing behaviour or belief to match a group. Example: a woman stops leaving on time because colleagues stay late, even though her work is done."},
+  {l:["rs"],p:"Distinguish role strain from role conflict (Goode).",a:"Role strain is the felt difficulty of meeting the demands within one role or status (for example, a manager with too many demands). Role conflict is a clash between the demands of two or more roles (for example, manager vs mother)."},
+  {l:["eri"],p:"Which Erikson stages apply to women aged 25 to 45, and how might they shape role strain?",a:"Intimacy vs isolation (young adulthood) and generativity vs stagnation (middle adulthood). The push to build close relationships and to contribute through work and family at the same time can intensify competing demands."},
+  {l:["ef"],p:"Name Bandura's four sources of self-efficacy and one intervention for each.",a:"Mastery experiences (graded leadership tasks), vicarious experience (women role models), verbal persuasion (coaching feedback), and physiological and emotional states (stress management before high-stakes tasks)."},
+  {l:["jh"],p:"Distinguish hedonic from eudaimonic wellbeing and name a measure of each.",a:"Hedonic: pleasure and life satisfaction, measured by the Satisfaction with Life Scale. Eudaimonic: meaning, growth and purpose, measured by Ryff's Psychological Wellbeing Scales."}
+ ],
+ [
+  {l:["amr"],p:"Write your research problem in one sentence and your gap in one sentence.",a:"Use the proposal: problem = why capable Indian women hold back from leadership; gap = no daily-level or intervention evidence linking role strain to leadership self-efficacy and real leadership behaviour."},
+  {l:["jh"],p:"Explain in under two minutes why you chose a daily-diary design and a wait-list trial.",a:"Diary: strain varies day to day, and one-time surveys miss that; repeated measures show within-person links. Wait-list: randomisation gives causal evidence, and controls still receive the programme, which is ethical."},
+  {l:["amr"],p:"Answer: why this topic, why Amrita, why this guide?",a:"Link your counselling practice to the topic; cite Amrita's women's empowerment centre and UNESCO Chair; name the guide's specific interests (for example suicide prevention and interventions, or coping and protective factors) that match your design."},
+  {l:["amr"],p:"Answer: how will you manage a part-time PhD alongside practice?",a:"Give a weekly plan (fixed research hours), show data access through your practice and IT parks, note the five-year timeline with milestones, and mention monthly supervisor meetings and half-yearly reports."},
+  {l:["amr"],p:"Summarise one recent paper by your preferred guide in three sentences and link it to your work.",a:"Find it on the guide's Amrita faculty page or Google Scholar. State its question, method and main finding, then one sentence on how your study builds on or differs from it."}
+ ],
+ [
+  {l:["ugc"],p:"After your first mock, list your two weakest units and one action for each.",a:"Use the mock result bars. For each weak unit: reread the linked material, redo its practice items without looking, then retake that week's self-check until you score 80% or more."},
+  {l:["bh"],p:"Make a one-page sheet of formulas and rules you keep getting wrong.",a:"Typical entries: SE = SD ÷ √n; n = (z × SD ÷ margin)²; which test for which data; Type I vs II; levels of measurement; reliability vs validity types."},
+  {l:["ugc"],p:"Solve one past UGC NET Paper 1 research-aptitude section under timed conditions.",a:"Download a recent Paper 1 from the NTA site, time yourself, mark with the official answer key, and add every error to your mistakes list."},
+  {l:["ugc"],p:"Solve one past UGC NET Psychology Paper 2.",a:"Focus on counselling, abnormal, social and research-methods questions. Note topics that appear repeatedly and review them first."},
+  {l:["amr"],p:"Final check: list every document and detail you need on test day.",a:"Admit card or email, photo ID, mark sheets and degree certificates, the proposal, test time and venue or online link, a backup device and internet if online."}
+ ]
+];
+TX.forEach((ws,i)=>ws.forEach((x,j)=>{W[i].topics[j]=Object.assign({t:W[i].topics[j]},x)}));
+
+const KEY="amrita-phd-path-v1";
+const RN=["","I","K","S","S"],RL=["Not started","Information","Knowledge","Skill","Success"],RC=["","var(--r1)","var(--r2)","var(--r3)","var(--r4)"];
+let st={done:{},rung:{},best:null,open:0,start:null};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
+st.rung=st.rung||{};
+for(const k in st.done){if(st.done[k]&&!st.rung[k])st.rung[k]=2}
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+if(!st.start)st.start=today();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+save();
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const all=W.flatMap((w,i)=>w.topics.map((t,j)=>({i,j,k:i+"-"+j,t:t.t})));
+const total=all.length;
+const R=k=>st.rung[k]||0;
+const unitQs=u=>Q.filter(q=>q.u===u);
+const learned=i=>W[i].topics.filter((_,j)=>R(i+"-"+j)>=2).length;
+
+function weekNow(){const [y,m,d]=st.start.split("-").map(Number);const s=new Date(y,m-1,d),n=new Date();n.setHours(0,0,0,0);return Math.min(12,Math.max(1,Math.floor((n-s)/864e5/7)+1))}
+
+function renderGoal(){
+ const wk=weekNow(),done=all.filter(x=>R(x.k)>=2).length;
+ const plan=W.slice(0,wk-1).reduce((n,w)=>n+w.topics.length,0)+Math.round(W[wk-1].topics.length/2);
+ $("gWeek").textContent=`Week ${wk} of 12`;
+ const [y,m,d]=st.start.split("-").map(Number);const end=new Date(y,m-1,d+83);
+ $("gMeta").textContent=`${done} of ${total} topics at Knowledge or above · finish around ${end.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}`;
+ const f=$("gFlag"),gap=plan-done;
+ if(gap>0){f.hidden=false;f.className="flag behind";f.textContent=`${gap} topic${gap>1?"s":""} behind: the plan had ${plan} by now`}
+ else if(done>0){f.hidden=false;f.className="flag ahead";f.textContent=gap<0?`${-gap} ahead of plan`:"On plan"}
+ else f.hidden=true;
+ const nx=all.find(x=>R(x.k)<2);
+ $("gNext").textContent=nx?`${nx.t} · week ${nx.i+1}`:"Everything is at Knowledge or above. Push topics to Skill.";
+ $("gMark").hidden=!nx;$("gMark").dataset.k=nx?nx.k:"";
+ $("start").value=st.start;
+}
+
+function renderPath(){
+ const wk=weekNow()-1;
+ $("path").innerHTML=W.map((w,i)=>{const n=w.topics.length,c=[1,2,3,4].map(r=>w.topics.filter((_,j)=>R(i+"-"+j)===r).length);
+  return `<button class="step ${i===wk?"now":""}" data-w="${i}" aria-label="Week ${i+1}: ${esc(w.t)}, ${learned(i)} of ${n} at Knowledge or above"><b>${i+1}</b><span>${esc(w.unit)}</span><div class="m">${c.map((v,r)=>`<i style="width:${v/n*100}%;background:${RC[r+1]}"></i>`).join("")}</div></button>`}).join("");
+ $("best").textContent=st.best!=null?`Your best score: ${st.best} of 25.`:"";
+}
+
+function renderFunnel(){
+ const cnt=r=>all.filter(x=>R(x.k)>=r).length;
+ $("funnel").innerHTML=[1,2,3,4].map(r=>`<div class="frow"><span><span class="lt" style="background:${RC[r]}">${RN[r]}</span>${RL[r]}</span><div class="fb"><i style="width:${cnt(r)/total*100}%;background:${RC[r]}"></i></div><span>${cnt(r)}/${total}</span></div>`).join("");
+ const pick=r=>all.filter(x=>R(x.k)===r).slice(0,3);
+ const box=(h,r,empty)=>{const l=pick(r);return `<div><h3>${h}</h3>${l.length?l.map(x=>`<button data-go="${x.k}">${esc(x.t)} <span class="tag">· wk ${x.i+1}</span></button>`).join(""):`<p class="tag">${empty}</p>`}</div>`};
+ $("moves").innerHTML=box("Turn into knowledge: teach it",1,"Mark topics you have met as Information first.")+box("Turn into skill: apply it",2,"Topics at Knowledge will show here.")+box("Turn into success: show it",3,"Topics at Skill will show here.");
+}
+
+function renderWeeks(){
+ $("weeks").innerHTML=W.map((w,i)=>{
+  const n=unitQs(w.u).length;
+  return `<details class="wkc" id="wk${i}" ${st.open===i?"open":""}>
+  <summary><span class="wn">${i+1}</span><span class="wt"><h3>${esc(w.t)}</h3><small>${esc(w.unit)}</small></span><span class="wp" id="wp${i}"></span></summary>
+  <div class="wb"><div><h4>Topics, sources and practice</h4>${w.topics.map((t,j)=>`<div class="tp" id="tp${i}-${j}"><span class="tn">${esc(t.t)}</span><div class="rungs" role="group" aria-label="Rung for ${esc(t.t)}">${[1,2,3,4].map(r=>`<button data-k="${i}-${j}" data-r="${r}" title="${RL[r]}" aria-label="${RL[r]}">${RN[r]}</button>`).join("")}</div><div class="tx"><div class="lk">${t.l.map(k=>`<a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])}</a>`).join("")}</div><details class="pr"><summary>Practice</summary><p>${esc(t.p)}</p><details class="ma"><summary>Show model answer</summary><p>${esc(t.a)}</p></details></details></div></div>`).join("")}</div>
+  <div><h4>Read</h4><ul>${w.read.map(r=>`<li>${esc(r)}</li>`).join("")}</ul><div class="task"><h4 style="margin-top:0">Do (builds Skill)</h4>${esc(w.task)}</div>
+  ${n?`<button class="primary" data-quiz="${i}">Check yourself (${n} questions)</button>`:`<p class="tag">Practise answers aloud to someone: that is the Success rung for interview topics.</p>`}</div></div>
+  <div class="quiz" id="qz${i}" hidden></div></details>`}).join("");
+ W.forEach((_,i)=>updWeek(i));
+}
+function updWeek(i){
+ W[i].topics.forEach((_,j)=>{const k=i+"-"+j,r=R(k);document.querySelectorAll(`[data-k="${k}"]`).forEach(b=>{const on=+b.dataset.r===r;b.classList.toggle("on",on);b.style.background=on?RC[r]:"";b.setAttribute("aria-pressed",on)})});
+ $("wp"+i).textContent=`${learned(i)}/${W[i].topics.length} at K+`;
+}
+const refresh=()=>{renderGoal();renderPath();renderFunnel()};
+const setR=(k,r)=>{st.rung[k]=r;delete st.done[k];save();updWeek(+k.split("-")[0]);refresh()};
+
+function quiz(box,qs,onEnd){
+ let k=0,score=0,res=[];
+ const show=()=>{
+  if(k>=qs.length){onEnd(score,res);return}
+  const q=qs[k];
+  box.innerHTML=`<div class="tag">Question ${k+1} of ${qs.length}</div><p class="q">${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join("")}</div><p class="fbk" aria-live="polite"></p><div class="qbar"></div>`;
+  box.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+   const j=+b.dataset.j,ok=j===q.a;if(ok)score++;res.push({u:q.u,ok});
+   box.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add("right")});
+   if(!ok)b.classList.add("wrong");
+   box.querySelector(".fbk").innerHTML=`<b>${ok?"Correct.":"Not quite."}</b> ${esc(q.e)}`;
+   const nx=document.createElement("button");nx.className="primary";nx.textContent=k+1<qs.length?"Next":"See score";nx.onclick=()=>{k++;show()};box.querySelector(".qbar").append(nx);nx.focus();
+  });
+ };
+ show();
+}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+document.addEventListener("toggle",e=>{if(e.target.matches&&e.target.matches("details.wkc")&&e.target.open){st.open=+e.target.id.slice(2);save()}},true);
+document.addEventListener("click",e=>{
+ const rb=e.target.closest("[data-r]");
+ if(rb){const k=rb.dataset.k,r=+rb.dataset.r;setR(k,R(k)===r?r-1:r);return}
+ const s=e.target.closest("[data-w]");
+ if(s){const i=+s.dataset.w,d=$("wk"+i);d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"});return}
+ const g=e.target.closest("[data-go]");
+ if(g){const k=g.dataset.go,i=+k.split("-")[0],d=$("wk"+i);d.open=true;$("tp"+k).scrollIntoView({behavior:"smooth",block:"center"});return}
+ const lift=e.target.closest("[data-lift]");
+ if(lift){const i=+lift.dataset.lift;W[i].topics.forEach((_,j)=>{const k=i+"-"+j;if(R(k)<2)st.rung[k]=2});save();updWeek(i);refresh();lift.replaceWith(Object.assign(document.createElement("p"),{className:"tag",textContent:"Done: this week's topics are at Knowledge. Now do the task to reach Skill."}));return}
+ const qb=e.target.closest("[data-quiz]");
+ if(qb){const i=+qb.dataset.quiz,box=$("qz"+i);box.hidden=false;
+  quiz(box,shuffle(unitQs(W[i].u)),(sc,r)=>{const pass=sc/r.length>=.8;box.innerHTML=`<p class="q">You scored ${sc} of ${r.length}.</p><p class="tag">${pass?"That is Knowledge-level. Lift the week's topics, then do the task to build Skill.":"Not yet Knowledge. Reread the topics behind the questions you missed, then try again."}</p><div class="qbar">${pass&&learned(i)<W[i].topics.length?`<button class="primary" data-lift="${i}">Lift this week's topics to Knowledge</button>`:""}<button data-quiz="${i}">Try again</button></div>`});
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});}
+});
+$("gMark").onclick=()=>{const k=$("gMark").dataset.k;if(k)setR(k,Math.max(2,R(k)))};
+$("start").addEventListener("change",e=>{if(e.target.value){st.start=e.target.value;save();refresh()}});
+
+let timer=null;
+const names={U1:"Unit I",U2:"Unit II",U3:"Unit III",U4:"Unit IV",U5:"Unit V",S1:"Counselling",S2:"Abnormal & assessment",S3:"Social & developmental"};
+function startMock(){
+ const box=$("mockBox");let left=1800,sc=0,res=[],ended=false;clearInterval(timer);
+ const tick=()=>{$("timer").textContent=`${pad(Math.floor(left/60))}:${pad(left%60)}`};
+ tick();
+ const qs=shuffle(Q).slice(0,25);
+ const end=s=>{if(ended)return;ended=true;clearInterval(timer);
+  if(st.best==null||s>st.best){st.best=s;save()}
+  const by={};res.forEach(r=>{by[r.u]=by[r.u]||[0,0];by[r.u][1]++;if(r.ok)by[r.u][0]++});
+  box.innerHTML=`<p class="q" style="font-size:20px">Score: ${s} of 25${res.length<25?` (time ran out after ${res.length})`:""}</p><div class="res">${Object.keys(names).filter(u=>by[u]).map(u=>{const [c,t]=by[u];return `<div class="row"><span>${names[u]}</span><div class="rb"><i style="width:${Math.round(c/t*100)}%"></i></div><span>${c}/${t}</span></div>`}).join("")}</div><div class="qbar" style="margin-top:16px"><button class="primary" id="again">Take another mock</button></div>`;
+  $("again").onclick=startMock;renderPath();
+ };
+ timer=setInterval(()=>{left--;tick();if(left<=0)end(sc)},1000);
+ quiz(box,qs,s=>end(s));
+ box.onclick=e=>{const b=e.target.closest(".opts button");if(!b||ended||b.dataset.t)return;const q=qs[res.length];if(!q)return;const ok=+b.dataset.j===q.a;if(ok)sc++;res.push({u:q.u,ok})};
+}
+$("startMock").onclick=startMock;
+
+addEventListener("claude:export",e=>e.detail.setRows("#weeks",all.map(x=>({Week:String(x.i+1),Area:W[x.i].unit,Topic:x.t,Sources:W[x.i].topics[x.j].l.map(k=>L[k][0]+" "+L[k][1]).join("; "),Practice:W[x.i].topics[x.j].p,"Model answer":W[x.i].topics[x.j].a,Rung:RL[R(x.k)]}))));
+renderWeeks();refresh();
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>
