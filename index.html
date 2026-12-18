@@ -214,6 +214,8 @@ details.wkc summary::-webkit-details-marker{display:none}
 .rungs button.on{color:#fff;border-color:transparent}
 .wb ul{margin:0;padding-left:18px}
 .wb li{margin-bottom:6px}
+.tt{min-height:36px;padding:4px 12px;font-size:13.5px;font-weight:600;margin:2px 0 4px;border-color:var(--acc);color:var(--acc);background:var(--bg)}
+.tq{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:6px 0 8px}
 .task{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
 .quiz{border-top:1px solid var(--line);margin:0 18px;padding:16px 0 18px}
 .q{font-weight:600;margin-bottom:10px}
@@ -227,7 +229,7 @@ details.wkc summary::-webkit-details-marker{display:none}
 <main class="band" style="padding-top:0">
  <div class="wrap">
   <h2 style="font-size:clamp(26px,3.5vw,36px);margin-bottom:12px">Week by week</h2>
-  <p class="note"><b>Mark your rung on each topic</b> with I, K, S or S (tap the current rung again to step back). A self-check score of 80% or more lets you lift the week's topics to Knowledge. <b>About the subject half:</b> the <a href="https://www.amrita.edu/admissions/doctoral/" target="_blank" rel="noopener">official syllabus</a> covers only Research Methodology for Social Sciences (Units I–V). Weeks 8–10 use standard postgraduate and UGC NET Psychology topics; confirm them with the department. Every topic has free sources to read and a practice item with a model answer: write your own answer before opening it.</p>
+  <p class="note"><b>Mark your rung on each topic</b> with I, K, S or S (tap the current rung again to step back). Every topic has its own short test; scoring 75% or more lets you mark it as Knowledge. The weekly self-check draws 10 questions from the whole week. <b>About the subject half:</b> the <a href="https://www.amrita.edu/admissions/doctoral/" target="_blank" rel="noopener">official syllabus</a> covers only Research Methodology for Social Sciences (Units I–V). Weeks 8–10 use standard postgraduate and UGC NET Psychology topics; confirm them with the department. Every topic has free sources to read and a practice item with a model answer: write your own answer before opening it.</p>
   <div class="weeks" id="weeks"></div>
  </div>
 </main>
@@ -248,7 +250,7 @@ details.wkc summary::-webkit-details-marker{display:none}
   <div class="head">
    <div>
     <h2>Timed mock test</h2>
-    <p class="tag" style="margin:6px 0 0">25 questions drawn at random from every unit, 30 minutes, scored by unit. <span id="best"></span></p>
+    <p class="tag" style="margin:6px 0 0">25 questions drawn at random from all 232 topic questions, 30 minutes, scored by unit. <span id="best"></span></p>
    </div>
    <div class="timer" id="timer">30:00</div>
   </div>
@@ -489,6 +491,302 @@ const TX=[
 ];
 TX.forEach((ws,i)=>ws.forEach((x,j)=>{W[i].topics[j]=Object.assign({t:W[i].topics[j]},x)}));
 
+const TQ={
+"0-0":[
+["Which feature most distinguishes scientific knowledge from common sense?",["It is held by experts","It rests on systematic, testable observation","It is always quantitative","It never changes"],1,"Science relies on planned, public, testable observation; common sense relies on habit, authority or intuition."],
+["The usual sequence of the scientific method is:",["Theory, data, question, conclusion","Question, hypothesis, observation or test, conclusion","Conclusion, data, hypothesis","Observation only"],1,"A question leads to a testable hypothesis, which is checked against observation before drawing conclusions."],
+["Empiricism holds that knowledge comes mainly from:",["Authority","Reason alone","Observation and experience","Revelation"],2,"Empiricism grounds knowledge in sensory observation, the basis of scientific data collection."],
+["Scientific findings are called tentative because:",["They are usually wrong","They can be revised in light of new evidence","Scientists always disagree","They are unpublished"],1,"Science treats knowledge as provisional: better evidence can overturn or refine it."]],
+"0-1":[
+["Research done to expand theoretical knowledge, with no immediate practical use in mind, is called:",["Applied research","Pure (basic) research","Action research","Evaluation research"],1,"Pure or basic research seeks knowledge for its own sake; applied research targets a practical problem."],
+["A study testing whether short yoga breaks reduce burnout among nurses in one hospital is:",["Pure research","Applied research","Historical research","Purely theoretical"],1,"It addresses a specific practical problem in a real setting."],
+["Action research is best described as:",["Laboratory experiments","Practitioners studying a problem in their own setting through cycles of action and reflection","Archival research","Meta-analysis"],1,"Action research is done by or with practitioners to improve their own practice."],
+["Which statement about pure and applied research is correct?",["Pure research never has practical value","Pure research findings often later inform applied work","Applied research cannot test theory","They must use different statistics"],1,"Basic findings frequently become the foundation for later applications."]],
+"0-2":[
+["A study asking why women with high role strain report lower wellbeing is best described as:",["Descriptive","Exploratory","Explanatory","Evaluative"],2,"Explanatory research looks for causes and mechanisms: the 'why'."],
+["A study testing whether a six-week counselling programme reduces stress is:",["Exploratory research","Evaluation research","Pure research","Historical research"],1,"Evaluation research judges whether a programme or intervention works."],
+["A study estimating how common depression is among college students in Kerala is:",["Descriptive","Explanatory","Exploratory","Evaluative"],0,"Descriptive research documents what exists, such as prevalence."],
+["Exploratory research is most suitable when:",["The topic is new and little is known","Hypotheses are already precise","A programme must be judged","Causes are well established"],0,"Exploratory studies map unfamiliar ground and generate ideas and hypotheses."]],
+"0-3":[
+["Which data collection method is typically qualitative?",["Structured survey with rating scales","In-depth interviews","Randomised experiment","Census count"],1,"In-depth interviews collect rich, open-ended accounts of experience."],
+["The main aim of most qualitative research is to:",["Test hypotheses statistically","Understand meanings and experiences in depth","Generalise to a population","Measure effect sizes"],1,"Qualitative research seeks depth and meaning rather than statistical generalisation."],
+["Mixed-methods research:",["Uses only surveys","Combines qualitative and quantitative approaches in one study","Is a sampling method","Avoids data analysis"],1,"It integrates both approaches to answer a question more fully."],
+["In qualitative research, saturation refers to:",["The point at which new data stop yielding new themes","Reaching statistical significance","Having 30 participants","Covering the whole population"],0,"Saturation signals that further interviews add little new information."]],
+"0-4":[
+["Which step usually comes first in a research study?",["Data analysis","Choosing a sampling method","Identifying the research problem","Writing the report"],2,"Everything else follows from a clearly identified problem."],
+["A literature review mainly helps a researcher to:",["Fill pages","Find what is known, the gaps and suitable methods","Replace data collection","Choose software"],1,"Reviewing literature shows the state of knowledge and where a study can contribute."],
+["Research design is:",["The final report","The overall plan for answering the research question","A statistical test","A questionnaire"],1,"Design sets out how data will be collected and analysed to answer the question."],
+["A pilot study is carried out to:",["Publish results early","Test instruments and procedures on a small group before the main study","Replace the main study","Recruit all participants"],1,"Pilots reveal problems with tools, timing and procedures before full data collection."]],
+"1-0":[
+["Which is a basic assumption of the scientific method?",["Events are random and unknowable","Nature has regularities that can be discovered","Only authority yields truth","Observation is always unreliable"],1,"Science assumes orderly patterns exist and can be found through observation."],
+["Determinism, as assumed in science, means:",["Every event has causes","People never make choices","Results are certain","Research must be experimental"],0,"Science assumes events have causes that can, in principle, be identified."],
+["The goals of science are commonly listed as:",["Description, explanation, prediction and control","Proving theories true","Collecting facts only","Persuasion"],0,"These four goals guide most scientific work in psychology."],
+["Parsimony (Occam's razor) means preferring:",["The most complex explanation","The simplest explanation that fits the evidence","The oldest theory","The most popular theory"],1,"Other things equal, simpler explanations are preferred."]],
+"1-1":[
+["A nomothetic approach aims to:",["Understand one case in full depth","Find general laws that hold across many cases","Describe a culture from inside it","Evaluate a single programme"],1,"Nomothetic means law-seeking across cases; idiographic means understanding the unique case."],
+["A detailed case study of one client's recovery is an example of:",["Nomothetic research","Idiographic research","Experimental research","Correlational research"],1,"It focuses on the unique individual case."],
+["In psychology, the idiographic–nomothetic distinction is closely associated with:",["Gordon Allport","B. F. Skinner","Jean Piaget","Karl Popper"],0,"Allport introduced the distinction into personality psychology."],
+["Which approach best fits a large survey seeking general predictors of burnout?",["Idiographic","Nomothetic","Hermeneutic","Narrative"],1,"Seeking patterns across many people is nomothetic."]],
+"1-2":[
+["Karl Popper's criterion for separating science from non-science is:",["Verifiability","Falsifiability","Objectivity","Parsimony"],1,"Popper held that a scientific claim must be open to being proved false."],
+["Replicability means that:",["Results apply to every population","Other researchers following the same procedure can obtain similar results","The sample is representative","The study has a control group"],1,"Replication by independent researchers is what lets findings be trusted."],
+["Objectivity in research means:",["The researcher has no opinions","Findings do not depend on the researcher's personal bias and can be checked by others","Only numbers are used","Samples are large"],1,"Objectivity is about public, checkable procedures that limit personal bias."],
+["For the logical positivists, verifiability meant a statement is meaningful only if:",["It can be tested by observation","It has been falsified","An expert agrees","It is mathematical"],0,"The verification principle tied meaning to observational testability."]],
+"1-3":[
+["The subjectivist critique of the scientific method in social research argues that:",["Social facts can be measured exactly like objects","Social reality is built from meanings people give it, so it cannot be studied exactly like nature","Statistics are always biased","Only experiments are valid"],1,"Subjectivists (interpretivists) stress meaning and interpretation over natural-science measurement."],
+["Max Weber's term Verstehen refers to:",["Statistical control","Interpretive understanding of the meaning behind actions","Falsification","Random sampling"],1,"Verstehen means understanding action from the actor's point of view."],
+["Which tradition is closest to the subjectivist view?",["Positivism","Interpretivism (including phenomenology)","Behaviourism","Operationalism"],1,"Interpretivism holds that social reality must be understood through meanings."],
+["Reflexivity in qualitative research means:",["Repeating the study","The researcher reflecting on how their own position shapes the research","Showing data in graphs","Reverse-scoring items"],1,"Reflexivity makes the researcher's influence visible and open to scrutiny."]],
+"2-0":[
+["A good research problem is:",["Broad and general","Specific, researchable and significant","Already fully answered","Impossible to measure"],1,"A problem must be focused enough to study and important enough to matter."],
+["Which is the best-formulated research question?",["Is stress bad?","Does role strain predict wellbeing among women in IT jobs in Kochi?","What is life?","Why do people work?"],1,"It names a population, variables and a testable relationship."],
+["The FINER criteria for a research question stand for:",["Feasible, Interesting, Novel, Ethical, Relevant","Fast, Inexpensive, New, Easy, Reliable","Factual, Informed, Narrow, Exact, Random","Formal, Integrated, Neutral, Empirical, Repeatable"],0,"FINER is a widely used checklist for a good research question."],
+["A research gap is:",["A missing page in a thesis","An area where research is absent, conflicting or inadequate","A sampling error","A delay in data collection"],1,"Identifying a gap shows what your study adds."]],
+"2-1":[
+["A conceptual framework in a study:",["Lists the statistical tests","Shows the key concepts and how they are expected to relate","Is the same as the sampling plan","Is written after data analysis"],1,"It maps concepts and assumed relationships, guiding variables and hypotheses."],
+["Research objectives should be:",["Vague and inspiring","Specific and achievable, stating what the study will do","The same as the title","Written after data collection"],1,"Clear objectives guide design, measures and analysis."],
+["A theoretical framework differs from a conceptual framework in that it:",["Is drawn from an established theory","Has no variables","Must be a diagram","Is optional in quantitative research"],0,"A theoretical framework applies an existing theory; a conceptual framework is the researcher's own map of concepts."],
+["Specific objectives, compared with the general objective:",["Restate the title","Break the general aim into measurable parts","Are always hypotheses","Are written by the guide"],1,"Specific objectives make the overall aim operational."]],
+"2-2":[
+["A variable is:",["A fixed value","A characteristic that can take different values","A hypothesis","A sample"],1,"Variables vary across people, places or time."],
+["Gender coded as female, male or other is a:",["Continuous variable","Categorical variable","Ratio variable","Dependent variable in every study"],1,"It has distinct categories with no numeric order."],
+["A construct is:",["A directly observable behaviour","An abstract concept inferred from indicators, such as self-esteem","A statistical test","A sampling frame"],1,"Constructs are not seen directly; they are measured through indicators."],
+["A confounding variable:",["Is the main outcome","Is related to both the IV and DV and can distort the observed relationship","Is the same as a mediator","Never matters in surveys"],1,"Confounds offer an alternative explanation for an observed link."]],
+"2-3":[
+["Reliability refers to:",["Whether a measure captures what it claims to","The consistency of a measure","How large the sample is","Whether findings generalise"],1,"Reliability is consistency; validity is whether you measure the intended construct."],
+["A bathroom scale that always reads 2 kg too heavy is:",["Valid but not reliable","Reliable but not valid","Both reliable and valid","Neither reliable nor valid"],1,"It is consistent (reliable) but systematically wrong (not valid)."],
+["Giving the same test to the same people two weeks apart checks:",["Internal consistency","Test-retest reliability","Construct validity","Inter-rater reliability"],1,"Test-retest reliability measures stability over time."],
+["Content validity asks whether a scale:",["Correlates with a later outcome","Covers the full range of the construct it measures","Gives the same result twice","Agrees between two raters"],1,"Content validity concerns coverage of the construct's domain."]],
+"2-4":[
+["A hypothesis is best defined as:",["A general theory of behaviour","A testable statement of the expected relationship between variables","A research objective","An untested assumption"],1,"A hypothesis predicts a relationship that data can support or reject."],
+["A directional hypothesis:",["States no relationship","Predicts the direction of an effect","Cannot be tested","Is the null hypothesis"],1,"For example: married women will report higher role strain than unmarried women."],
+["Assumptions in a study are:",["Its findings","Conditions taken as true without testing, such as honest responses","Its hypotheses","Always its limitations"],1,"Stating assumptions makes the study's foundations explicit."],
+["The null hypothesis states that:",["There is a relationship between variables","There is no relationship or difference","The sample is biased","The theory is true"],1,"H0 assumes no effect; the test asks whether data make that unlikely."]],
+"3-0":[
+["Concluding that individuals are depressed because their district has a high depression rate is:",["The ecological fallacy","Reductionism","A Type II error","Sampling bias"],0,"Drawing individual-level conclusions from group-level data is the ecological fallacy."],
+["In a study comparing average job satisfaction across 30 companies, the unit of analysis is:",["The employee","The company","The questionnaire item","The day"],1,"Conclusions are about companies, so companies are the unit."],
+["The individualistic fallacy (reductionism) is:",["Drawing conclusions about groups from individual-level data","Measuring too many variables","Random error","Sampling bias"],0,"It is the mirror image of the ecological fallacy."],
+["In a daily-diary study, the lowest-level unit of analysis is:",["The participant","The day, nested within participants","The city","The scale"],1,"Days are repeated observations nested within each person."]],
+"3-1":[
+["Operationalisation means:",["Defining a concept in words","Specifying exactly how a concept will be measured","Choosing a sample","Running the analysis"],1,"It turns an abstract concept into measurable procedures or items."],
+["Conceptualisation means:",["Collecting data","Specifying precisely what a concept means in the study","Picking a sample","Coding data"],1,"It clarifies the concept before deciding how to measure it."],
+["Which is an operational definition of 'stress'?",["Feeling overwhelmed","Score on the Perceived Stress Scale (PSS-10)","A modern problem","Pressure"],1,"It names exactly how stress will be measured."],
+["An indicator is:",["An observable sign used to measure a concept","A hypothesis","A theory","A population"],0,"Indicators are the observable markers of an abstract concept."]],
+"3-2":[
+["If role strain increases guilt, which then lowers wellbeing, guilt is:",["An independent variable","An intervening (mediating) variable","A dependent variable","A control variable"],1,"An intervening variable carries the effect of the independent variable to the dependent variable."],
+["In an experiment, the variable the researcher manipulates is the:",["Dependent variable","Independent variable","Extraneous variable","Intervening variable"],1,"The IV is manipulated; the DV is measured."],
+["A moderator variable:",["Explains how the IV affects the DV","Changes the strength or direction of the IV–DV relationship","Is the outcome","Is always demographic"],1,"Moderators answer 'when' or 'for whom'; mediators answer 'how'."],
+["In 'counselling sessions improve wellbeing', wellbeing is the:",["Independent variable","Dependent variable","Moderator","Control variable"],1,"Wellbeing is the outcome expected to change."]],
+"3-3":[
+["Deductive reasoning in research moves:",["From observations to theory","From theory to hypotheses to observations","From cases to general laws","From data to concepts"],1,"Deduction derives testable hypotheses from theory; induction builds generalisations from observations."],
+["Popper rejected induction because:",["It needs too much data","No number of confirming observations can prove a universal statement","It cannot use statistics","It ignores theory"],1,"However many white swans you see, the next may be black: confirmation never proves a universal claim."],
+["Grounded theory builds theory mainly by:",["Deduction","Induction from data","Falsification","Meta-analysis"],1,"Grounded theory develops concepts from the data upward."],
+["Which is an example of inductive reasoning?",["Moving from a theory to a hypothesis","Observing many cases and forming a general conclusion","Testing a hypothesis","Rejecting the null hypothesis"],1,"Induction generalises from specific observations."]],
+"3-4":[
+["The hypothetico-deductive method:",["Deduces testable hypotheses from a theory and tests them against data","Avoids theory","Collects data without hypotheses","Applies only to qualitative work"],0,"Theory yields predictions; data test them."],
+["A sound theory should be:",["Vague enough to explain everything","Testable, parsimonious and able to explain and predict","Unfalsifiable","Based on one case"],1,"Good theories are testable and economical, and they generate predictions."],
+["'Something will happen sometime to someone' is a weak hypothesis because it:",["Is too specific","Cannot be tested or falsified","Is too short","Is directional"],1,"A hypothesis must make a claim that evidence could contradict."],
+["In quantitative research, theory mainly serves to:",["Decorate the introduction","Generate hypotheses and explain findings","Replace data","Select software"],1,"Theory guides what to test and how to interpret results."]],
+"3-5":[
+["According to Popper, a theory gains credibility by:",["Being confirmed many times","Surviving serious attempts to falsify it","Being accepted by experts","Being complex"],1,"Corroboration comes from passing risky tests."],
+["The logical positivists' criterion of meaning was:",["Falsifiability","Verifiability","Parsimony","Reliability"],1,"They held that meaningful statements must be verifiable by observation."],
+["Popper's black swan example shows that:",["Induction proves universal claims","One contrary observation can refute a universal statement","Swans are rare","Sampling must be random"],1,"A single black swan refutes 'all swans are white'."],
+["Which statistical practice reflects the logic of falsification?",["Proving H1 true","Testing whether data allow us to reject H0","Computing the mean","Drawing a graph"],1,"We never prove a hypothesis; we test whether data are inconsistent with the null."]],
+"3-6":[
+["Cronbach's alpha for a Likert scale measures:",["Test-retest reliability","Internal consistency","Construct validity","Sample adequacy"],1,"Alpha estimates how consistently the items measure the same construct."],
+["A Likert item typically asks respondents to:",["Rank items","Indicate their level of agreement on an ordered scale","Write a paragraph","Answer yes or no only"],1,"Typical response options run from strongly disagree to strongly agree."],
+["Reverse-scored items in a Likert scale are used to:",["Make the scale longer","Reduce acquiescence bias (agreeing with everything)","Make it harder","Measure reliability"],1,"Mixing item directions discourages automatic agreement."],
+["Convergent validity is shown when a new scale:",["Correlates highly with an established measure of the same construct","Correlates zero with everything","Has a high alpha only","Has many items"],0,"Scores should agree with other measures of the same construct."]],
+"4-0":[
+["A sampling frame is:",["The study's conceptual framework","The list of units from which the sample is drawn","The final sample","The sample size formula"],1,"The frame is the operational list of the population."],
+["A population in research is:",["The people living in a city","The whole group the researcher wants to draw conclusions about","The sample","Those who replied"],1,"The population is defined by the research question."],
+["Sampling error is:",["A data entry mistake","The chance difference between a sample statistic and the true population value","Bias from non-response","Using the wrong test"],1,"Even a perfect random sample differs from the population by chance."],
+["A representative sample:",["Is always large","Mirrors the population's key characteristics","Is chosen by convenience","Includes only volunteers"],1,"Representativeness matters more than size alone."]],
+"4-1":[
+["Which is a non-probability method?",["Stratified random","Systematic","Purposive","Multi-stage cluster"],2,"Purposive sampling picks people by judgement, so selection chances are unknown."],
+["In probability sampling:",["Every unit has a known, non-zero chance of selection","The researcher picks typical people","Only volunteers join","Quotas are filled"],0,"Known selection chances allow sampling error to be estimated."],
+["Quota sampling differs from stratified sampling in that quota sampling:",["Uses random selection within groups","Fills group quotas non-randomly","Needs no groups","Is probability-based"],1,"Stratified sampling selects randomly within groups; quota sampling does not."],
+["Why do non-probability samples limit generalisation?",["They are always small","Selection chances are unknown, so bias cannot be estimated","They use interviews","They are expensive"],1,"Without known selection probabilities, representativeness cannot be assessed."]],
+"4-2":[
+["Dividing a population into groups by department and randomly sampling within each is:",["Cluster sampling","Stratified random sampling","Quota sampling","Systematic sampling"],1,"Stratified sampling samples randomly within every stratum, ensuring each is represented."],
+["Choosing every 10th name from a list after a random start is:",["Simple random sampling","Systematic sampling","Snowball sampling","Purposive sampling"],1,"Systematic sampling uses a fixed interval after a random start."],
+["In simple random sampling:",["Every possible sample of size n has an equal chance of selection","The first n names are taken","Every kth unit is taken","Whole groups are sampled"],0,"Pure chance decides who is selected."],
+["A risk of systematic sampling is:",["High cost","Periodicity: a hidden pattern in the list that matches the interval","No frame is needed","Unequal sample sizes"],1,"If the list repeats every k units, the sample can be biased."]],
+"4-3":[
+["Randomly selecting whole schools and surveying all teachers in them is:",["Stratified sampling","Cluster sampling","Quota sampling","Convenience sampling"],1,"Cluster sampling selects groups, not individuals; useful when no list of individuals exists."],
+["Multi-stage sampling:",["Samples at successive levels, such as districts, then schools, then students","Uses one list only","Is a non-probability method","Is the same as snowball sampling"],0,"Each stage narrows the selection down to individuals."],
+["Compared with simple random sampling of the same size, cluster sampling usually has:",["Smaller sampling error","Larger sampling error","No sampling error","Identical precision"],1,"People within a cluster tend to be similar, which reduces precision."],
+["Cluster sampling is most practical when:",["A complete list of individuals exists","The population is spread out and lists exist only for groups","The population is tiny","Quotas are needed"],1,"It saves cost and travel when individuals cannot be listed."]],
+"4-4":[
+["Snowball sampling is most useful for:",["Large national surveys","Hidden or hard-to-reach populations","Experiments","Stratified designs"],1,"Participants refer others, reaching groups with no sampling frame."],
+["Purposive sampling selects participants:",["Randomly","For characteristics relevant to the research question","In alphabetical order","Only if they volunteer"],1,"Selection is deliberate, based on the researcher's judgement."],
+["Convenience sampling means:",["Sampling the most accessible people","Random sampling","Stratified selection","Cluster selection"],0,"It is easy but carries a high risk of bias."],
+["Theoretical sampling is used mainly in:",["Experiments","Grounded theory, choosing cases to develop emerging concepts","National surveys","Meta-analysis"],1,"Cases are chosen as the theory develops."]],
+"4-5":[
+["To halve the standard error of a mean, the sample size must be:",["Doubled","Quadrupled","Halved","Increased by 50%"],1,"Standard error falls with the square root of n, so halving it needs four times the sample."],
+["The required sample size increases when:",["The desired margin of error is smaller","Variability is smaller","The confidence level is lower","The expected effect is larger"],0,"Greater precision needs more cases."],
+["Statistical power is:",["The probability of detecting a true effect","The alpha level","The sample mean","The effect size"],0,"Power = 1 − β; it rises with sample size and effect size."],
+["With SD = 10, a margin of ±2 and 95% confidence, the required sample size is about:",["25","50","96","400"],2,"n = (1.96 × 10 ÷ 2)² ≈ 96."]],
+"5-0":[
+["A codebook:",["Lists each variable, its codes and their meanings","Is a statistics textbook","Stores passwords","Is the questionnaire itself"],0,"It documents how responses were turned into data."],
+["Coding open-ended responses means:",["Deleting them","Grouping answers into categories with numeric or thematic codes","Translating them","Scoring them pass or fail"],1,"Coding makes free-text answers analysable."],
+["Data cleaning involves:",["Making data look better","Checking for and correcting errors, impossible values and missing data","Always removing outliers","Deleting variables"],1,"Cleaning protects the accuracy of later analysis."],
+["Missing values in SPSS should be:",["Entered as 0","Given a code such as 99 that is declared as missing","Filled with random numbers","Always deleted with the whole case"],1,"Declared missing codes keep them out of calculations."]],
+"5-1":[
+["The best graph for the distribution of a continuous variable is a:",["Pie chart","Histogram","Bar chart","Line chart of categories"],1,"Histograms show the shape of a continuous distribution."],
+["A frequency table shows:",["Means","How often each value or category occurs","Correlations","Regression weights"],1,"It counts cases per value or category."],
+["To show the relationship between two continuous variables, use a:",["Bar chart","Scatterplot","Pie chart","Histogram"],1,"Each point plots one person's two scores."],
+["A cross-tabulation (contingency table) shows:",["One variable's mean","The joint distribution of two categorical variables","A time trend","A regression line"],1,"It is the basis of the chi-square test."]],
+"5-2":[
+["In SPSS Data View, each row represents:",["A variable","A case (participant)","An item label","An output table"],1,"Rows are cases; columns are variables."],
+["In SPSS Variable View, the 'Values' column is used to:",["Set decimal places","Attach labels to numeric codes, such as 1 = female","Set column width","Sort the data"],1,"Value labels make codes readable in output."],
+["SPSS data files have the extension:",[".spv",".sav",".sps",".docx"],1,".sav holds data; .spv holds output; .sps holds syntax."],
+["The 'Measure' column in SPSS Variable View records:",["The scale's author","The level of measurement: nominal, ordinal or scale","The mean","The sample size"],1,"SPSS uses it to offer suitable analyses and charts."]],
+"5-3":[
+["Ranking participants as 1st, 2nd and 3rd is which level of measurement?",["Nominal","Ordinal","Interval","Ratio"],1,"Ordinal data have order but unequal or unknown gaps."],
+["Monthly income in rupees is measured at the:",["Nominal level","Ordinal level","Interval level","Ratio level"],3,"It has equal intervals and a true zero, so it is ratio."],
+["Temperature in °C is measured at the:",["Nominal level","Ordinal level","Interval level","Ratio level"],2,"Equal intervals but no true zero: 0 °C is not 'no temperature'."],
+["Blood group (A, B, AB, O) is:",["Nominal","Ordinal","Interval","Ratio"],0,"Categories with no order."]],
+"5-4":[
+["For a strongly skewed variable such as income, the best measure of central tendency is usually the:",["Mean","Median","Mode","Range"],1,"The median resists extreme values that pull the mean."],
+["Which measure of central tendency can be used with nominal data?",["Mean","Median","Mode","Standard deviation"],2,"Only the mode applies to unordered categories."],
+["The mean of 2, 4, 6 and 8 is:",["4","5","6","20"],1,"20 ÷ 4 = 5."],
+["In a positively skewed distribution, typically:",["The mean is below the median","The mean is above the median","The mean equals the mode","The mode is above the mean"],1,"The long right tail pulls the mean above the median."]],
+"5-5":[
+["Standard deviation tells you:",["The middle value","How spread out scores are around the mean","The most frequent score","The difference between highest and lowest"],1,"SD summarises typical distance from the mean; the range is highest minus lowest."],
+["The range of 3, 7, 9 and 15 is:",["9","12","15","3"],1,"15 − 3 = 12."],
+["Variance is:",["The square root of the standard deviation","The square of the standard deviation","Half the range","The mean deviation"],1,"SD is the square root of the variance."],
+["In a normal distribution, roughly what share of scores lie within ±1 SD of the mean?",["50%","68%","95%","99.7%"],1,"About 68%, 95% within ±2 SD and 99.7% within ±3 SD."]],
+"6-0":[
+["A Type I error is:",["Failing to reject a false null hypothesis","Rejecting a true null hypothesis","Using the wrong test","Having too small a sample"],1,"Type I is a false positive; its probability is alpha (often .05)."],
+["A p-value of .03 means:",["There is a 3% chance H0 is true","If H0 were true, results this extreme would occur about 3% of the time","The effect is large","There is a 97% chance H1 is true"],1,"The p-value is conditional on H0 being true."],
+["A Type II error is:",["Rejecting a true H0","Failing to reject a false H0","Using the wrong test","Finding a small effect"],1,"Type II is a false negative; larger samples reduce it."],
+["Lowering alpha from .05 to .01:",["Increases Type I error","Reduces Type I error but raises the risk of Type II error","Has no effect","Increases power"],1,"A stricter threshold trades false positives for false negatives."],
+["Cohen's d reports:",["Statistical significance","Effect size for a difference between two means","Reliability","Sample size"],1,"d expresses a mean difference in standard-deviation units."]],
+"6-1":[
+["To test whether marital status (single or married) is associated with job type (IT or non-IT), use:",["Independent t test","Chi-square test","One-way ANOVA","Pearson correlation"],1,"Chi-square tests association between two categorical variables."],
+["Comparing mean wellbeing scores across three age groups needs:",["Paired t test","Chi-square","One-way ANOVA","Factor analysis"],2,"ANOVA compares means of three or more groups."],
+["Comparing the mean scores of an intervention group and a control group after treatment uses:",["Independent-samples t test","Chi-square","Correlation","Cluster analysis"],0,"Two independent group means: independent t test."],
+["To compare the same women's stress before and after an intervention, use:",["Independent t test","Paired-samples t test","Chi-square","One-way ANOVA"],1,"Repeated measures on the same people need a paired test."]],
+"6-2":[
+["A correlation of r = −0.80 between role strain and wellbeing means:",["A weak positive relationship","A strong negative relationship","Role strain causes low wellbeing","No relationship"],1,"Strong and negative: as one rises the other falls. Correlation alone does not show cause."],
+["Pearson's r ranges from:",["0 to 1","−1 to +1","−100 to +100","0 to infinity"],1,"−1 is a perfect negative and +1 a perfect positive relationship."],
+["In multiple regression, R² tells you:",["The slope","The proportion of variance in the DV explained by the predictors","The p-value","The sample size"],1,"R² of .30 means the predictors explain 30% of the variance."],
+["For two ordinal (ranked) variables, the suitable correlation is:",["Pearson's r","Spearman's rho","Cohen's d","Cronbach's alpha"],1,"Spearman's rho works on ranks."]],
+"6-3":[
+["Predicting which group a person belongs to (for example leader or non-leader) from several scores uses:",["Discriminant analysis","Factor analysis","Chi-square","ANOVA"],0,"Discriminant analysis predicts group membership from predictors."],
+["MANOVA is used when there are:",["One DV and one IV","Two or more related dependent variables","Only categorical variables","No groups"],1,"It tests group differences on several DVs at once."],
+["Running many separate ANOVAs instead of one MANOVA mainly risks:",["Lower Type I error","Inflated Type I error (false positives)","Smaller samples","Multicollinearity only"],1,"Each extra test adds another chance of a false positive."],
+["A common MANOVA test statistic is:",["Wilks' lambda","Cronbach's alpha","Cohen's kappa","Spearman's rho"],0,"Wilks' lambda, Pillai's trace and others test the multivariate effect."]],
+"6-4":[
+["Reducing 40 questionnaire items to a few underlying dimensions uses:",["Cluster analysis","Factor analysis","Discriminant analysis","Regression"],1,"Factor analysis groups correlated items into latent factors."],
+["Cluster analysis groups:",["Variables into factors","Cases (people) into similar groups","Items by reliability","Hypotheses"],1,"It finds subgroups of similar participants."],
+["In factor analysis, a factor loading is:",["The correlation between an item and a factor","The sample size","The p-value","The total of eigenvalues"],0,"High loadings show which items define a factor."],
+["Kaiser's criterion retains factors with eigenvalues:",["Below 1","Greater than 1","Equal to 0","Above 10"],1,"It is a common, if rough, rule for how many factors to keep."]],
+"6-5":[
+["The usual structure of a research report (IMRaD) is:",["Introduction, Methods, Results, Discussion","Index, Materials, Review, Data","Ideas, Methods, Results, Data","Introduction, Measures, Review, Design"],0,"IMRaD is the standard structure of empirical papers."],
+["The Results section should:",["Interpret findings at length","Report findings objectively, including non-significant ones","Repeat the introduction","Give recommendations"],1,"Interpretation belongs in the Discussion."],
+["Limitations in a report should be:",["Hidden","Stated honestly, with their likely effect on the conclusions","Mentioned only in the abstract","Avoided"],1,"Honest limitations make conclusions credible."],
+["The citation style most used in psychology is:",["MLA","APA","Chicago footnotes","IEEE"],1,"APA style, currently the 7th edition."]],
+"7-0":[
+["Rogers' core conditions for therapeutic change are:",["Insight, catharsis and transference","Empathy, unconditional positive regard and congruence","Assessment, goal-setting and homework","Warmth, advice and reassurance"],1,"These three are central to the person-centred approach."],
+["In person-centred theory, incongruence is a gap between:",["Id and ego","Self-concept and actual experience","Thought and behaviour","Client and therapist"],1,"Rogers saw distress as arising from this mismatch."],
+["Person-centred therapy is called non-directive because:",["The counsellor follows the client's lead rather than advising","There are no sessions","It uses medication","It is group-based"],0,"The client directs the content and pace."],
+["Rogers' term for the innate drive toward growth is the:",["Actualising tendency","Libido","Reinforcement schedule","Schema"],0,"The actualising tendency moves people toward growth when conditions allow."]],
+"7-1":[
+["In CBT, identifying and challenging distorted automatic thoughts is called:",["Systematic desensitisation","Cognitive restructuring","Free association","Reflection of feeling"],1,"Cognitive restructuring targets unhelpful thinking patterns."],
+["In Beck's cognitive model, the cognitive triad is negative views of:",["Self, world and future","Past, present and future","Mother, father and self","Work, home and health"],0,"The triad is characteristic of depression."],
+["Behavioural activation is mainly used for:",["Specific phobias","Depression, by increasing rewarding activities","Psychosis","Insomnia only"],1,"It counters withdrawal and avoidance in depression."],
+["In Ellis's REBT, the ABC model's B stands for:",["Behaviour","Beliefs","Bias","Baseline"],1,"Activating event, Beliefs, Consequences."]],
+"7-2":[
+["Transference is:",["The client redirecting feelings about significant others onto the therapist","The therapist's homework","A CBT technique","A memory test"],0,"It is a central concept in psychodynamic work."],
+["Free association is a technique of:",["Person-centred therapy","Psychoanalysis","CBT","Gestalt therapy"],1,"Clients say whatever comes to mind to reveal unconscious material."],
+["Existential therapy focuses mainly on:",["Unconscious drives","Meaning, freedom, responsibility and mortality","Reinforcement schedules","Family roles"],1,"It addresses the givens of human existence."],
+["Gestalt therapy is associated with:",["Fritz Perls","Aaron Beck","Albert Ellis","Murray Bowen"],0,"Perls developed Gestalt therapy with a focus on present awareness."]],
+"7-3":[
+["'Differentiation of self' is a key concept in:",["Structural family therapy","Bowen family systems theory","Solution-focused therapy","Gestalt therapy"],1,"Bowen described the ability to stay oneself while emotionally connected to family."],
+["Triangulation in family systems theory refers to:",["A three-generation genogram","Drawing a third person into a two-person conflict to reduce tension","Three therapy sessions","Three siblings"],1,"Tension between two people is detoured through a third."],
+["Structural family therapy was developed by:",["Salvador Minuchin","Carl Rogers","Albert Ellis","Aaron Beck"],0,"Minuchin focused on family structure, boundaries and subsystems."],
+["A genogram is:",["A family diagram showing relationships and patterns across generations","A genetic test","An IQ chart","A treatment plan"],0,"Genograms map family history and relationships."]],
+"7-4":[
+["Confidentiality may be broken when:",["The client's friend asks","There is a serious risk of harm to the client or others, as the law or ethics code requires","The counsellor wishes","The session ends"],1,"Limits of confidentiality should be explained at the start."],
+["A dual relationship is:",["Two counsellors seeing one client","The counsellor holding another role with the client, such as friend or employer","Couples counselling","Supervision"],1,"Dual relationships risk exploitation and impaired judgement."],
+["Bordin's working alliance consists of:",["Bond, agreement on goals and agreement on tasks","Fees, time and place","Diagnosis and medication","Homework only"],0,"The alliance predicts outcome across therapies."],
+["Informed consent in counselling should cover:",["Only the fee","The nature of counselling, limits of confidentiality and the right to withdraw","The counsellor's personal life","A guaranteed cure"],1,"Clients need enough information to choose freely."]],
+"8-0":[
+["The current text revision of the American diagnostic manual is:",["DSM-IV-TR","DSM-5-TR","ICD-10","DSM-5.1"],1,"DSM-5-TR was published in 2022; ICD-11 is the WHO classification."],
+["ICD-11 is published by:",["The American Psychiatric Association","The World Health Organization","NIMHANS","The Rehabilitation Council of India"],1,"ICD is the WHO's International Classification of Diseases."],
+["A categorical approach to diagnosis treats disorders as:",["Present or absent","Points on a continuum","Personality traits","Statistical errors"],0,"A dimensional approach, by contrast, rates severity on a continuum."],
+["Official health statistics in India classify disorders using:",["DSM-5","The WHO's ICD","RDoC","No system"],1,"India reports health data using the ICD."]],
+"8-1":[
+["The minimum duration of symptoms for a major depressive episode (DSM-5-TR) is:",["2 weeks","1 month","6 months","2 years"],0,"Symptoms must be present most of the day, nearly every day, for at least two weeks."],
+["Generalised anxiety disorder requires excessive worry for at least:",["2 weeks","1 month","6 months","1 year"],2,"DSM-5-TR requires at least six months."],
+["Panic attacks are:",["Gradual, lasting days","Sudden surges of intense fear that peak within minutes","Always triggered by phobias","A mood disorder"],1,"They peak within minutes and include physical symptoms."],
+["Bipolar I disorder requires at least one:",["Depressive episode","Manic episode","Panic attack","Psychotic episode"],1,"A single manic episode is enough for bipolar I."]],
+"8-2":[
+["In the diathesis-stress model, 'diathesis' means:",["Stress","A predisposition or vulnerability","Treatment","A symptom"],1,"Disorder emerges when vulnerability meets enough stress."],
+["The biopsychosocial model was proposed by:",["George Engel","Sigmund Freud","Aaron Beck","Albert Bandura"],0,"Engel (1977) argued for integrating biological, psychological and social factors."],
+["Under the same stress, two people may differ in outcome because:",["One is lying","They differ in underlying vulnerability","Stress cannot be measured","Diagnosis is random"],1,"Vulnerability determines how much stress triggers disorder."],
+["Protective factors are:",["Causes of disorder","Characteristics that reduce the risk of disorder under stress, such as social support","Symptoms","Medications only"],1,"They buffer the effect of stress."]],
+"8-3":[
+["Norms of a test are:",["Its items","Reference scores from a defined group used to interpret an individual's score","Its reliability coefficient","Its price"],1,"Norms tell you where a score stands relative to a comparison group."],
+["A standardised test is one that:",["Is easy","Is given and scored in a uniform way, with established norms","Has no norms","Is computer-based"],1,"Uniform administration makes scores comparable."],
+["A z-score of +1.5 means the score is:",["1.5 points above the mean","1.5 standard deviations above the mean","At the 15th percentile","Invalid"],1,"z = (score − mean) ÷ SD."],
+["Criterion validity is shown when test scores:",["Correlate with a relevant outcome or established criterion","Are consistent over time","Cover the content","Have a high alpha"],0,"Concurrent and predictive validity are its two forms."]],
+"8-4":[
+["The PHQ-9 is mainly used to screen for:",["Anxiety","Depression","Psychosis","Dementia"],1,"It has 9 items scored 0–3, total 0–27."],
+["The GAD-7 total score ranges from:",["0–21","0–27","0–63","1–10"],0,"7 items scored 0–3; 5, 10 and 15 mark mild, moderate and severe."],
+["A screening tool is designed to:",["Give a final diagnosis","Identify people who may need a fuller assessment","Replace the clinical interview","Measure IQ"],1,"Screening flags possible cases; diagnosis needs full assessment."],
+["The Beck Depression Inventory-II has how many items?",["9","21","40","60"],1,"21 items, each scored 0–3."]],
+"9-0":[
+["Asch's line-judgement studies showed that people:",["Never conform","Often went along with a clearly wrong group answer","Always resisted pressure","Were hypnotised"],1,"Many participants conformed on at least some trials."],
+["Cognitive dissonance (Festinger) is:",["Agreement between beliefs","Discomfort from holding inconsistent beliefs or acting against one's beliefs","A memory error","Group polarisation"],1,"People reduce dissonance by changing beliefs or behaviour."],
+["The fundamental attribution error is:",["Over-attributing others' behaviour to personality rather than situation","Blaming the situation for one's own success","Forgetting names","Stereotyping by age"],0,"We underestimate situational pressures on others."],
+["Obedience to authority was famously studied by:",["Stanley Milgram","Solomon Asch","Muzafer Sherif","Leon Festinger"],0,"Milgram's experiments in the 1960s."]],
+"9-1":[
+["'A theory of role strain' (1960) was written by:",["Erving Goffman","William J. Goode","Talcott Parsons","Robert Merton"],1,"Goode described role strain as the felt difficulty of meeting role obligations."],
+["Role conflict arises when:",["One role has too many tasks","The demands of two or more roles clash","Roles are unclear only","A person holds one role"],1,"For example, being a manager and a mother at the same time."],
+["Role overload means:",["Too many demands to meet with the available time and resources","Having no roles","Clear roles","Role reversal"],0,"Overload is a common component of role strain."],
+["Work–family conflict is usually described as running:",["Only from work to family","Only from family to work","Both from work to family and from family to work","In neither direction"],2,"The two directions have different causes and effects."]],
+"9-2":[
+["In Erikson's theory, the central task of young adulthood is:",["Identity vs role confusion","Intimacy vs isolation","Generativity vs stagnation","Industry vs inferiority"],1,"Intimacy vs isolation follows the adolescent identity stage."],
+["Erikson's stage for middle adulthood is:",["Identity vs role confusion","Generativity vs stagnation","Integrity vs despair","Trust vs mistrust"],1,"It concerns contributing to the next generation through work and care."],
+["Levinson's model of adult development emphasises:",["Seasons and transitions in adult life","Reinforcement","Infant attachment","Moral reasoning"],0,"Levinson described eras and transitions across adulthood."],
+["Attachment theory was developed mainly by:",["John Bowlby","B. F. Skinner","Carl Rogers","Jean Piaget"],0,"Bowlby, later extended by Ainsworth."]],
+"9-3":[
+["Self-efficacy, a person's belief in their capability to succeed at a task, was proposed by:",["Rotter","Bandura","Seligman","Maslow"],1,"Bandura's social cognitive theory; Rotter proposed locus of control."],
+["Bandura considers the strongest source of self-efficacy to be:",["Verbal persuasion","Mastery experiences","Emotional states","Reading"],1,"Succeeding at a task builds the most robust self-efficacy."],
+["Self-efficacy differs from self-esteem in that self-efficacy is:",["General self-worth","Belief in one's capability to perform specific tasks","A fixed personality trait","Always high"],1,"Self-esteem is about worth; self-efficacy is about capability."],
+["Vicarious experience as a source of self-efficacy means:",["Seeing similar others succeed","Being told you can do it","Your own success","Physical arousal"],0,"Role models who resemble you raise your own belief."]],
+"9-4":[
+["Ryff's model of psychological wellbeing includes:",["Autonomy, environmental mastery, personal growth, positive relations, purpose in life and self-acceptance","Happiness only","Income and health","Intelligence"],0,"Ryff's six dimensions describe eudaimonic wellbeing."],
+["Hedonic wellbeing refers to:",["Meaning and growth","Pleasure and life satisfaction","Physical fitness","Income"],1,"Eudaimonic wellbeing refers to meaning and growth."],
+["Seligman's PERMA model includes:",["Positive emotion, engagement, relationships, meaning and accomplishment","Personality, emotion, reason, memory, attention","Planning, effort, resilience, mastery, ambition","None of these"],0,"PERMA lists five elements of flourishing."],
+["The WHO-5 Wellbeing Index has how many items?",["5","10","20","40"],0,"Five items, each rated 0–5."]],
+"10-0":[
+["A strong opening for a research proposal states:",["Your life story","The problem, the gap and why it matters, in a few sentences","The statistical software","The fees"],1,"Examiners want the problem and its importance first."],
+["A research gap is best supported by:",["Your opinion","Citing what existing studies have and have not done","The title","A long methods section"],1,"Evidence from the literature shows the gap is real."],
+["A two-page proposal for an interview should prioritise:",["A long list of references","A clear question, design and feasibility","Budget detail","Appendices"],1,"Short proposals must show you can do the study."]],
+"10-1":[
+["In a wait-list control design:",["The control group never receives the intervention","The control group receives the intervention after the trial period","There is no randomisation","Participants choose their group"],1,"Controls wait, then get the intervention: ethical and still comparable."],
+["The main advantage of a daily-diary design over a one-time survey is that it:",["Is cheaper","Captures within-person, day-to-day change","Needs no consent","Always needs a smaller sample"],1,"It shows how strain and mood move together day by day."],
+["If asked 'why randomise?', the best answer is that randomisation:",["Is traditional","Balances unknown confounders between groups, so differences can be attributed to the intervention","Saves time","Makes groups unequal"],1,"Random assignment supports causal conclusions."]],
+"10-2":[
+["When asked 'why this guide?', the strongest answer:",["Says they are famous","Links specific parts of their research to your question and design","Mentions convenience","Avoids specifics"],1,"Specific links show you have done your homework."],
+["Linking your topic to your counselling practice in an interview mainly shows:",["Bias","Motivation and access to participants or data","That research is unnecessary","That you may drop out"],1,"It answers both 'why you?' and 'is it feasible?'."],
+["A good answer to 'why Amrita?' refers to:",["The campus food","Relevant research centres, faculty and fit with your topic","Rankings only","Nothing specific"],1,"Point to the women's empowerment centre and faculty interests."]],
+"10-3":[
+["The most convincing plan for a part-time PhD shows:",["Vague intentions","Protected weekly research hours, milestones and data access","Leaving your job","Minimal contact with the guide"],1,"Concrete time and milestones reassure the panel."],
+["The minimum duration for a part-time PhD stated on an Amrita page is:",["2 years","3 years","5 years","10 years"],2,"Plan around five years with clear yearly milestones."],
+["Regular supervisor contact is best shown by:",["Promising to email sometimes","Committing to scheduled meetings and progress reports","Waiting until the thesis is done","None of these"],1,"Amrita requires monthly meetings and half-yearly reports."]],
+"10-4":[
+["Before the interview, reading your guide's recent papers helps you to:",["Flatter them","Connect your proposal to their work and ask informed questions","Copy their ideas","Avoid questions"],1,"It shows genuine fit."],
+["The quickest way to find a guide's recent work is:",["Asking other students only","Their faculty page and Google Scholar profile","Social media","Newspapers"],1,"Both list recent publications."],
+["A good summary of a paper includes:",["Every detail","Its question, method, main finding and link to your work","Only the title","The journal's impact factor"],1,"Three sentences plus one link to your study is enough."]]
+};
+const MIX={"11-0":{n:10,f:()=>true,t:"Mixed test across all topics"},"11-1":{n:10,f:null,t:"Weak-spot test from your lowest-rung topics"},"11-2":{n:10,f:k=>+k.split("-")[0]<=6,t:"Research methodology test (Paper 1 style)"},"11-3":{n:10,f:k=>{const w=+k.split("-")[0];return w>=7&&w<=9},t:"Psychology subject test (Paper 2 style)"},"11-4":{n:12,f:()=>true,t:"Final mixed test"}};
+Q.length=0;Object.keys(TQ).forEach(k=>{const i=+k.split("-")[0];TQ[k].forEach(([q,o,a,e])=>Q.push({u:W[i].u,k,q,o,a,e}))});
+
 const KEY="amrita-phd-path-v1";
 const RN=["","I","K","S","S"],RL=["Not started","Information","Knowledge","Skill","Success"],RC=["","var(--r1)","var(--r2)","var(--r3)","var(--r4)"];
 let st={done:{},rung:{},best:null,open:0,start:null};
@@ -543,12 +841,12 @@ function renderFunnel(){
 
 function renderWeeks(){
  $("weeks").innerHTML=W.map((w,i)=>{
-  const n=unitQs(w.u).length;
+  const n=Math.min(10,Q.filter(q=>+q.k.split("-")[0]===i).length);
   return `<details class="wkc" id="wk${i}" ${st.open===i?"open":""}>
   <summary><span class="wn">${i+1}</span><span class="wt"><h3>${esc(w.t)}</h3><small>${esc(w.unit)}</small></span><span class="wp" id="wp${i}"></span></summary>
-  <div class="wb"><div><h4>Topics, sources and practice</h4>${w.topics.map((t,j)=>`<div class="tp" id="tp${i}-${j}"><span class="tn">${esc(t.t)}</span><div class="rungs" role="group" aria-label="Rung for ${esc(t.t)}">${[1,2,3,4].map(r=>`<button data-k="${i}-${j}" data-r="${r}" title="${RL[r]}" aria-label="${RL[r]}">${RN[r]}</button>`).join("")}</div><div class="tx"><div class="lk">${t.l.map(k=>`<a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])}</a>`).join("")}</div><details class="pr"><summary>Practice</summary><p>${esc(t.p)}</p><details class="ma"><summary>Show model answer</summary><p>${esc(t.a)}</p></details></details></div></div>`).join("")}</div>
+  <div class="wb"><div><h4>Topics, sources and practice</h4>${w.topics.map((t,j)=>`<div class="tp" id="tp${i}-${j}"><span class="tn">${esc(t.t)}</span><div class="rungs" role="group" aria-label="Rung for ${esc(t.t)}">${[1,2,3,4].map(r=>`<button data-k="${i}-${j}" data-r="${r}" title="${RL[r]}" aria-label="${RL[r]}">${RN[r]}</button>`).join("")}</div><div class="tx"><div class="lk">${t.l.map(k=>`<a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])}</a>`).join("")}</div><button class="tt" data-tt="${i}-${j}">Test this topic · ${tqN(i+"-"+j)} questions</button><details class="pr"><summary>Practice</summary><p>${esc(t.p)}</p><details class="ma"><summary>Show model answer</summary><p>${esc(t.a)}</p></details></details><div class="tq" id="tq${i}-${j}" hidden></div></div></div>`).join("")}</div>
   <div><h4>Read</h4><ul>${w.read.map(r=>`<li>${esc(r)}</li>`).join("")}</ul><div class="task"><h4 style="margin-top:0">Do (builds Skill)</h4>${esc(w.task)}</div>
-  ${n?`<button class="primary" data-quiz="${i}">Check yourself (${n} questions)</button>`:`<p class="tag">Practise answers aloud to someone: that is the Success rung for interview topics.</p>`}</div></div>
+  ${n?`<button class="primary" data-quiz="${i}">Check yourself (${n} questions)</button>`:`<p class="tag">Each topic above has its own test. Use them, then the timed mock below.</p>`}</div></div>
   <div class="quiz" id="qz${i}" hidden></div></details>`}).join("");
  W.forEach((_,i)=>updWeek(i));
 }
@@ -600,7 +898,7 @@ function renderPanel(){
  <h4>Unlocks directly</h4><div class="rel">${rel(POST[sel])}</div>
  <h4>Learn it</h4><div class="lk">${t.l.map(k=>`<a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])}</a>`).join("")}</div>
  <details><summary>Practice</summary><p>${esc(t.p)}</p><details class="ans"><summary>Show model answer</summary><p>${esc(t.a)}</p></details></details>
- <p style="margin:12px 0 0"><button data-go="${sel}">Open in week ${x.i+1}</button></p>`;
+ <p style="margin:12px 0 0"><button class="tt" data-tt="${sel}">Test this topic · ${tqN(sel)} questions</button></p><div class="tq" id="tqp" hidden></div><p style="margin:12px 0 0"><button data-go="${sel}">Open in week ${x.i+1}</button></p>`;
  updWeek(x.i);
 }
 $("mapWrap").addEventListener("click",e=>{const b=e.target.closest(".nd");if(b){mapSelect(b.dataset.n===sel?null:b.dataset.n,false);return}});
@@ -615,6 +913,31 @@ $("zFit").onclick=()=>{const w=$("mapWrap");setZoom(Math.min((w.clientWidth-8)/M
  addEventListener("pointermove",e=>{if(!d)return;w.scrollLeft=d.l-(e.clientX-d.x);w.scrollTop=d.t-(e.clientY-d.y)});
  addEventListener("pointerup",()=>{d=null;w.classList.remove("drag")});}
 
+
+const tqN=k=>TQ[k]?TQ[k].length:MIX[k]?MIX[k].n:0;
+function topicQs(k){
+ if(TQ[k])return shuffle(Q.filter(q=>q.k===k));
+ const m=MIX[k];if(!m)return [];
+ let pool;
+ if(m.f)pool=Q.filter(q=>m.f(q.k));
+ else{const ks=all.filter(x=>TQ[x.k]).sort((a,b)=>R(a.k)-R(b.k)).slice(0,6).map(x=>x.k);pool=Q.filter(q=>ks.includes(q.k))}
+ return shuffle(pool).slice(0,m.n);
+}
+function runTopic(k,box){
+ const qs=topicQs(k);if(!qs.length)return;box.hidden=false;
+ const head=MIX[k]?`<p class="tag" style="margin:0 0 6px">${esc(MIX[k].t)}</p>`:"";
+ quiz(box,qs,(sc,r)=>{const pass=sc/r.length>=.75,low=R(k)<2&&!MIX[k];
+  box.innerHTML=`${head}<p class="q">You scored ${sc} of ${r.length}.</p><p class="tag">${pass?(MIX[k]?"Good: you're on track.":"Knowledge-level. Next, use the practice item to build Skill."):"Not yet. Reread the sources for this topic, then retest."}</p><div class="qbar">${pass&&low?`<button class="primary" data-liftk="${k}">Mark as Knowledge</button>`:""}<button data-tt="${k}">Retake</button></div>`});
+ if(head)box.insertAdjacentHTML("afterbegin",head);
+ box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-tt]");
+ if(t){const k=t.dataset.tt,box=t.closest("#mPanel")?$("tqp"):$("tq"+k);runTopic(k,box);return}
+ const lk=e.target.closest("[data-liftk]");
+ if(lk){const k=lk.dataset.liftk;setR(k,Math.max(2,R(k)));lk.replaceWith(Object.assign(document.createElement("span"),{className:"tag",textContent:"Marked as Knowledge."}))}
+});
+
 const refresh=()=>{renderGoal();renderPath();renderFunnel();mapBadges();if(sel)renderPanel()};
 const setR=(k,r)=>{st.rung[k]=r;delete st.done[k];save();updWeek(+k.split("-")[0]);refresh()};
 
@@ -623,7 +946,8 @@ function quiz(box,qs,onEnd){
  const show=()=>{
   if(k>=qs.length){onEnd(score,res);return}
   const q=qs[k];
-  box.innerHTML=`<div class="tag">Question ${k+1} of ${qs.length}</div><p class="q">${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join("")}</div><p class="fbk" aria-live="polite"></p><div class="qbar"></div>`;
+  const ord=shuffle([...q.o.keys()]);
+  box.innerHTML=`<div class="tag">Question ${k+1} of ${qs.length}</div><p class="q">${esc(q.q)}</p><div class="opts">${ord.map(j=>`<button data-j="${j}">${esc(q.o[j])}</button>`).join("")}</div><p class="fbk" aria-live="polite"></p><div class="qbar"></div>`;
   box.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
    const j=+b.dataset.j,ok=j===q.a;if(ok)score++;res.push({u:q.u,ok});
    box.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add("right")});
@@ -648,14 +972,14 @@ document.addEventListener("click",e=>{
  if(lift){const i=+lift.dataset.lift;W[i].topics.forEach((_,j)=>{const k=i+"-"+j;if(R(k)<2)st.rung[k]=2});save();updWeek(i);refresh();lift.replaceWith(Object.assign(document.createElement("p"),{className:"tag",textContent:"Done: this week's topics are at Knowledge. Now do the task to reach Skill."}));return}
  const qb=e.target.closest("[data-quiz]");
  if(qb){const i=+qb.dataset.quiz,box=$("qz"+i);box.hidden=false;
-  quiz(box,shuffle(unitQs(W[i].u)),(sc,r)=>{const pass=sc/r.length>=.8;box.innerHTML=`<p class="q">You scored ${sc} of ${r.length}.</p><p class="tag">${pass?"That is Knowledge-level. Lift the week's topics, then do the task to build Skill.":"Not yet Knowledge. Reread the topics behind the questions you missed, then try again."}</p><div class="qbar">${pass&&learned(i)<W[i].topics.length?`<button class="primary" data-lift="${i}">Lift this week's topics to Knowledge</button>`:""}<button data-quiz="${i}">Try again</button></div>`});
+  quiz(box,shuffle(Q.filter(q=>+q.k.split("-")[0]===i)).slice(0,10),(sc,r)=>{const pass=sc/r.length>=.8;box.innerHTML=`<p class="q">You scored ${sc} of ${r.length}.</p><p class="tag">${pass?"That is Knowledge-level. Lift the week's topics, then do the task to build Skill.":"Not yet Knowledge. Reread the topics behind the questions you missed, then try again."}</p><div class="qbar">${pass&&learned(i)<W[i].topics.length?`<button class="primary" data-lift="${i}">Lift this week's topics to Knowledge</button>`:""}<button data-quiz="${i}">Try again</button></div>`});
   box.scrollIntoView({behavior:"smooth",block:"nearest"});}
 });
 $("gMark").onclick=()=>{const k=$("gMark").dataset.k;if(k)setR(k,Math.max(2,R(k)))};
 $("start").addEventListener("change",e=>{if(e.target.value){st.start=e.target.value;save();refresh()}});
 
 let timer=null;
-const names={U1:"Unit I",U2:"Unit II",U3:"Unit III",U4:"Unit IV",U5:"Unit V",S1:"Counselling",S2:"Abnormal & assessment",S3:"Social & developmental"};
+const names={U1:"Unit I",U2:"Unit II",U3:"Unit III",U4:"Unit IV",U5:"Unit V",S1:"Counselling",S2:"Abnormal & assessment",S3:"Social & developmental",IV:"Interview"};
 function startMock(){
  const box=$("mockBox");let left=1800,sc=0,res=[],ended=false;clearInterval(timer);
  const tick=()=>{$("timer").textContent=`${pad(Math.floor(left/60))}:${pad(left%60)}`};
