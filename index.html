@@ -214,6 +214,12 @@ details.wkc summary::-webkit-details-marker{display:none}
 .rungs button.on{color:#fff;border-color:transparent}
 .wb ul{margin:0;padding-left:18px}
 .wb li{margin-bottom:6px}
+.rdw{margin:4px 0 6px}.rdw>summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--mut)}
+.rdl{list-style:none;margin:6px 0 2px;padding:0;display:grid;gap:4px}
+.rdl li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.45;padding:5px 8px;border-radius:8px;border:1px solid transparent}
+.rdl li b{flex:0 0 22px;height:22px;border-radius:6px;color:#fff;display:grid;place-items:center;font-size:12px}
+.rdl li em{font-style:normal;font-weight:600}
+.rdl li.on{border-color:var(--acc);background:var(--bg)}
 .tt{min-height:36px;padding:4px 12px;font-size:13.5px;font-weight:600;margin:2px 0 4px;border-color:var(--acc);color:var(--acc);background:var(--bg)}
 .tq{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:6px 0 8px}
 .task{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
@@ -787,6 +793,73 @@ const TQ={
 const MIX={"11-0":{n:10,f:()=>true,t:"Mixed test across all topics"},"11-1":{n:10,f:null,t:"Weak-spot test from your lowest-rung topics"},"11-2":{n:10,f:k=>+k.split("-")[0]<=6,t:"Research methodology test (Paper 1 style)"},"11-3":{n:10,f:k=>{const w=+k.split("-")[0];return w>=7&&w<=9},t:"Psychology subject test (Paper 2 style)"},"11-4":{n:12,f:()=>true,t:"Final mixed test"}};
 Q.length=0;Object.keys(TQ).forEach(k=>{const i=+k.split("-")[0];TQ[k].forEach(([q,o,a,e])=>Q.push({u:W[i].u,k,q,o,a,e}))});
 
+const RD={
+"0-0":["Can define science, research and the steps of the scientific method","Can explain how science differs from common sense, authority and intuition; topic test 75%+","Writes the three-sentence contrast without notes, using empiricism and testability","Spots a non-scientific claim in an exam stem and says why within a minute"],
+"0-1":["Can define pure, applied and action research","Can explain how pure findings feed applied work, with an example","Classifies any study description as pure, applied or action research correctly","Places your own PhD study on this spectrum and defends it in one sentence"],
+"0-2":["Can name the four types: descriptive, exploratory, explanatory, evaluation","Can state the question each type answers (what, what's there, why, does it work)","Writes one research question of each type on a given topic","Identifies the type of any exam vignette instantly and labels your own research questions by type"],
+"0-3":["Can define qualitative, quantitative and mixed methods","Can compare their aims, data, sampling and analysis; knows saturation","Lists strengths and limits of each for a given question without notes","Justifies your own methods choice (or mixed design) to a panel in under a minute"],
+"0-4":["Can list the stages of a research study","Can explain what each stage produces and why the order matters","Writes the stages in order from memory, including review, pilot and ethics","Maps your own proposal onto these stages with a realistic timeline"],
+"1-0":["Can list the assumptions and goals of science","Can explain determinism, empiricism and parsimony in plain words","Names three assumptions and an example of each without notes","Uses the four goals (describe, explain, predict, control) to frame your study's aims"],
+"1-1":["Can define idiographic and nomothetic","Can explain the distinction and link it to Allport","Classifies a case study, survey or trial correctly and gives a counter-example","Explains which side your PhD sits on and what an idiographic strand would add"],
+"1-2":["Can define objectivity, verifiability, falsifiability and replicability","Can explain Popper's falsifiability criterion and why replication matters","Rewrites an unfalsifiable claim as a testable, falsifiable hypothesis","States what result would falsify your own main hypothesis"],
+"1-3":["Can state the subjectivist (interpretivist) position and Verstehen","Can explain why social reality may not be studied exactly like nature","Writes the critique and one positivist reply in your own words","Answers 'is psychology a science?' in an interview with both sides and your view"],
+"2-0":["Can define a research problem, research question and research gap","Can explain FINER and what makes a problem researchable","Turns a vague problem into a specific, researchable question","States your own problem and gap in one sentence each, citing evidence for the gap"],
+"2-1":["Can define conceptual framework, theoretical framework and objectives","Can explain how a framework links concepts and guides hypotheses","Sketches a framework (concepts and arrows) for a given topic in words","Presents your own framework and its general and specific objectives clearly"],
+"2-2":["Can define concept, construct, variable and confounder","Can distinguish concepts from variables and categorical from continuous","Gives correct examples of each and identifies confounders in a scenario","Lists every variable in your study with its type and how you'll control confounders"],
+"2-3":["Can name the types of reliability and validity","Can explain each type and the scale example (reliable but not valid)","Writes three types of each, one line each, from memory","Chooses the reliability and validity evidence you'll report for your own measures"],
+"2-4":["Can define assumption, hypothesis, null and alternative hypothesis","Can explain directional vs non-directional hypotheses","Writes correct H0 and H1 for any research question","Writes all your study's hypotheses and states its key assumptions"],
+"3-0":["Can define unit of analysis and the ecological fallacy","Can explain the ecological and individualistic fallacies","Says what can and can't be concluded from group-level data in a vignette","Names the unit(s) of analysis in your study, including nesting in diary data"],
+"3-1":["Can define conceptualisation, operationalisation and indicator","Can explain the move from concept to indicator to measure","Operationalises a construct: names the instrument, response format and scoring","Operationalises every construct in your own study precisely"],
+"3-2":["Can define independent, dependent, intervening, moderating and control variables","Can explain the difference between a mediator (how) and a moderator (when)","Labels the IV, mediator, moderator and DV in any causal sentence","Draws your own model with each variable correctly labelled"],
+"3-3":["Can define induction and deduction","Can explain Popper's rejection of induction with the black swan","Explains the problem of induction with your own example","Says whether your study is mainly deductive or inductive and why"],
+"3-4":["Can list the steps of the hypothetico-deductive method","Can explain the features of a sound theory and a good hypothesis","Lays out the H-D steps for testing a named theory","Shows how your hypotheses are deduced from role strain or self-efficacy theory"],
+"3-5":["Can define verification and falsification","Can contrast the positivist and Popperian views","Writes a clear contrast and links falsification to testing H0","Answers a conceptual exam question on this within two minutes"],
+"3-6":["Can define a Likert scale, reverse scoring and Cronbach's alpha","Can explain what alpha values mean and how to check scale validity","Interprets a given alpha and lists the steps to improve a weak scale","Plans the reliability and validity checks for the scales in your study"],
+"4-0":["Can define population, sampling frame, sample and sampling error","Can explain representativeness and sampling error","Defines all three for any study description","Defines the population, frame and sample for your own study and notes the gaps"],
+"4-1":["Can name probability and non-probability methods","Can explain why known selection chances allow generalisation","Classifies any method and explains the consequence for generalising","Justifies your sampling approach and states honestly what it limits"],
+"4-2":["Can define simple random, stratified and systematic sampling","Can explain when stratifying helps and the periodicity risk","Designs a stratified sample for a given requirement, step by step","Decides whether to stratify in your study and on which variable"],
+"4-3":["Can define cluster and multi-stage sampling","Can explain why clusters lose precision but save cost","Designs a two-stage sample when only a list of organisations exists","Plans multi-stage recruitment (for example companies, then employees) for your study"],
+"4-4":["Can define purposive, convenience, snowball, quota and theoretical sampling","Can explain when each is the right choice and its bias","Picks and justifies a non-probability method for a given scenario","Plans the qualitative or hard-to-reach part of your recruitment"],
+"4-5":["Can name what drives sample size: margin, confidence, variability, power","Can explain why halving error needs four times the sample","Computes n from the SD, margin and z without help","Justifies your study's sample size with a power or precision calculation"],
+"5-0":["Can define codebook, coding and data cleaning","Can explain missing-value codes and cleaning checks","Codes a questionnaire item for data entry and writes the codebook line","Drafts the codebook for your own questionnaire"],
+"5-1":["Can name frequency tables, bar charts, histograms, scatterplots and cross-tabs","Can explain which display suits which kind of data","Picks the right table or graph for any variable or pair of variables","Plans the tables and figures for your results chapter"],
+"5-2":["Can name SPSS Data View, Variable View and the file types","Can explain value labels, measure levels and missing values","Sets up a small dataset in SPSS (or describes the steps exactly)","Builds the SPSS file template for your own study"],
+"5-3":["Can name and define nominal, ordinal, interval and ratio","Can explain what each level permits statistically","Classifies any variable correctly, including Likert items and totals","Lists the level of every variable in your study and the tests it allows"],
+"5-4":["Can define mean, median and mode","Can explain which suits skewed or nominal data and why","Computes all three for a small dataset and picks the best","Chooses the right summary statistic for each of your study variables"],
+"5-5":["Can define range, variance, mean deviation and SD","Can explain the 68-95-99.7 rule","Computes range and SD by hand for a small dataset","Reports and interprets the spread of your pilot data"],
+"6-0":["Can define H0, alpha, p-value, Type I and Type II errors","Can explain what a p-value does and doesn't mean, and the trade-off between errors","Describes Type I and II errors in plain words for a given study","Explains both error risks for your trial and how sample size and alpha manage them"],
+"6-1":["Can name chi-square, t tests and ANOVA","Can explain which data and design each test needs","Picks the right test for any scenario in seconds","Matches every hypothesis in your study to its test"],
+"6-2":["Can define correlation, r, regression and R²","Can explain strength, direction and why correlation isn't causation","Interprets a given r, p and n, or R², correctly in words","Plans the correlations and regression models for your own data"],
+"6-3":["Can define MANOVA and discriminant analysis","Can explain when MANOVA beats several ANOVAs and what Wilks' lambda tests","Chooses between MANOVA and discriminant analysis for a given aim","Judges whether either method fits your study and explains why"],
+"6-4":["Can define factor analysis, cluster analysis, loadings and eigenvalues","Can explain that factor analysis groups variables and cluster analysis groups people","Picks the right method for a given aim and reads a loadings table","Plans a factor analysis to validate a scale you'll adapt"],
+"6-5":["Can name the IMRaD sections and APA style","Can explain what belongs in Results vs Discussion and why limitations matter","Lists five criteria of a good report and spots errors in a sample abstract","Outlines your thesis chapters and a dissemination plan"],
+"7-0":["Can name Rogers' three core conditions and the actualising tendency","Can explain incongruence and non-directiveness","Writes a client response showing each core condition","Explains how the core conditions shape your counselling intervention"],
+"7-1":["Can define the cognitive model, the cognitive triad and the ABC model","Can explain cognitive restructuring and behavioural activation","Applies restructuring to a given automatic thought, step by step","Designs a CBT component for your intervention, linked to role strain"],
+"7-2":["Can name the key concepts: transference, free association, existential givens, Gestalt","Can explain how psychodynamic and humanistic-existential approaches differ","Compares the approaches in two clear lines","Says which elements you'd borrow for your intervention and why"],
+"7-3":["Can define differentiation of self, triangulation and structural concepts","Can explain the Bowen and Minuchin approaches and genograms","Links differentiation of self to role strain in a short answer","Uses a family-systems lens to frame the home side of your participants' role strain"],
+"7-4":["Can name the stages of counselling, the working alliance and key ethics codes","Can explain the limits of confidentiality, dual relationships and informed consent","Lists four ethical principles and applies them to a dilemma","Writes the ethics section for your counsellor-researcher dual role"],
+"8-0":["Can name DSM-5-TR and ICD-11 and who publishes each","Can explain categorical vs dimensional approaches and which one India uses","States one clear difference between the systems","Picks which system you'll refer to in your thesis and why"],
+"8-1":["Can name the main anxiety, mood and stress-related disorders","Can explain core features and duration criteria (2 weeks, 6 months)","Lists three core features of GAD and of a major depressive episode","Separates normal role strain from a disorder in a case vignette"],
+"8-2":["Can define diathesis, stress, protective factors and the biopsychosocial model","Can explain how vulnerability and stress combine","Explains diathesis-stress with a worked example","Places role strain in a diathesis-stress frame for your study"],
+"8-3":["Can define norms, standardisation, z-scores and criterion validity","Can explain why local (Indian) norms matter","Converts a raw score to a z-score and interprets it","Checks whether your chosen scales have Indian norms and plans for any gaps"],
+"8-4":["Can name common screens: PHQ-9, GAD-7, BDI-II and others","Can explain the difference between screening and diagnosis and know the ranges and cut-offs","States what a chosen tool measures, its range and its cut-offs","Selects the outcome and screening tools for your trial"],
+"9-0":["Can define conformity, obedience, attitudes, dissonance and attribution errors","Can explain Asch, Milgram and Festinger's findings","Gives a workplace example of conformity and of dissonance","Uses social-influence ideas to explain how expectations reach your participants"],
+"9-1":["Can define role strain, role conflict and role overload (Goode)","Can explain work-family conflict in both directions","Distinguishes role strain from role conflict in a clear answer","States how your study measures role strain and which theory frames it"],
+"9-2":["Can name Erikson's adult stages and Levinson's model","Can explain intimacy and generativity tasks in adulthood","Links the relevant Erikson stages to women aged 25 to 45","Uses a lifespan lens to justify your sample's age range"],
+"9-3":["Can define self-efficacy and name Bandura's four sources","Can explain how self-efficacy differs from self-esteem and why mastery matters most","Names one intervention for each source","Builds the four sources into your leadership self-efficacy intervention"],
+"9-4":["Can define hedonic and eudaimonic wellbeing, Ryff and PERMA","Can explain the two traditions and their measures","Distinguishes the two and names a measure of each","Chooses and justifies the wellbeing measure for your study"],
+"10-0":["Knows the parts of a two-page proposal","Can explain what makes a problem statement and gap convincing","Writes the problem and the gap in one sentence each","Has a finished two-page proposal that a reader understands on first reading"],
+"10-1":["Can name your design choices: daily diary, wait-list trial","Can explain why each fits your question better than the alternatives","Explains the design aloud in under two minutes","Handles 'why not an RCT?' or 'why not interviews?' calmly in a mock interview"],
+"10-2":["Has notes on the topic, Amrita and your preferred guide","Can link specific work by the guide and Amrita centres to your topic","Answers all three 'why' questions aloud with specifics","Gives these answers fluently in a mock interview with someone listening"],
+"10-3":["Knows the part-time rules: duration, meetings, reports","Can explain your weekly hours, milestones and data access","Answers the question aloud with a concrete plan","Convinces a mock panel member that you will finish on time"],
+"10-4":["Has found the guide's recent papers on their faculty page and Google Scholar","Can state each paper's question, method and finding","Summarises one paper in three sentences and links it to your work","Discusses the guide's work naturally and asks one informed question in the interview"],
+"11-0":["Knows the mock format: 25 questions in 30 minutes","Understands your by-unit breakdown after one attempt","Uses each attempt to pick your two weakest units and act on them","Scores 75% or more on three mocks in a row"],
+"11-1":["Knows your two weakest units from the mock results","Understands why you got those questions wrong","Writes a one-page sheet of the rules and formulas you keep missing","Passes the weak-spot test at 75% or more"],
+"11-2":["Has found a past UGC NET Paper 1 research-aptitude section","Understands the question styles and time per question","Solves a full section under timed conditions","Scores well on a timed section and passes the research methodology test at 75% or more"],
+"11-3":["Has found a past UGC NET Psychology Paper 2","Understands which syllabus areas it covers","Solves a full paper under timed conditions","Scores well and passes the psychology subject test at 75% or more"],
+"11-4":["Knows the test date, venue and mode","Knows every document and ID you need","Has packed the documents and checked the route and timing","Arrives calm and ready, and passes the final mixed test at 75% or more"]
+};
+
 const KEY="amrita-phd-path-v1";
 const RN=["","I","K","S","S"],RL=["Not started","Information","Knowledge","Skill","Success"],RC=["","var(--r1)","var(--r2)","var(--r3)","var(--r4)"];
 let st={done:{},rung:{},best:null,open:0,start:null};
@@ -844,7 +917,7 @@ function renderWeeks(){
   const n=Math.min(10,Q.filter(q=>+q.k.split("-")[0]===i).length);
   return `<details class="wkc" id="wk${i}" ${st.open===i?"open":""}>
   <summary><span class="wn">${i+1}</span><span class="wt"><h3>${esc(w.t)}</h3><small>${esc(w.unit)}</small></span><span class="wp" id="wp${i}"></span></summary>
-  <div class="wb"><div><h4>Topics, sources and practice</h4>${w.topics.map((t,j)=>`<div class="tp" id="tp${i}-${j}"><span class="tn">${esc(t.t)}</span><div class="rungs" role="group" aria-label="Rung for ${esc(t.t)}">${[1,2,3,4].map(r=>`<button data-k="${i}-${j}" data-r="${r}" title="${RL[r]}" aria-label="${RL[r]}">${RN[r]}</button>`).join("")}</div><div class="tx"><div class="lk">${t.l.map(k=>`<a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])}</a>`).join("")}</div><button class="tt" data-tt="${i}-${j}">Test this topic · ${tqN(i+"-"+j)} questions</button><details class="pr"><summary>Practice</summary><p>${esc(t.p)}</p><details class="ma"><summary>Show model answer</summary><p>${esc(t.a)}</p></details></details><div class="tq" id="tq${i}-${j}" hidden></div></div></div>`).join("")}</div>
+  <div class="wb"><div><h4>Topics, sources and practice</h4>${w.topics.map((t,j)=>`<div class="tp" id="tp${i}-${j}"><span class="tn">${esc(t.t)}</span><div class="rungs" role="group" aria-label="Rung for ${esc(t.t)}">${[1,2,3,4].map(r=>`<button data-k="${i}-${j}" data-r="${r}" title="${RL[r]}: ${esc(RD[i+"-"+j][r-1])}" aria-label="${RL[r]}">${RN[r]}</button>`).join("")}</div><div class="tx"><details class="rdw"><summary>What I · K · S · S means for this topic</summary>${rdList(i+"-"+j)}</details><div class="lk">${t.l.map(k=>`<a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])}</a>`).join("")}</div><button class="tt" data-tt="${i}-${j}">Test this topic · ${tqN(i+"-"+j)} questions</button><details class="pr"><summary>Practice</summary><p>${esc(t.p)}</p><details class="ma"><summary>Show model answer</summary><p>${esc(t.a)}</p></details></details><div class="tq" id="tq${i}-${j}" hidden></div></div></div>`).join("")}</div>
   <div><h4>Read</h4><ul>${w.read.map(r=>`<li>${esc(r)}</li>`).join("")}</ul><div class="task"><h4 style="margin-top:0">Do (builds Skill)</h4>${esc(w.task)}</div>
   ${n?`<button class="primary" data-quiz="${i}">Check yourself (${n} questions)</button>`:`<p class="tag">Each topic above has its own test. Use them, then the timed mock below.</p>`}</div></div>
   <div class="quiz" id="qz${i}" hidden></div></details>`}).join("");
@@ -892,7 +965,7 @@ function renderPanel(){
  const x=tk(sel),t=W[x.i].topics[x.j],rel=a=>(a||[]).map(k=>`<button data-sel="${k}">${esc(tk(k).t)}</button>`).join("")||`<span class="tag">None</span>`;
  const n=closure(sel,"pre").size-1;
  P.innerHTML=`<div class="meta">Week ${x.i+1} · ${esc(W[x.i].unit)} · step ${LV[sel]+1}</div><h3>${esc(x.t)}</h3>
- <div class="rungs" role="group" aria-label="Your rung">${[1,2,3,4].map(r=>`<button data-k="${sel}" data-r="${r}" title="${RL[r]}" aria-label="${RL[r]}">${RN[r]}</button>`).join("")}</div>
+ <div class="rungs" role="group" aria-label="Your rung">${[1,2,3,4].map(r=>`<button data-k="${sel}" data-r="${r}" title="${RL[r]}: ${esc(RD[sel][r-1])}" aria-label="${RL[r]}">${RN[r]}</button>`).join("")}</div>${rdList(sel)}
  <p class="tag" style="margin:0">${n?`Builds on ${n} earlier topic${n>1?"s":""}.`:"A starting point: no prerequisites."}</p>
  <h4>Builds on directly</h4><div class="rel">${rel(PRE[sel])}</div>
  <h4>Unlocks directly</h4><div class="rel">${rel(POST[sel])}</div>
@@ -938,7 +1011,11 @@ document.addEventListener("click",e=>{
  if(lk){const k=lk.dataset.liftk;setR(k,Math.max(2,R(k)));lk.replaceWith(Object.assign(document.createElement("span"),{className:"tag",textContent:"Marked as Knowledge."}))}
 });
 
-const refresh=()=>{renderGoal();renderPath();renderFunnel();mapBadges();if(sel)renderPanel()};
+
+const rdList=k=>`<ol class="rdl" data-rd="${k}">${[1,2,3,4].map(r=>`<li data-rr="${r}"${R(k)===r?' class="on"':""}><b style="background:${RC[r]}">${RN[r]}</b><span><em>${RL[r]}:</em> ${esc(RD[k][r-1])}</span></li>`).join("")}</ol>`;
+const rdMark=()=>document.querySelectorAll(".rdl").forEach(ol=>{const c=R(ol.dataset.rd);ol.querySelectorAll("li").forEach(li=>li.classList.toggle("on",+li.dataset.rr===c))});
+
+const refresh=()=>{renderGoal();renderPath();renderFunnel();mapBadges();if(sel)renderPanel();rdMark()};
 const setR=(k,r)=>{st.rung[k]=r;delete st.done[k];save();updWeek(+k.split("-")[0]);refresh()};
 
 function quiz(box,qs,onEnd){
