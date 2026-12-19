@@ -55,6 +55,19 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .goal label{display:flex;gap:10px;align-items:center;font-size:14px;color:#5f5468;margin-top:12px;flex-wrap:wrap}
 .goal input{font-size:16px;min-height:44px;border:1px solid #d9cfe0;border-radius:10px;padding:6px 10px;color:#1d1424;background:#fff}
 .path{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:24px}
+.path.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.pl{display:flex;gap:6px;margin:0 0 10px}.pl button{min-height:32px;padding:3px 12px;font-size:13px;border-radius:999px}
+.pl button[aria-pressed="true"]{background:#1d1424;color:#fff;border-color:#1d1424}
+.p6{padding:28px 0 8px}.p6 h2{font-size:26px}
+#p6list{display:grid;gap:12px}
+.p6w{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel)}
+.p6w.now{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.p6h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.p6w h3{font-size:17px;margin:4px 0}
+.p6t{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.p6t button{min-height:32px;padding:3px 10px 3px 4px;font-size:13px;display:inline-flex;align-items:center;gap:6px;text-align:left}
+.p6t i{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;font:700 11px/1 Inter,sans-serif;color:#fff;font-style:normal;border-left:4px solid}
+
 @media(max-width:860px){.path{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .step{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:10px;padding:8px 6px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:84px}
 .step b{font:700 18px/1 "Instrument Sans",sans-serif}
@@ -82,7 +95,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
     </div>
    </div>
    <aside class="goal" aria-label="My goal">
-    <h2>My goal: entrance test ready in 12 weeks</h2>
+    <h2 id="gH">My goal: entrance test ready in 12 weeks</h2>
+    <div class="pl" role="group" aria-label="Plan length"><button data-plan="12" aria-pressed="true">12 weeks</button><button data-plan="6" aria-pressed="false">6 weeks</button></div>
     <div class="wk" id="gWeek">Week 1 of 12</div>
     <div class="meta" id="gMeta"></div>
     <div class="flag" id="gFlag" hidden></div>
@@ -93,6 +107,11 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
   <nav class="path" id="path" aria-label="Weeks"></nav>
  </div>
 </header>
+<section class="p6" id="p6" hidden aria-labelledby="p6H"><div class="wrap">
+ <h2 id="p6H">Your 6-week plan</h2>
+ <p class="tag" style="margin:6px 0 14px">A compressed version of the 12 weeks: about 2 topics a day, six days a week, with day 7 kept for topic tests or a mock. Subject topics are paired with the heavy methodology units because counselling psychology is your own field. Tap any topic to open it.</p>
+ <div id="p6list"></div>
+</div></section>
 
 <style>
 .mapsec{padding-top:clamp(24px,3vw,40px)}
@@ -880,7 +899,7 @@ const rlHref=(i,n)=>{const v=RLK[i]&&RLK[i][n];if(!v)return ["https://www.google
  return [v,""]};
 const KEY="amrita-phd-path-v1";
 const RN=["","I","K","S","S"],RL=["Not started","Information","Knowledge","Skill","Success"],RC=["","var(--r1)","var(--r2)","var(--r3)","var(--r4)"];
-let st={done:{},rung:{},best:null,open:0,start:null};
+let st={done:{},rung:{},best:null,open:0,start:null,plan:12};
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
 st.rung=st.rung||{};
 for(const k in st.done){if(st.done[k]&&!st.rung[k])st.rung[k]=2}
@@ -897,26 +916,28 @@ const R=k=>st.rung[k]||0;
 const unitQs=u=>Q.filter(q=>q.u===u);
 const learned=i=>W[i].topics.filter((_,j)=>R(i+"-"+j)>=2).length;
 
-function weekNow(){const [y,m,d]=st.start.split("-").map(Number);const s=new Date(y,m-1,d),n=new Date();n.setHours(0,0,0,0);return Math.min(12,Math.max(1,Math.floor((n-s)/864e5/7)+1))}
+function weekNow(){const [y,m,d]=st.start.split("-").map(Number);const s=new Date(y,m-1,d),n=new Date();n.setHours(0,0,0,0);return Math.min(NW_(),Math.max(1,Math.floor((n-s)/864e5/7)+1))}
 
 function renderGoal(){
  const wk=weekNow(),done=all.filter(x=>R(x.k)>=2).length;
- const [sy,sm,sd]=st.start.split("-").map(Number),nw=new Date();nw.setHours(0,0,0,0);const dIn=Math.min(7,Math.max(0,Math.floor((nw-new Date(sy,sm-1,sd))/864e5)-(wk-1)*7));const plan=W.slice(0,wk-1).reduce((n,w)=>n+w.topics.length,0)+Math.floor(W[wk-1].topics.length*dIn/7);
- $("gWeek").textContent=`Week ${wk} of 12`;
- const [y,m,d]=st.start.split("-").map(Number);const end=new Date(y,m-1,d+83);
+ const [sy,sm,sd]=st.start.split("-").map(Number),nw=new Date();nw.setHours(0,0,0,0);const dIn=Math.min(7,Math.max(0,Math.floor((nw-new Date(sy,sm-1,sd))/864e5)-(wk-1)*7));const plan=st.plan===6?P6.slice(0,wk-1).reduce((n,w)=>n+w.ks.length,0)+Math.floor(P6[wk-1].ks.length*dIn/7):W.slice(0,wk-1).reduce((n,w)=>n+w.topics.length,0)+Math.floor(W[wk-1].topics.length*dIn/7);
+ $("gWeek").textContent=`Week ${wk} of ${NW_()}`;$("gH").textContent=`My goal: entrance test ready in ${NW_()} weeks`;document.querySelectorAll("[data-plan]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.plan===NW_()?"true":"false"));
+ const [y,m,d]=st.start.split("-").map(Number);const end=new Date(y,m-1,d+NW_()*7-1);
  $("gMeta").textContent=`${done} of ${total} topics at Knowledge or above · finish around ${end.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}`;
  const f=$("gFlag"),gap=plan-done;
  if(gap>0){f.hidden=false;f.className="flag behind";f.textContent=`${gap} topic${gap>1?"s":""} behind: the plan had ${plan} by now`}
  else if(done>0){f.hidden=false;f.className="flag ahead";f.textContent=gap<0?`${-gap} ahead of plan`:"On plan"}
  else f.hidden=true;
- const nx=all.find(x=>R(x.k)<2);
- $("gNext").textContent=nx?`${nx.t} · week ${nx.i+1}`:"Everything is at Knowledge or above. Push topics to Skill.";
+ const nx=order().find(x=>R(x.k)<2);
+ $("gNext").textContent=nx?`${nx.t} · ${st.plan===6?`plan week ${P6.findIndex(w=>w.ks.includes(nx.k))+1}`:`week ${nx.i+1}`}`:"Everything is at Knowledge or above. Push topics to Skill.";
  $("gMark").hidden=!nx;$("gMark").dataset.k=nx?nx.k:"";
  $("start").value=st.start;
 }
 
 function renderPath(){
  const wk=weekNow()-1;
+ $("path").classList.toggle("six",st.plan===6);
+ if(st.plan===6){$("path").innerHTML=P6.map((w,i)=>{const n=w.ks.length,c=[1,2,3,4].map(r=>w.ks.filter(k=>R(k)===r).length);return `<button class="step ${i===wk?"now":""}" data-p6="${i}" aria-label="Plan week ${i+1}: ${esc(w.t)}"><b>${i+1}</b><span>${esc(w.u)}</span><div class="m">${c.map((v,r)=>`<i style="width:${v/n*100}%;background:${RC[r+1]}"></i>`).join("")}</div></button>`}).join("");$("best").textContent=st.best!=null?`Your best score: ${st.best} of 25.`:"";return}
  $("path").innerHTML=W.map((w,i)=>{const n=w.topics.length,c=[1,2,3,4].map(r=>w.topics.filter((_,j)=>R(i+"-"+j)===r).length);
   return `<button class="step ${i===wk?"now":""}" data-w="${i}" aria-label="Week ${i+1}: ${esc(w.t)}, ${learned(i)} of ${n} at Knowledge or above"><b>${i+1}</b><span>${esc(w.unit)}</span><div class="m">${c.map((v,r)=>`<i style="width:${v/n*100}%;background:${RC[r+1]}"></i>`).join("")}</div></button>`}).join("");
  $("best").textContent=st.best!=null?`Your best score: ${st.best} of 25.`:"";
@@ -967,6 +988,21 @@ function unitFocus(u){uSel=uSel===u?null:u;
 }
 document.addEventListener("click",e=>{const c=e.target.closest(".uchip");if(c)unitFocus(c.dataset.unit)});
 const tk=k=>all.find(x=>x.k===k);
+const P6=[
+{t:"Foundations: science, problems and measurement",u:"Units I–II",ks:["0-0","0-1","0-2","0-3","0-4","1-0","1-1","1-2","1-3","2-0","2-1","2-2","2-3","2-4"],n:"14 topics, about 2–3 a day. Take each topic test as soon as you finish the topic. These ideas run through everything that follows."},
+{t:"Theory and hypotheses, plus counselling",u:"Unit III + Counselling",ks:["3-0","3-1","3-2","3-3","3-4","3-5","3-6","7-0","7-1","7-2","7-3","7-4"],n:"Unit III is dense, so spread it over days 1–4. Counselling is your own field: use days 5–6 for it and test yourself rather than rereading."},
+{t:"Sampling, plus abnormal psychology and assessment",u:"Unit IV + Abnormal",ks:["4-0","4-1","4-2","4-3","4-4","4-5","8-0","8-1","8-2","8-3","8-4"],n:"Work the sample-size calculation by hand. For assessment, check you can state each tool's range and cut-offs from memory."},
+{t:"Data and statistics, then the first mock",u:"Unit V",ks:["5-0","5-1","5-2","5-3","5-4","5-5","6-0","6-1","6-2","6-3","6-4","6-5","11-0"],n:"The heaviest week. Do every calculation on paper. On day 7, take your first full timed mock and note your two weakest units."},
+{t:"Social and developmental, interview prep, weak spots",u:"Subject + Interview",ks:["9-0","9-1","9-2","9-3","9-4","10-0","10-1","10-2","10-3","10-4","11-1"],n:"Mornings on the subject topics, evenings on interview answers spoken aloud. End the week with the weak-spot test and a second mock."},
+{t:"Revision, mocks and test day",u:"Revision",ks:["11-2","11-3","11-4"],n:"Paper 1 and Paper 2 style tests, a third timed mock, one mock interview with someone listening, and the test-day checklist. Sleep well the night before."}];
+const P6K=P6.flatMap(w=>w.ks);
+const NW_=()=>st.plan===6?6:12;
+const order=()=>st.plan===6?P6K.map(k=>all.find(x=>x.k===k)):all;
+function renderP6(){const s=$("p6");s.hidden=st.plan!==6;if(st.plan!==6)return;const wk=weekNow();
+ $("p6list").innerHTML=P6.map((w,i)=>{const d=w.ks.filter(k=>R(k)>=2).length;return `<article class="p6w${i+1===wk?" now":""}" id="p6w${i}"><div class="p6h"><b>Week ${i+1}</b><span class="tag">${esc(w.u)} · ${d} of ${w.ks.length} at Knowledge</span></div><h3>${esc(w.t)}</h3><p class="tag">${esc(w.n)}</p><div class="p6t">${w.ks.map(k=>{const x=tk(k),r=R(k);return `<button data-go="${k}" title="${esc(x.t)} · ${RL[r]}"><i style="background:${r?RC[r]:"var(--line)"};border-left-color:${UC[W[x.i].u]}">${r?RN[r]:""}</i>${esc(x.t)}</button>`}).join("")}</div></article>`}).join("")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if(b){st.plan=+b.dataset.plan;save();refresh();return}
+ const p=e.target.closest("[data-p6]");if(p){$("p6w"+p.dataset.p6).scrollIntoView({behavior:"smooth",block:"start"})}});
+
 let sel=null,mode="pre",zoom=1;
 function closure(k,m){const g=m==="pre"?PRE:POST,s=new Set([k]),st=[k];while(st.length){const n=st.pop();(g[n]||[]).forEach(p=>{if(!s.has(p)){s.add(p);st.push(p)}})}return s}
 function drawMap(){
@@ -1045,7 +1081,7 @@ document.addEventListener("click",e=>{
 const rdList=k=>`<ol class="rdl" data-rd="${k}">${[1,2,3,4].map(r=>`<li data-rr="${r}"${R(k)===r?' class="on"':""}><b style="background:${RC[r]}">${RN[r]}</b><span><em>${RL[r]}:</em> ${esc(RD[k][r-1])}</span></li>`).join("")}</ol>`;
 const rdMark=()=>document.querySelectorAll(".rdl").forEach(ol=>{const c=R(ol.dataset.rd);ol.querySelectorAll("li").forEach(li=>li.classList.toggle("on",+li.dataset.rr===c))});
 
-const refresh=()=>{renderGoal();renderPath();renderFunnel();mapBadges();if(sel)renderPanel();rdMark()};
+const refresh=()=>{renderGoal();renderP6();renderPath();renderFunnel();mapBadges();if(sel)renderPanel();rdMark()};
 const setR=(k,r)=>{st.rung[k]=r;delete st.done[k];save();updWeek(+k.split("-")[0]);refresh()};
 
 function quiz(box,qs,onEnd){
