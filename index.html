@@ -109,7 +109,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 </header>
 <nav class="tabs" aria-label="Sections"><div class="tabw" role="tablist">
  <button role="tab" id="tb_path" data-tab="path" aria-selected="true" aria-controls="tab_path">Learning path</button>
- <button role="tab" id="tb_test" data-tab="test" aria-selected="false" aria-controls="tab_test">Test questions <small>hard · very hard</small></button>
+ <button role="tab" id="tb_test" data-tab="test" aria-selected="false" aria-controls="tab_test">Test questions <small>core · hard · very hard</small></button>
  <button role="tab" id="tb_iv" data-tab="iv" aria-selected="false" aria-controls="tab_iv">Interview questions <small>hard · very hard</small></button>
 </div></nav>
 <div id="tab_path" role="tabpanel" aria-labelledby="tb_path">
@@ -260,7 +260,7 @@ details.wkc summary::-webkit-details-marker{display:none}
 .hrun{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
 .hmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
 .dl{font:700 11px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:5px 8px;border-radius:6px;color:#fff}
-.dl.d1{background:#d9436b}.dl.d2{background:#3b1a4f}
+.dl.d0{background:#5f6f7f}.dl.d1{background:#d9436b}.dl.d2{background:#3b1a4f}
 .tmr{margin-left:auto;font:700 15px/1 Inter,sans-serif;padding:6px 10px;border-radius:8px;background:var(--panel)}
 .tmr.low{color:#fff;background:var(--bad)}
 .fbk2{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--panel)}
@@ -295,7 +295,7 @@ details.wkc summary::-webkit-details-marker{display:none}
 <main class="band" style="padding-top:0">
  <div class="wrap">
   <h2 style="font-size:clamp(26px,3.5vw,36px);margin-bottom:12px">Week by week</h2>
-  <p class="note"><b>Mark your rung on each topic</b> with I, K, S or S (tap the current rung again to step back). Every topic has its own short test; scoring 75% or more lets you mark it as Knowledge. The weekly self-check draws 10 questions from the whole week. <b>About the subject half:</b> the <a href="https://www.amrita.edu/admissions/doctoral/" target="_blank" rel="noopener">official syllabus</a> covers only Research Methodology for Social Sciences (Units I–V). Weeks 8–10 use standard postgraduate and UGC NET Psychology topics; confirm them with the department. Every topic has free sources to read and a practice item with a model answer: write your own answer before opening it.</p>
+  <p class="note"><b>Mark your rung on each topic</b> with I, K, S or S (tap the current rung again to step back). Every topic has a bank of test questions (tap Test questions in its row); scoring 75% or more on a set for one topic lets you mark it as Knowledge. The weekly self-check draws 10 questions from the whole week. <b>About the subject half:</b> the <a href="https://www.amrita.edu/admissions/doctoral/" target="_blank" rel="noopener">official syllabus</a> covers only Research Methodology for Social Sciences (Units I–V). Weeks 8–10 use standard postgraduate and UGC NET Psychology topics; confirm them with the department. Every topic has free sources to read and a practice item with a model answer: write your own answer before opening it.</p>
   <div class="weeks" id="weeks"></div>
  </div>
 </main>
@@ -351,10 +351,10 @@ details.wkc summary::-webkit-details-marker{display:none}
 </div>
 <div id="tab_test" role="tabpanel" aria-labelledby="tb_test" hidden><section class="band"><div class="wrap">
  <h2>Test questions</h2>
- <p class="tag" style="margin:6px 0 16px">Written-test questions at <b>Hard</b> and <b>Very hard</b> level: two for every syllabus topic in research methodology (Units I–V) and the psychology subject areas. Each one is tied to a learning-path topic, and every answer is recorded so you can see where you stand.</p>
+ <p class="tag" style="margin:6px 0 16px">Written-test questions at three levels, <b>Core</b>, <b>Hard</b> and <b>Very hard</b>, for every syllabus topic in research methodology (Units I–V), the psychology subject areas and interview preparation. Each one is tied to a learning-path topic, and every answer is recorded so you can see where you stand.</p>
  <div class="hctl">
   <label>Scope <select id="hScope"></select></label>
-  <label>Level <select id="hDiff"><option value="0">Hard and very hard</option><option value="1">Hard only</option><option value="2">Very hard only</option></select></label>
+  <label>Level <select id="hDiff"><option value="all">All levels</option><option value="hv">Hard and very hard</option><option value="0">Core only</option><option value="1">Hard only</option><option value="2">Very hard only</option></select></label>
   <label>Questions <select id="hN"><option value="10">10</option><option value="20" selected>20</option><option value="999">All that match</option></select></label>
   <label>Order <select id="hMode"><option value="new">Unseen first</option><option value="wrong">Ones I got wrong last time</option><option value="rand">Random</option></select></label>
   <label class="chk"><input type="checkbox" id="hTimed"> Timed: 90 seconds a question</label>
@@ -1027,9 +1027,9 @@ function renderWeeks(){
   const n=Math.min(10,Q.filter(q=>+q.k.split("-")[0]===i).length);
   return `<details class="wkc" id="wk${i}" ${st.open===i?"open":""}>
   <summary><span class="wn">${i+1}</span><span class="wt"><h3>${esc(w.t)}</h3><small>${esc(w.unit)}</small></span><span class="wp" id="wp${i}"></span></summary>
-  <div class="wb"><div><h4>Topics, sources and practice</h4>${w.topics.map((t,j)=>`<div class="tp" id="tp${i}-${j}"><span class="tn">${esc(t.t)}</span><div class="rungs" role="group" aria-label="Rung for ${esc(t.t)}">${[1,2,3,4].map(r=>`<button data-k="${i}-${j}" data-r="${r}" title="${RL[r]}: ${esc(RD[i+"-"+j][r-1])}" aria-label="${RL[r]}">${RN[r]}</button>`).join("")}</div><div class="tx"><details class="rdw" open><summary>What I · K · S · S means for this topic</summary>${rdList(i+"-"+j)}</details><div class="lk">${t.l.map(k=>`<a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])}</a>`).join("")}</div><button class="tt" data-tt="${i}-${j}">Test this topic · ${tqN(i+"-"+j)} questions</button>${HQ.some(q=>q[0]===i+"-"+j)?`<button class="tt" data-hk="${i}-${j}">Hard questions · ${HQ.filter(q=>q[0]===i+"-"+j).length}</button>`:""}${IQ.some(q=>q[0]===i+"-"+j)?`<button class="tt" data-ikt="${i}-${j}">Interview question${IQ.filter(q=>q[0]===i+"-"+j).length>1?"s":""} · ${IQ.filter(q=>q[0]===i+"-"+j).length}</button>`:""}<details class="pr"><summary>Practice</summary><p>${esc(t.p)}</p><details class="ma"><summary>Show model answer</summary><p>${esc(t.a)}</p></details></details><div class="tq" id="tq${i}-${j}" hidden></div></div></div>`).join("")}</div>
+  <div class="wb"><div><h4>Topics, sources and practice</h4>${w.topics.map((t,j)=>`<div class="tp" id="tp${i}-${j}"><span class="tn">${esc(t.t)}</span><div class="rungs" role="group" aria-label="Rung for ${esc(t.t)}">${[1,2,3,4].map(r=>`<button data-k="${i}-${j}" data-r="${r}" title="${RL[r]}: ${esc(RD[i+"-"+j][r-1])}" aria-label="${RL[r]}">${RN[r]}</button>`).join("")}</div><div class="tx"><details class="rdw" open><summary>What I · K · S · S means for this topic</summary>${rdList(i+"-"+j)}</details><div class="lk">${t.l.map(k=>`<a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])}</a>`).join("")}</div>${MIX[i+"-"+j]?`<button class="tt" data-tt="${i}-${j}">Start this test · ${tqN(i+"-"+j)} questions</button>`:""}${HQ.some(q=>q[0]===i+"-"+j)?`<button class="tt" data-hk="${i}-${j}">Test questions · ${HQ.filter(q=>q[0]===i+"-"+j).length}</button>`:""}${IQ.some(q=>q[0]===i+"-"+j)?`<button class="tt" data-ikt="${i}-${j}">Interview question${IQ.filter(q=>q[0]===i+"-"+j).length>1?"s":""} · ${IQ.filter(q=>q[0]===i+"-"+j).length}</button>`:""}<details class="pr"><summary>Practice</summary><p>${esc(t.p)}</p><details class="ma"><summary>Show model answer</summary><p>${esc(t.a)}</p></details></details><div class="tq" id="tq${i}-${j}" hidden></div></div></div>`).join("")}</div>
   <div><h4>Read</h4><ul class="rdlinks">${w.read.map((r,n)=>{const [u,s]=rlHref(i,n);return `<li><a href="${u}"${u[0]==="#"?"":' target="_blank" rel="noopener"'}>${esc(r)}</a>${s?` <span class="tag">· ${s}</span>`:""}</li>`}).join("")}</ul><div class="task"><h4 style="margin-top:0">Do (builds Skill)</h4>${esc(w.task)}</div>
-  ${n?`<button class="primary" data-quiz="${i}">Check yourself (${n} questions)</button>`:`<p class="tag">Each topic above has its own test. Use them, then the timed mock below.</p>`}</div></div>
+  ${n?`<button class="primary" data-quiz="${i}">Check yourself (${n} questions)</button>`:`<p class="tag">Use the tests above, then the timed mock below.</p>`}</div></div>
   <div class="quiz" id="qz${i}" hidden></div></details>`}).join("");
  W.forEach((_,i)=>updWeek(i));
 }
@@ -1108,7 +1108,7 @@ function renderPanel(){
  <h4>Unlocks directly</h4><div class="rel">${rel(POST[sel])}</div>
  <h4>Learn it</h4><div class="lk">${t.l.map(k=>`<a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])}</a>`).join("")}</div>
  <details><summary>Practice</summary><p>${esc(t.p)}</p><details class="ans"><summary>Show model answer</summary><p>${esc(t.a)}</p></details></details>
- <p style="margin:12px 0 0"><button class="tt" data-tt="${sel}">Test this topic · ${tqN(sel)} questions</button></p><div class="tq" id="tqp" hidden></div><p style="margin:12px 0 0"><button data-go="${sel}">Open in week ${x.i+1}</button></p>`;
+ <p style="margin:12px 0 0">${MIX[sel]?`<button class="tt" data-tt="${sel}">Start this test · ${tqN(sel)} questions</button>`:HQ.some(q=>q[0]===sel)?`<button class="tt" data-hk="${sel}">Test questions · ${HQ.filter(q=>q[0]===sel).length}</button>`:""}${IQ.some(q=>q[0]===sel)?` <button class="tt" data-ikt="${sel}">Interview questions · ${IQ.filter(q=>q[0]===sel).length}</button>`:""}</p><div class="tq" id="tqp" hidden></div><p style="margin:12px 0 0"><button data-go="${sel}">Open in week ${x.i+1}</button></p>`;
  updWeek(x.i);
 }
 $("mapWrap").addEventListener("click",e=>{const b=e.target.closest(".nd");if(b){mapSelect(b.dataset.n===sel?null:b.dataset.n,false);return}});
@@ -1982,6 +1982,7 @@ HQ.push(
 ["0-1",2,"In Lewin's change model, 'unfreezing' refers to:",["Ending a project","Creating readiness for change by challenging existing equilibrium","Data storage","Repeating measurements"],1,"The model runs unfreeze, change, refreeze, and is often linked to force field analysis."]
 );
 /*<BH*/
+Object.keys(TQ).forEach(k=>TQ[k].forEach(([q,o,a,e])=>HQ.push([k,0,q,o,a,e])));
 const IQ=[
 ["0-0",2,"Is counselling psychology a science? Defend your answer using the criteria of science.",["Names criteria: testable claims, systematic observation, replication, falsifiability","Evidence base: trials, outcome measures, the scientist-practitioner model","Concedes limits: meaning, single cases, values in practice","Takes a clear position rather than 'it depends'"]],
 ["0-1",1,"Is your PhD pure or applied research, and why does that matter?",["Places it as applied or use-inspired basic research (Pasteur's quadrant)","Says what it adds to theory (role strain, self-efficacy) as well as practice","Links the classification to design, outcomes and dissemination"]],
@@ -2255,7 +2256,10 @@ IQ.push(
 );
 /*<BI*/
 st.hp=st.hp||{q:{},s:[]};st.ip=st.ip||{q:{},s:[]};
-const DL=["","Hard","Very hard"],IRL=["","Missed it","Partly","Solid","Strong"],IRH=["","covered one point or none","about half the points","most points, clearly","every point, clearly and within two minutes"];
+const hid=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)};
+const HID=HQ.map(q=>hid(q[0]+"|"+q[2])),IID=IQ.map(q=>hid(q[0]+"|"+q[2]));
+if(st.hp.v!==2){const m=(o,ids)=>{const n={};Object.entries(o||{}).forEach(([i,p])=>{if(ids[+i])n[ids[+i]]=p});return n};st.hp.q=m(st.hp.q,HID);st.hp.v=2;st.ip.q=m(st.ip.q,IID);st.ip.v=2;save()}
+const DL=["Core","Hard","Very hard"],IRL=["","Missed it","Partly","Solid","Strong"],IRH=["","covered one point or none","about half the points","most points, clearly","every point, clearly and within two minutes"];
 const unitOf=k=>W[+k.split("-")[0]].u,unitName=u=>UNITS.find(x=>x[0]===u)[1];
 const inScope=(sc,k)=>sc==="all"||(sc[0]==="u"?unitOf(k)===sc.slice(2):k===sc.slice(2));
 const pct=(c,a)=>a?Math.round(c/a*100)+"%":"–";
@@ -2269,10 +2273,10 @@ function topicLine(k){const x=tk(k);return `<span class="tag" style="color:${UC[
 
 /* ---- test questions ---- */
 let hs=null;
-function hBuild(scope){const sc=scope||$("hScope").value,df=+$("hDiff").value,n=+$("hN").value,md=$("hMode").value;
- let pool=HQ.map((q,i)=>({i,q})).filter(({q})=>(!df||q[1]===df)&&inScope(sc,q[0]));
- if(md==="wrong")pool=shuffle(pool.filter(({i})=>st.hp.q[i]&&!st.hp.q[i].l));
- else if(md==="new"){const un=shuffle(pool.filter(({i})=>!st.hp.q[i])),se=shuffle(pool.filter(({i})=>st.hp.q[i]));pool=un.concat(se)}
+function hBuild(scope){const sc=scope||$("hScope").value,df=$("hDiff").value,n=+$("hN").value,md=$("hMode").value;
+ let pool=HQ.map((q,i)=>({i,q})).filter(({q})=>(df==="all"||(df==="hv"?q[1]>0:q[1]===+df))&&inScope(sc,q[0]));
+ if(md==="wrong")pool=shuffle(pool.filter(({i})=>st.hp.q[HID[i]]&&!st.hp.q[HID[i]].l));
+ else if(md==="new"){const un=shuffle(pool.filter(({i})=>!st.hp.q[HID[i]])),se=shuffle(pool.filter(({i})=>st.hp.q[HID[i]]));pool=un.concat(se)}
  else pool=shuffle(pool);return pool.slice(0,n)}
 function hStart(list,label){clearInterval(hs&&hs.iv);const box=$("hRun");box.hidden=false;
  if(!list.length){box.innerHTML=`<p class="tag">No questions match these settings${$("hMode").value==="wrong"?": you have no wrong answers here yet":""}. Change the scope, level or order.</p>`;return}
@@ -2281,31 +2285,31 @@ function hAsk(){const box=$("hRun"),{i,q}=hs.list[hs.n],ord=shuffle([...q[3].key
  box.innerHTML=`<div class="hmeta"><span class="dl d${q[1]}">${DL[q[1]]}</span>${topicLine(q[0])}<span class="tag">· ${hs.n+1} of ${hs.list.length}</span>${hs.timed?`<span class="tmr" id="hT">1:30</span>`:""}</div><p class="q">${esc(q[2])}</p><div class="opts">${ord.map(j=>`<button data-hj="${j}">${esc(q[3][j])}</button>`).join("")}</div><div id="hFb" aria-live="polite"></div>`;
  if(hs.timed)hs.iv=setInterval(()=>{const left=90-Math.floor((Date.now()-hs.t0)/1000),t=$("hT");if(!t){clearInterval(hs.iv);return}t.textContent=`${Math.floor(Math.max(0,left)/60)}:${String(Math.max(0,left)%60).padStart(2,"0")}`;t.classList.toggle("low",left<=15);if(left<=0)hAnswer(-1)},250)}
 function hAnswer(j){if(!hs||hs.done)return;hs.done=true;clearInterval(hs.iv);const box=$("hRun"),{i,q}=hs.list[hs.n],ms=Date.now()-hs.t0,ok=j===q[4];
- const p=st.hp.q[i]||(st.hp.q[i]={a:0,c:0,t:0,l:0});p.a++;p.c+=ok?1:0;p.t+=ms;p.l=ok?1:0;p.d=Date.now();save();
+ const p=st.hp.q[HID[i]]||(st.hp.q[HID[i]]={a:0,c:0,t:0,l:0});p.a++;p.c+=ok?1:0;p.t+=ms;p.l=ok?1:0;p.d=Date.now();save();
  hs.c+=ok?1:0;hs.ms+=ms;hs.res.push({i,ok,d:q[1]});
  box.querySelectorAll("[data-hj]").forEach(b=>{b.disabled=true;if(+b.dataset.hj===q[4])b.classList.add("right");if(+b.dataset.hj===j&&!ok)b.classList.add("wrong")});
  const last=hs.n+1>=hs.list.length;
  $("hFb").innerHTML=`<p class="fbk2"><b>${ok?"Correct.":j<0?"Time's up.":"Not quite."}</b> ${esc(q[5])}</p><div class="qbar"><button class="primary" id="hNext">${last?"See results":"Next question"}</button><button data-go="${q[0]}">Open this topic</button></div>`;
  $("hNext").onclick=()=>{hs.n++;if(last)hEnd();else hAsk()};$("hNext").focus()}
 function hEnd(){const n=hs.res.length,by=d=>{const r=hs.res.filter(x=>x.d===d);return [r.length,r.filter(x=>x.ok).length]};
- st.hp.s.unshift({d:Date.now(),l:hs.label,n,c:hs.c,ms:hs.ms,h:by(1),v:by(2),tm:hs.timed?1:0});st.hp.s=st.hp.s.slice(0,40);save();
+ st.hp.s.unshift({d:Date.now(),l:hs.label,n,c:hs.c,ms:hs.ms,h:by(1),v:by(2),k:by(0),tm:hs.timed?1:0});st.hp.s=st.hp.s.slice(0,40);save();
  const wr=hs.res.filter(x=>!x.ok);
- $("hRun").innerHTML=`<p class="q">You scored ${hs.c} of ${n} (${pct(hs.c,n)}).</p><p class="tag">Hard: ${by(1)[1]} of ${by(1)[0]} · Very hard: ${by(2)[1]} of ${by(2)[0]} · average ${Math.round(hs.ms/n/1000)} s a question.</p>${wr.length?`<h4 style="margin:12px 0 6px">Topics to revisit</h4><div class="pl2">${[...new Set(wr.map(x=>HQ[x.i][0]))].map(k=>`<div><span>${esc(tk(k).t)}</span><button data-go="${k}">Open topic</button></div>`).join("")}</div>`:""}<div class="qbar" style="margin-top:12px"><button class="primary" id="hAgain">Another set</button></div>`;
+ $("hRun").innerHTML=`<p class="q">You scored ${hs.c} of ${n} (${pct(hs.c,n)}).</p><p class="tag">${by(0)[0]?`Core: ${by(0)[1]} of ${by(0)[0]} · `:""}Hard: ${by(1)[1]} of ${by(1)[0]} · Very hard: ${by(2)[1]} of ${by(2)[0]} · average ${Math.round(hs.ms/n/1000)} s a question.</p>${wr.length?`<h4 style="margin:12px 0 6px">Topics to revisit</h4><div class="pl2">${[...new Set(wr.map(x=>HQ[x.i][0]))].map(k=>`<div><span>${esc(tk(k).t)}</span><button data-go="${k}">Open topic</button></div>`).join("")}</div>`:""}${(()=>{const ks=new Set(hs.res.map(x=>HQ[x.i][0])),k=ks.size===1?[...ks][0]:null;return k&&!MIX[k]&&hs.c/n>=.75&&R(k)<2?`<p class="tag" style="margin-top:10px">75% or more on ${esc(tk(k).t)}: that is Knowledge level.</p><div class="qbar"><button class="primary" data-liftk="${k}">Mark as Knowledge</button></div>`:""})()}<div class="qbar" style="margin-top:12px"><button class="primary" id="hAgain">Another set</button></div>`;
  $("hAgain").onclick=()=>hStart(hBuild());hs=null;renderHPerf()}
-function renderHPerf(){const Qs=st.hp.q;let a=0,c=0,t=0,seen=0;const D={1:[0,0],2:[0,0]},U={},K={};
- HQ.forEach((q,i)=>{const p=Qs[i];if(!p)return;seen++;a+=p.a;c+=p.c;t+=p.t;D[q[1]][0]+=p.a;D[q[1]][1]+=p.c;const u=unitOf(q[0]);U[u]=U[u]||[0,0];U[u][0]+=p.a;U[u][1]+=p.c;K[q[0]]=K[q[0]]||[0,0];K[q[0]][0]+=p.a;K[q[0]][1]+=p.c});
+function renderHPerf(){const Qs=st.hp.q;let a=0,c=0,t=0,seen=0;const D={0:[0,0],1:[0,0],2:[0,0]},U={},K={};
+ HQ.forEach((q,i)=>{const p=Qs[HID[i]];if(!p)return;seen++;a+=p.a;c+=p.c;t+=p.t;D[q[1]][0]+=p.a;D[q[1]][1]+=p.c;const u=unitOf(q[0]);U[u]=U[u]||[0,0];U[u][0]+=p.a;U[u][1]+=p.c;K[q[0]]=K[q[0]]||[0,0];K[q[0]][0]+=p.a;K[q[0]][1]+=p.c});
  const units=UNITS.filter(u=>HQ.some(q=>unitOf(q[0])===u[0]));
  const weak=Object.entries(K).filter(([,v])=>v[0]>=2).sort((x,y)=>x[1][1]/x[1][0]-y[1][1]/y[1][0]||y[1][0]-x[1][0]).slice(0,6).filter(([,v])=>v[1]<v[0]);
- const wrongNow=HQ.filter((q,i)=>Qs[i]&&!Qs[i].l).length;
- $("hPerf").innerHTML=`<div class="tiles"><div class="tile"><b>${seen} / ${HQ.length}</b><span>questions attempted</span></div><div class="tile"><b>${pct(c,a)}</b><span>overall accuracy (${c} of ${a} answers)</span></div><div class="tile"><b>${pct(D[1][1],D[1][0])}</b><span>Hard accuracy</span></div><div class="tile"><b>${pct(D[2][1],D[2][0])}</b><span>Very hard accuracy</span></div><div class="tile"><b>${a?Math.round(t/a/1000)+" s":"–"}</b><span>average time a question</span></div><div class="tile"><b>${wrongNow}</b><span>wrong on your last try</span></div></div>
+ const wrongNow=HQ.filter((q,i)=>Qs[HID[i]]&&!Qs[HID[i]].l).length;
+ $("hPerf").innerHTML=`<div class="tiles"><div class="tile"><b>${seen} / ${HQ.length}</b><span>questions attempted</span></div><div class="tile"><b>${pct(c,a)}</b><span>overall accuracy (${c} of ${a} answers)</span></div><div class="tile"><b>${pct(D[0][1],D[0][0])}</b><span>Core accuracy</span></div><div class="tile"><b>${pct(D[1][1],D[1][0])}</b><span>Hard accuracy</span></div><div class="tile"><b>${pct(D[2][1],D[2][0])}</b><span>Very hard accuracy</span></div><div class="tile"><b>${a?Math.round(t/a/1000)+" s":"–"}</b><span>average time a question</span></div><div class="tile"><b>${wrongNow}</b><span>wrong on your last try</span></div></div>
  <div class="pgrid"><div class="pbox"><h4>Accuracy by unit</h4>${units.map(([u,n,col])=>{const v=U[u];return `<div class="ubar"><span>${esc(n)}</span><div class="tr"><i style="width:${v?v[1]/v[0]*100:0}%;background:${col}"></i></div><em>${v?`${pct(v[1],v[0])} · ${v[0]}`:"not tried"}</em></div>`}).join("")}<p class="tag" style="margin-top:8px">The figure after the percentage is the number of answers.</p></div>
  <div class="pbox"><h4>Weakest topics</h4>${weak.length?`<div class="pl2">${weak.map(([k,v])=>`<div><span>${esc(tk(k).t)} <span class="tag">· ${pct(v[1],v[0])} of ${v[0]}</span></span><button data-hk="${k}">Practise</button><button data-go="${k}">Open topic</button></div>`).join("")}</div>`:`<p class="tag">Topics appear here once you've answered their questions at least twice and missed some.</p>`}</div></div>
- <div class="pbox" style="margin-top:16px"><h4>Recent sets</h4>${st.hp.s.length?`<table class="sess"><thead><tr><th>When</th><th>Scope</th><th>Score</th><th>Hard</th><th>Very hard</th><th>Avg time</th></tr></thead><tbody>${st.hp.s.slice(0,12).map(s=>`<tr><td>${fdt(s.d)}</td><td>${esc(s.l)}${s.tm?" · timed":""}</td><td>${s.c}/${s.n} (${pct(s.c,s.n)})</td><td>${s.h[1]}/${s.h[0]}</td><td>${s.v[1]}/${s.v[0]}</td><td>${Math.round(s.ms/s.n/1000)} s</td></tr>`).join("")}</tbody></table>`:`<p class="tag">No sets yet.</p>`}<button class="rst" id="hReset">Reset test performance</button></div>`;
+ <div class="pbox" style="margin-top:16px"><h4>Recent sets</h4>${st.hp.s.length?`<table class="sess"><thead><tr><th>When</th><th>Scope</th><th>Score</th><th>Core</th><th>Hard</th><th>Very hard</th><th>Avg time</th></tr></thead><tbody>${st.hp.s.slice(0,12).map(s=>`<tr><td>${fdt(s.d)}</td><td>${esc(s.l)}${s.tm?" · timed":""}</td><td>${s.c}/${s.n} (${pct(s.c,s.n)})</td><td>${s.k?`${s.k[1]}/${s.k[0]}`:"–"}</td><td>${s.h[1]}/${s.h[0]}</td><td>${s.v[1]}/${s.v[0]}</td><td>${Math.round(s.ms/s.n/1000)} s</td></tr>`).join("")}</tbody></table>`:`<p class="tag">No sets yet.</p>`}<button class="rst" id="hReset">Reset test performance</button></div>`;
  resetBtn("hReset","Reset test performance",()=>{st.hp={q:{},s:[]};save();renderHPerf()})}
 
 /* ---- interview questions ---- */
 let is=null;
-function iBuild(){const sc=$("iScope").value,df=+$("iDiff").value,n=+$("iN").value,md=$("iMode").value,lr=i=>{const p=st.ip.q[i];return p&&p.r.length?p.r[p.r.length-1]:0};
+function iBuild(){const sc=$("iScope").value,df=+$("iDiff").value,n=+$("iN").value,md=$("iMode").value,lr=i=>{const p=st.ip.q[IID[i]];return p&&p.r.length?p.r[p.r.length-1]:0};
  let pool=IQ.map((q,i)=>({i,q})).filter(({q})=>(!df||q[1]===df)&&inScope(sc,q[0]));
  if(md==="weak")pool=shuffle(pool.filter(({i})=>lr(i)&&lr(i)<=2));
  else if(md==="new"){const un=shuffle(pool.filter(({i})=>!lr(i))),se=shuffle(pool.filter(({i})=>lr(i))).sort((x,y)=>lr(x.i)-lr(y.i));pool=un.concat(se)}
@@ -2319,13 +2323,13 @@ function iAsk(){const box=$("iRun"),{i,q}=is.list[is.n];is.t0=0;clearInterval(is
  <div id="iPts" hidden><ul class="pts">${q[3].map(p=>`<li>${esc(p)}</li>`).join("")}</ul><p class="tag" style="margin-bottom:8px">How did your answer do against these points?</p><div class="rate">${[1,2,3,4].map(r=>`<button data-ir="${r}" title="${IRH[r]}">${r} · ${IRL[r]}</button>`).join("")}</div></div>`;
  $("iTimer").onclick=()=>{is.t0=Date.now();const t=$("iT");t.hidden=false;$("iTimer").disabled=true;is.iv=setInterval(()=>{const left=120-Math.floor((Date.now()-is.t0)/1000);if(!t.isConnected){clearInterval(is.iv);return}t.textContent=left>0?`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`:"Time";t.classList.toggle("low",left<=15);if(left<=0){clearInterval(is.iv)}},250)};
  $("iShow").onclick=()=>{$("iPts").hidden=false;$("iShow").disabled=true;if(is.t0&&!is.tUsed)is.tUsed=Math.min(Date.now()-is.t0,600000)}}
-function iRate(r){if(!is)return;clearInterval(is.iv);const {i,q}=is.list[is.n];const p=st.ip.q[i]||(st.ip.q[i]={r:[],t:0,tn:0});p.r.push(r);p.d=Date.now();
+function iRate(r){if(!is)return;clearInterval(is.iv);const {i,q}=is.list[is.n];const p=st.ip.q[IID[i]]||(st.ip.q[IID[i]]={r:[],t:0,tn:0});p.r.push(r);p.d=Date.now();
  const used=is.tUsed||(is.t0?Math.min(Date.now()-is.t0,600000):0);if(used){p.t+=used;p.tn++}save();is.res.push({i,r,t:used});is.tUsed=0;
  is.n++;if(is.n<is.list.length)iAsk();else iEnd()}
 function iEnd(){const n=is.res.length,avg=is.res.reduce((s,x)=>s+x.r,0)/n;st.ip.s.unshift({d:Date.now(),l:is.label,n,avg,dist:[1,2,3,4].map(r=>is.res.filter(x=>x.r===r).length)});st.ip.s=st.ip.s.slice(0,40);save();
  $("iRun").innerHTML=`<p class="q">Average rating ${avg.toFixed(1)} of 4 across ${n} question${n>1?"s":""}.</p><div class="pl2">${is.res.map(x=>`<div><span>${esc(IQ[x.i][2])}</span><span class="tag">${x.r} · ${IRL[x.r]}${x.t?` · ${Math.round(x.t/1000)} s`:""}</span>${x.r<=2?`<button data-ik="${x.i}">Try again</button>`:""}</div>`).join("")}</div><div class="qbar" style="margin-top:12px"><button class="primary" id="iAgain">Another round</button></div>`;
  $("iAgain").onclick=()=>iStart(iBuild());is=null;renderIPerf()}
-function renderIPerf(){const lr=i=>{const p=st.ip.q[i];return p&&p.r.length?p.r[p.r.length-1]:0};
+function renderIPerf(){const lr=i=>{const p=st.ip.q[IID[i]];return p&&p.r.length?p.r[p.r.length-1]:0};
  const done=IQ.map((q,i)=>({i,q,r:lr(i)})).filter(x=>x.r),avg=done.length?done.reduce((s,x)=>s+x.r,0)/done.length:0,dist=[1,2,3,4].map(r=>done.filter(x=>x.r===r).length);
  let tt=0,tn=0;Object.values(st.ip.q).forEach(p=>{tt+=p.t||0;tn+=p.tn||0});
  const units=UNITS.filter(u=>IQ.some(q=>unitOf(q[0])===u[0]));
