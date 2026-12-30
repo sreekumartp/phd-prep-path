@@ -280,6 +280,21 @@ details.wkc summary::-webkit-details-marker{display:none}
 .pl2 div span{flex:1 1 200px}.pl2 button{min-height:34px;padding:4px 10px;font-size:13px}
 .sess{width:100%;border-collapse:collapse;font-size:13.5px}.sess th,.sess td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
 .rst{margin-top:14px;font-size:13px;min-height:36px;padding:4px 12px}
+.kcw{margin:4px 0 8px}.kcw>summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--mut)}
+.kcl{margin:8px 0 4px;padding-left:22px;display:grid;gap:8px}
+.kcl li{font-size:14px;line-height:1.5;padding:6px 8px;border-radius:8px;border:1px solid transparent;scroll-margin:90px}
+.kcl li b{display:block}.kcl li span{display:block}
+.kcl li.hl{border-color:var(--acc);background:var(--panel);box-shadow:0 0 0 2px var(--acc)}
+.kcr{font-size:13px;color:var(--soft);margin-top:2px;display:flex!important;flex-wrap:wrap;gap:2px 12px}.kcr a{white-space:nowrap}
+.kcq button{min-height:30px;padding:2px 10px;font-size:12.5px;margin-top:4px}
+.rev{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--panel)}
+.rev>summary{cursor:pointer;font-weight:700;font-size:16px}
+.revh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0}
+.revh label{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--soft)}
+.revh select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:4px 8px}
+.rv{border:1px solid var(--line);border-left:4px solid var(--ok,#1f9e8f);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--bg)}
+.rv.bad{border-left-color:var(--bad,#d9436b)}
+.rva{margin:6px 0}
 .tt{min-height:36px;padding:4px 12px;font-size:13.5px;font-weight:600;margin:2px 0 4px;border-color:var(--acc);color:var(--acc);background:var(--bg)}
 .tq{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:6px 0 8px}
 .task{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
@@ -361,6 +376,9 @@ details.wkc summary::-webkit-details-marker{display:none}
   <button class="primary" id="hGo">Start</button>
  </div>
  <div class="hrun" id="hRun" hidden></div>
+ <details class="rev" id="hRevD"><summary>Revise answered questions <span class="tag" id="hRevC"></span></summary>
+  <div class="revh"><label>Show <select id="hRevF"><option value="all">All answered</option><option value="wrong">Wrong last time</option><option value="right">Right last time</option></select></label><span class="tag">Uses the Scope and Level above. Wrong answers are listed first.</span></div>
+  <div id="hRev"></div></details>
  <h3 class="perfh">Your performance</h3>
  <div id="hPerf"></div>
 </div></section></div>
@@ -375,6 +393,9 @@ details.wkc summary::-webkit-details-marker{display:none}
   <button class="primary" id="iGo">Start</button>
  </div>
  <div class="hrun" id="iRun" hidden></div>
+ <details class="rev" id="iRevD"><summary>Revise practised questions <span class="tag" id="iRevC"></span></summary>
+  <div class="revh"><label>Show <select id="iRevF"><option value="all">All practised</option><option value="weak">Rated 1 or 2</option><option value="strong">Rated 3 or 4</option></select></label><span class="tag">Uses the Scope and Level above. Weakest answers are listed first.</span></div>
+  <div id="iRev"></div></details>
  <h3 class="perfh">Your performance</h3>
  <div id="iPerf"></div>
 </div></section></div>
@@ -1027,7 +1048,7 @@ function renderWeeks(){
   const n=Math.min(10,Q.filter(q=>+q.k.split("-")[0]===i).length);
   return `<details class="wkc" id="wk${i}" ${st.open===i?"open":""}>
   <summary><span class="wn">${i+1}</span><span class="wt"><h3>${esc(w.t)}</h3><small>${esc(w.unit)}</small></span><span class="wp" id="wp${i}"></span></summary>
-  <div class="wb"><div><h4>Topics, sources and practice</h4>${w.topics.map((t,j)=>`<div class="tp" id="tp${i}-${j}"><span class="tn">${esc(t.t)}</span><div class="rungs" role="group" aria-label="Rung for ${esc(t.t)}">${[1,2,3,4].map(r=>`<button data-k="${i}-${j}" data-r="${r}" title="${RL[r]}: ${esc(RD[i+"-"+j][r-1])}" aria-label="${RL[r]}">${RN[r]}</button>`).join("")}</div><div class="tx"><details class="rdw" open><summary>What I · K · S · S means for this topic</summary>${rdList(i+"-"+j)}</details><div class="lk">${t.l.map(k=>`<a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])}</a>`).join("")}</div>${MIX[i+"-"+j]?`<button class="tt" data-tt="${i}-${j}">Start this test · ${tqN(i+"-"+j)} questions</button>`:""}${HQ.some(q=>q[0]===i+"-"+j)?`<button class="tt" data-hk="${i}-${j}">Test questions · ${HQ.filter(q=>q[0]===i+"-"+j).length}</button>`:""}${IQ.some(q=>q[0]===i+"-"+j)?`<button class="tt" data-ikt="${i}-${j}">Interview question${IQ.filter(q=>q[0]===i+"-"+j).length>1?"s":""} · ${IQ.filter(q=>q[0]===i+"-"+j).length}</button>`:""}<details class="pr"><summary>Practice</summary><p>${esc(t.p)}</p><details class="ma"><summary>Show model answer</summary><p>${esc(t.a)}</p></details></details><div class="tq" id="tq${i}-${j}" hidden></div></div></div>`).join("")}</div>
+  <div class="wb"><div><h4>Topics, sources and practice</h4>${w.topics.map((t,j)=>`<div class="tp" id="tp${i}-${j}"><span class="tn">${esc(t.t)}</span><div class="rungs" role="group" aria-label="Rung for ${esc(t.t)}">${[1,2,3,4].map(r=>`<button data-k="${i}-${j}" data-r="${r}" title="${RL[r]}: ${esc(RD[i+"-"+j][r-1])}" aria-label="${RL[r]}">${RN[r]}</button>`).join("")}</div><div class="tx"><details class="rdw" open><summary>What I · K · S · S means for this topic</summary>${rdList(i+"-"+j)}</details>${kcBlock(i+"-"+j)}<div class="lk">${t.l.map(k=>`<a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])}</a>`).join("")}</div>${MIX[i+"-"+j]?`<button class="tt" data-tt="${i}-${j}">Start this test · ${tqN(i+"-"+j)} questions</button>`:""}${HQ.some(q=>q[0]===i+"-"+j)?`<button class="tt" data-hk="${i}-${j}">Test questions · ${HQ.filter(q=>q[0]===i+"-"+j).length}</button>`:""}${IQ.some(q=>q[0]===i+"-"+j)?`<button class="tt" data-ikt="${i}-${j}">Interview question${IQ.filter(q=>q[0]===i+"-"+j).length>1?"s":""} · ${IQ.filter(q=>q[0]===i+"-"+j).length}</button>`:""}<details class="pr"><summary>Practice</summary><p>${esc(t.p)}</p><details class="ma"><summary>Show model answer</summary><p>${esc(t.a)}</p></details></details><div class="tq" id="tq${i}-${j}" hidden></div></div></div>`).join("")}</div>
   <div><h4>Read</h4><ul class="rdlinks">${w.read.map((r,n)=>{const [u,s]=rlHref(i,n);return `<li><a href="${u}"${u[0]==="#"?"":' target="_blank" rel="noopener"'}>${esc(r)}</a>${s?` <span class="tag">· ${s}</span>`:""}</li>`}).join("")}</ul><div class="task"><h4 style="margin-top:0">Do (builds Skill)</h4>${esc(w.task)}</div>
   ${n?`<button class="primary" data-quiz="${i}">Check yourself (${n} questions)</button>`:`<p class="tag">Use the tests above, then the timed mock below.</p>`}</div></div>
   <div class="quiz" id="qz${i}" hidden></div></details>`}).join("");
@@ -3063,7 +3084,379 @@ IQ.push(
 );
 
 /*<BI*/
+const KC={
+"0-0":[
+["peirce","Peirce's methods of fixing belief","peirce|tenacity|a priori method|fixing belief","Peirce named four ways people settle beliefs: tenacity, authority, a priori reasoning and science. Only science is self-correcting, because it tests beliefs against public evidence."],
+["kerlinger","Kerlinger's definition of research","kerlinger|systematic, controlled","Scientific research is systematic, controlled, empirical and critical investigation of hypothesised relations among phenomena."],
+["merton","Merton's norms (CUDOS)","merton|cudos|communalism|universalism|disinterestedness|organised scepticism","Communalism, universalism, disinterestedness and organised scepticism: the institutional norms that protect reliable scientific knowledge."],
+["kuhn","Kuhn: paradigms and revolutions","kuhn|paradigm|normal science|revolution|incommensurab|disciplinary matrix|exemplar","Science mostly proceeds as 'normal science' within a paradigm. Accumulating anomalies cause crisis and a revolution to a new paradigm, which may be partly incommensurable with the old one."],
+["lakatos","Lakatos: research programmes","lakatos|hard core|protective belt|progressive|degenerating","A programme has a protected hard core and a belt of auxiliary hypotheses. It is progressive if its changes predict novel facts, and degenerating if it only patches failures after the fact."],
+["feyerabend","Feyerabend: 'anything goes'","feyerabend|anything goes","Feyerabend argued no single fixed method describes how science actually progresses."],
+["theoryladen","Theory-laden observation","theory-laden|hanson","What we observe is partly shaped by the concepts and expectations we bring (Hanson)."],
+["tacit","Tacit knowledge","tacit|polanyi","Polanyi: scientists rely on skills and know-how that cannot be fully put into words."],
+["bacon","Bacon's idols","bacon|idols","Sources of error in human thinking: the idols of the tribe (human nature), cave (individual), marketplace (language) and theatre (dogmas)."],
+["positivism","Positivism and logical positivism","comte|positivism|vienna circle|logical positivis|verification principle|verifiab","Comte founded positivism. The Vienna Circle's logical positivism held that only analytic or empirically verifiable statements are meaningful."],
+["hempel","Deductive-nomological explanation","hempel|deductive-nomological|covering-law","Explaining an event means deducing it from general laws plus initial conditions."],
+["realism","Scientific realism and instrumentalism","realism|instrumentalis|no-miracles|pessimistic meta-induction","Realists hold that successful theories are approximately true; instrumentalists treat theories as prediction tools. The no-miracles argument supports realism; the pessimistic meta-induction challenges it."],
+["operationism","Operationism and operational definitions","bridgman|operationism|operational definition|construct","Bridgman held that a concept means the operations used to measure it. Strict operationism was abandoned in favour of construct validity with multiple measures."],
+["parsimony","Parsimony (Occam's razor)","parsimon|occam|lloyd morgan","Prefer the simplest explanation that fits the evidence. Lloyd Morgan's canon applies it to animal behaviour."],
+["expectancy","Observer and experimenter effects","clever hans|rosenthal|experimenter expectanc|double-blind|blind","Researchers' expectations can cue or bias results (Clever Hans, Rosenthal). Blinding controls this."],
+["hawthorne","Hawthorne effect","hawthorne","Being observed or studied can change behaviour."],
+["biases","Biases of common sense","hindsight|confirmation bias|availability|illusory correlation|barnum|forer|proverb|anecdot|common sense|common-sense|intuition|authority","Common sense is distorted by hindsight bias, confirmation bias, availability, illusory correlation and anecdotes, which is why systematic testing is needed."],
+["regression","Regression to the mean","regression to the mean","Extreme scores tend to move towards the average on remeasurement, which can make interventions look effective without a control group."],
+["replication","Replication and the replication crisis","replicat|reproducib|open science collaboration|ioannidis|registered report|many labs","Psychology's replication projects found many findings did not replicate. Causes include low power, publication bias and flexible analysis; remedies include pre-registration and Registered Reports."],
+["qrp","Questionable research practices","harking|p-hack|questionable research|optional stopping|researcher degrees of freedom|selective outcome|selective reporting|simmons","HARKing, p-hacking, optional stopping and selective reporting inflate false positives. Pre-registration guards against them."],
+["pubbias","Publication bias","publication bias|file-drawer|file drawer","Significant results are more likely to be published than null results, distorting the literature."],
+["peerreview","Peer review","peer review|peer-review","Independent expert evaluation before publication: useful but fallible."],
+["lawtheory","Facts, laws, hypotheses and theories","law differs|theory differs|fact, a hypothesis|proven by supportive|hypotheses are supported|a 'law'","A law describes a regularity; a theory explains it; a hypothesis is a testable prediction. Hypotheses are supported, never proven."],
+["quine","Quine and underdetermination","quine|two dogmas|underdetermin|duhem","Beliefs face experience as a whole web, so evidence may fit more than one theory."],
+["demarcation","Demarcation and pseudoscience","demarcation|pseudoscience|ad hoc|just-so","Distinguishing science from non-science. Pseudoscience resists disconfirmation through ad hoc rescues and untestable after-the-fact stories."],
+["empiricism","Empiricism and rationalism","empirical|empiricis|rationalis|kant","Empiricism grounds knowledge in experience; rationalism in reason. Kant combined them: experience is organised by the mind's categories."],
+["tentative","The scientific attitude","tentative|provisional|scientific attitude|self-correct|sceptic|characteristic of scientific|characteristics of science","Scientific knowledge is provisional, open to revision, and subject to organised scepticism and self-correction."],
+["history","Classic cases: Semmelweis and Snow","semmelweis|snow|cholera","Semmelweis's handwashing evidence was resisted; Snow's cholera map tested a causal hypothesis with observational data."],
+["valueq","Science and value questions","value question|should mothers|ought|normative|meaning of|naturally better","Science can inform value questions with evidence about consequences, but cannot settle what we ought to do."],
+["popper","Popper: falsification and corroboration","popper|falsif|corroborat|conjectures|logic of scientific discovery|risky|severe test","Scientific claims must be falsifiable. Theories are conjectures that gain corroboration by surviving severe tests that could have refuted them."],
+["bayes","Bayesian confirmation","bayes","Evidence rationally updates the probability we give a hypothesis."],
+["induction","Induction and deduction","induction|inductive|deduction|deductive|empirical cycle|de groot","Induction generalises from cases; deduction derives predictions from premises. De Groot's empirical cycle links them."],
+["objectivity","Objectivity as a social process","objectiv|longino|intersubjective|public","Objectivity comes from public procedures and critical scrutiny by a diverse community (Longino), not from neutral individuals."],
+["discovery","Context of discovery and justification","context of discovery|reichenbach","How a hypothesis was thought of matters less than how rigorously it is tested."],
+["standpoint","Feminist standpoint epistemology","standpoint|harding|strong programme|bloor","Research starting from marginalised lives can yield 'stronger objectivity' (Harding). The strong programme explains all beliefs socially."],
+["evidence","Evidence hierarchies and convergent evidence","hierarchy|meta-analys|consilience|convergent evidence|consensus","Systematic reviews of RCTs top hierarchies for treatment questions. Independent methods converging on one conclusion strengthen it."],
+["boulder","Scientist-practitioner model","scientist-practitioner|boulder","Research informs practice and practice informs research (Boulder, 1949)."],
+["goals","Goals of psychological science","goals of psychological|description, explanation|methodological naturalism|scientific method typically|sequence of the scientific method","Description, explanation, prediction and control (or application)."],
+["sigdiff","Significance and estimation","significant in one|gelman|groupthink|construct in psychological","Compare estimates and intervals, not whether p crosses .05; the difference between significant and non-significant is not itself significant."]
+],
+"0-1":[
+["frascati","Frascati classification of R&D","frascati|experimental development|r&d","Basic research, applied research and experimental development."],
+["basicapplied","Basic versus applied research","basic research|applied research|pure basic|pure research|fundamental|use-inspired|strategic research|'basic' research|research classification|theoretical contribution|organisational records","Basic research seeks understanding; applied research solves a practical problem. Use-inspired basic research does both."],
+["stokes","Stokes's quadrant model","stokes|pasteur|bohr|edison","Bohr: pure basic; Edison: pure applied; Pasteur: use-inspired basic research."],
+["linear","The linear model and Mode 2","bush|endless frontier|linear model|mode 2|mode 1|gibbons","Bush's linear model (basic to applied to development) has given way to interactive models and Mode 2 knowledge, produced in the context of application."],
+["action","Action research","action research|lewin|plan, act|kemmis|stringer|look, think|unfreez|force field","Lewin's cyclical research by or with practitioners: plan, act, observe, reflect. It aims at change as well as knowledge."],
+["par","Participatory and emancipatory research","participatory|freire|conscienti|fals borda|arnstein|emancipatory|community-based|cbpr|co-operative inquiry|heron|disability|oliver","Community members share control of the research. It aims to empower and reduce oppression."],
+["validityar","Validity in action research","catalytic|democratic validity|herr|outcome validity","Herr and Anderson's criteria: outcome, process, democratic, catalytic and dialogic validity."],
+["reflective","Reflective practice and learning loops","schön|schon|reflective|double-loop|single-loop|argyris|kolb|espoused","Schön's reflection-in-action. Argyris's double-loop learning questions the underlying assumptions."],
+["translational","Translational research","translational|bench|t3|t4|valley of death|17 years|morris","Moving findings from discovery into practice. The often-quoted lag is about 17 years."],
+["implementation","Implementation science","implementation|re-aim|cfir|fidelity|hybrid|scaling|voltage drop|reach","Studies how evidence-based practices are taken up. Frameworks include RE-AIM and CFIR; effects often shrink at scale."],
+["efficacy","Efficacy, effectiveness and pragmatic trials","efficacy|effectiveness|pragmatic|precis|explanatory","Efficacy trials test under ideal conditions; effectiveness and pragmatic trials test in routine practice. PRECIS-2 rates where a trial sits."],
+["evaluation","Evaluation research","evaluation|formative|summative|scriven|realist|pawson|logic model|theory of change|outcome evaluation|process evaluation","Judges the merit of programmes: formative or summative, outcome or process. Realist evaluation asks what works, for whom and how."],
+["mrc","Complex interventions and feasibility","complex intervention|mrc|pilot|feasibility","The MRC framework moves through development, feasibility, evaluation and implementation. Pilot studies are small versions of the main study."],
+["pbe","Practice-based evidence","practice-based|practice research network|benchmark|core","Systematic data from routine practice, such as outcome monitoring across clinics, complement trials."],
+["practitioner","Practitioner and insider research","insider|practitioner research|own practice|own programme|own clients|allegiance|developer|research–practice|own counselling practice|action-research phd","Researching one's own setting brings access but risks bias and dual roles. Researcher allegiance inflates effects."],
+["boyer","Boyer's scholarship","boyer","Discovery, integration, application and teaching."],
+["appreciative","Appreciative inquiry","appreciative|cooperrider","Starts from strengths: discover, dream, design, destiny."],
+["qi","Quality improvement and PDSA","quality improvement|pdsa|deming","Plan-Do-Study-Act cycles improve local practice. Publishing QI may still need ethics review."],
+["policy","Policy, operations and cost-effectiveness research","policy|operations research|cost-effective|qaly|cost per","Applied research that informs decisions, efficiency and funding."],
+["kt","Knowledge translation and stakeholders","knowledge translation|stakeholder|patient and public|ppi|dissemination","Engaging users, practitioners and the public throughout increases the relevance and uptake of research."],
+["feminist","Feminist research principles","feminist","Centre women's experiences, attend to power and reflexivity, and aim at change."],
+["designbased","Design-based research","design-based","Iterative design and testing of interventions in real settings."]
+],
+"0-2":[
+["descriptive","Descriptive research","descriptive|prevalence|how common|how many","Documents what exists, such as prevalence. Good description needs clear definitions, valid measures, proper sampling and precise estimates."],
+["exploratory","Exploratory research","exploratory|saturation|five meanings","Generates ideas and hypotheses where little is known, using flexible methods. Findings should not be presented as confirmed causes."],
+["explanatory","Explanatory research","explanatory|why does|mechanism|mediator|moderator","Tests causes and mechanisms: why and how something happens, and for whom."],
+["causal","Causal inference from non-experimental data","causal claim|cross-sectional|reverse caus|structural equation|sem |self-efficacious women seek","Associations from one-time surveys cannot establish cause: selection, confounding and reverse causation remain. Analysis method does not fix design limits."],
+["longitudinal","Longitudinal and diary designs","longitudinal|panel|diary|within-person|lagged|prospective","Repeated measures show temporal order and within-person change, strengthening explanatory claims."],
+["evaluation2","Evaluation research types","evaluation|formative|summative|impact evaluation|outcome evaluation|process evaluation|needs assessment|goal-free|responsive|developmental evaluation|theory-driven|patton|stake","Formative improves a programme; summative judges it. Process evaluation looks at delivery; impact evaluation estimates attributable change; needs assessment comes first."],
+["counterfactual","Counterfactuals and quasi-experiments","counterfactual|difference-in-differences|parallel trends|regression discontinuity|pre-test and post-test|without a comparison","Evaluations need an estimate of what would have happened without the programme: control groups, difference-in-differences (which assumes parallel trends) or regression discontinuity."],
+["heterogeneity","Heterogeneous effects and subgroups","subgroup|heterogeneity|young children and harm|which women benefit","Averages can hide benefit for some and harm for others. Unplanned subgroup findings need confirmation."],
+["nonresponse","Non-response and proxy bias","response rate|non-response|proxy|hr managers","Bias depends on whether non-response, or proxy reporting, is related to the outcome."],
+["ci","Confidence intervals and cut-offs","confidence interval|cut-off|operational definition of 'high","A 95% CI is a plausible range for the population value; prevalence depends on the cut-off chosen."],
+["selfreport","Retrospective self-ratings","how much the programme helped","Asking participants how much a programme helped is prone to demand effects and gives no counterfactual."],
+["efa","Exploratory versus confirmatory factor analysis","factor analysis","Confirming a structure on the same data used to find it capitalises on chance; use a new sample."],
+["mixed2","Explanatory sequential mixed methods","explanatory sequential|interviews to explain","Quantitative results come first; qualitative data then explain them."],
+["reach","RE-AIM reach","re-aim|reach|enrolled","An effective programme has little impact if few eligible people take part."]
+],
+"0-3":[
+["qualquant","Qualitative versus quantitative approaches","qualitative|quantitative|large-sample","Quantitative research measures and tests across many cases; qualitative research explores meaning and context in depth. Each answers different questions."],
+["paradigm","Paradigm wars and pragmatism","paradigm wars|incompatibility|pragmati","The incompatibility thesis says the paradigms cannot be combined; pragmatism argues that methods should follow the research question."],
+["mixed","Mixed-methods designs","mixed-methods|mixed methods|convergent|explanatory sequential|exploratory sequential|embedded|joint display|meta-inference|integrat|contradict","Convergent, explanatory sequential and exploratory sequential designs. Integration, through joint displays and meta-inferences, is the defining task."],
+["realismcr","Critical realism and post-positivism","critical realism|bhaskar|post-positivism|real domain|the 'real'","Critical realism: real mechanisms exist but are known fallibly. Post-positivism: reality is known imperfectly through falsification attempts."],
+["ta","Thematic analysis","thematic analysis|themes are|braun","Braun and Clarke's reflexive thematic analysis: themes are actively constructed by the researcher, not 'found'."],
+["gt","Grounded theory","grounded theory|glaser|strauss|charmaz|theoretical sampling|constant comparison|axial","Concurrent sampling and analysis, with constant comparison. Glaser's classic version, Strauss and Corbin's structured version, and Charmaz's constructivist version differ."],
+["ipa","Interpretative phenomenological analysis","ipa|phenomenolog|lived experience","How individuals make sense of significant lived experiences; uses small, homogeneous samples."],
+["sampling","Qualitative sampling and sample size","purposive|saturation|information power|malterud|maximum variation","Purposive sampling of information-rich cases. Sample size is justified by saturation or by information power."],
+["trust","Trustworthiness criteria","transferab|credibility|dependab|confirmab|lincoln|guba|audit trail|thick description|geertz|member check|triangulat|negative case","Lincoln and Guba's credibility, transferability, dependability and confirmability, supported by audit trails, thick description, triangulation and negative case analysis."],
+["reflexivity","Reflexivity","reflexiv","Critical self-examination of how the researcher shapes the research."],
+["congruence","Methodological congruence","congruence","Aligning philosophy, question, sampling, data collection and analysis."],
+["ethno","Ethnography","ethnograph|participant observation","Studies culture through prolonged immersion and observation."],
+["discourse","Discourse and narrative analysis","discourse|discursive|foucauld|narrative","Discourse analysis studies how language constructs reality and positions; narrative analysis studies how people story their lives."],
+["quantitise","Counting in qualitative data and inter-rater statistics","count|frequency|kappa|inter-rater","Quantitising themes can be legitimate in mixed methods, but frequency is not importance. Inter-rater statistics fit codebook approaches, not reflexive ones."],
+["online","Online interviews","online","Online interviews lose non-verbal cues and raise privacy and access issues."],
+["rct","Designs for causal questions","randomised controlled|which quantitative design","Randomised controlled trials support causal inference."],
+["nomothetic3","Nomothetic aims and sample logic","nomothetic|n = 2,000|different conclusions","Quantitative research seeks general relationships; qualitative research seeks depth. Sample size matters within each logic."]
+],
+"0-4":[
+["stages","Stages of a research study","order|stage|step|first in a research|protocol|proposal|timeline|gantt|expected outcomes|research design","Problem, literature review, framework and hypotheses, design, measures and sampling, ethics, pilot, data collection, analysis, interpretation and reporting."],
+["iterative","Iteration and emergent design","iterative|emergent|changed during","Later stages often send researchers back to refine earlier decisions. Document every change."],
+["review","Literature review","literature review|literature at the end","Frames the question at the start; situates the findings in the Discussion."],
+["prereg","Pre-specification and outcome switching","primary outcome|harking|rewrites the introduction|pre-specif|statistical analysis plan|sap|exploratory|secondary analyses|stopping","Hypotheses, primary outcome and analysis plan are fixed before data collection. Exploratory analyses are labelled as such."],
+["ethicsstage","Ethics approval and amendments","ethics|amendment|registration|ctri","Approval comes before any data collection, including the pilot. Substantive changes need an amendment."],
+["pilotstage","Pilot studies","pilot","Tests procedures and measures. Pilot effect sizes are too imprecise to power the main trial, and pilot participants usually stay out of the main study."],
+["dmp","Data management and security","data management|security|identifiers|encryption","Plans for storage, security, documentation, sharing and retention."],
+["cleaning","Data cleaning, missing data and outliers","cleaning|missing|outlier","Check errors, use principled missing-data methods and pre-specify outlier rules."],
+["reporting","Reporting guidelines","consort|coreq|prisma|spirit|strobe|reporting guideline","CONSORT for trials, SPIRIT for protocols, COREQ for qualitative studies, PRISMA for systematic reviews and STROBE for observational studies."],
+["interpretation","Interpretation and limitations","interpretation|discussion|limitation|overgeneral|transforms women","Explain results against the hypotheses and literature, keep claims within the design's limits, and state limitations."],
+["reproducible","Reproducibility in reporting","reproducib|code|methods section","Share code, materials and data, with detailed methods written from the protocol."],
+["operational4","Operationalisation and conceptual models","operationalis|conceptual model","Concepts are defined and measures chosen before data collection; the conceptual model is built after the literature review."],
+["supervision4","Supervision and part-time challenges","supervisor|part-time|delay","Regular supervision; recruitment is the most common source of delay."],
+["dissemination4","Dissemination","dissemination","Articles, talks, practitioner summaries and feedback to participants."]
+],
+"1-0":[
+["assumptions","Assumptions of science","assumption|order|determinism|discoverab|sufficient reason|uniformity","Science assumes nature is ordered, events have causes, regularities can be discovered and observation is meaningful."],
+["hume","Hume and the problem of induction","hume|uniformity of nature|induction","We assume the future will resemble the past, but this cannot be justified without circularity."],
+["probdet","Probabilistic determinism","probabilistic|quantum|laplace","Psychology assumes causes change the probability of outcomes rather than fixing them."],
+["goals1","Goals of science","goal|prediction|control|description|explanation","Description, explanation, prediction and control. Control raises ethical questions about autonomy."],
+["reduction","Reductionism and emergence","reduction|emergent|holism","Lower-level explanations may miss emergent, system-level properties."],
+["naturalistic","The naturalistic fallacy","naturalistic fallacy|ought","What is does not imply what ought to be."],
+["individualism","Methodological individualism and Durkheim","individualism|durkheim|social fact","Explaining social phenomena through individuals, versus Durkheim's social facts."],
+["introspection","Self-report and introspection","self-report|introspect|nisbett|response shift|invariance over time","People often can't accurately report the causes of their behaviour (Nisbett and Wilson), and item meanings can shift after therapy (response shift)."],
+["randomassign","Random assignment and SUTVA","random assign|randomi|sutva|spillover|contamination","Randomisation balances groups in expectation. SUTVA is violated when treatment spills over to controls."],
+["naive","Naive inductivism and theory-first observation","naive inductivism|chalmers|theory comes first|popper's view","Observation is selective and theory-guided; observation statements are fallible."],
+["ibe","Inference to the best explanation","best explanation|abduct","Accept the hypothesis that would best explain the evidence."],
+["parsimony1","Parsimony as an assumption","parsimon|overfit","A methodological preference, not a law of nature."],
+["unity","Unity of science","unity of science|neurath","The thesis that all sciences share one method."],
+["cumulative","Is science cumulative?","cumulative|kuhn loss","Paradigm shifts can lose as well as gain."],
+["observer","Observer and observed","observer|reactiv","In social research, participants react to being studied."],
+["scepticism1","Organised scepticism","scepticism","Adequate evidence before acceptance, and openness to revision."],
+["operational1","Operational assumptions and fidelity","operational assumption|fidelity|delivered as intended","Assumptions that procedures worked as intended; tested with fidelity and attention checks."],
+["mechanism1","Mechanisms and application","mechanism","Knowing how an intervention works guides improvement."]
+],
+"1-1":[
+["nomoidio","Nomothetic and idiographic","nomothetic|idiographic|windelband|allport","Nomothetic: general laws across cases. Idiographic: understanding the unique case. Windelband coined the terms; Allport brought them into psychology."],
+["ergodic","Ergodicity (Molenaar)","molenaar|ergodic|average woman","Group statistics describe individuals only if processes are the same for everyone and stable over time, which is rare."],
+["nof1","N-of-1 and single-case designs","single-case|n-of-1|abab|time-series|tau-u|visual analysis","Intensive repeated measurement of one person; generalise through replication."],
+["dispositions","Allport's personal dispositions","dispositions|common traits|morphogenic|jenny","Unique trait patterns within the individual (cardinal, central, secondary)."],
+["kelly","Repertory grid","kelly|repertory grid|personal construct","Elicits each person's own constructs."],
+["idiothetic","Idiothetic approach","idiothetic|lamiell","Generalising from individual-level analyses."],
+["multilevel","Random slopes in multilevel models","random slope|multilevel","An average effect plus person-specific variation."],
+["meehl","Clinical versus statistical prediction","meehl|actuarial|clinical versus statistical|broken leg","Formulas usually match or beat clinical judgement; rare individual facts can justify overrides."],
+["formulation","Case formulation","formulation|panic","General theory applied to the individual case."],
+["precision","Personalised treatment selection","personali|precision|derubeis|advantage index","Predicting which treatment suits which person."],
+["network","Network approaches","network","Symptoms as interacting nodes, estimated per person."],
+["crosscase","Cross-case analysis","cross-case","Patterns across idiographic cases."],
+["survivor","Survivorship bias","exceptional cases|survivor|successful women leaders","Studying only successes cannot show what distinguishes them."],
+["bigfive","Big Five and trait structure","big five|personality research","Average trait structures may not reflect individual organisation."],
+["history1","Historical sciences","history is idiographic","Historians aim to understand unique events."],
+["argument1","Arguments for each approach","strongest argument|summary of the nomothetic|criticism of the idiographic|must be partly","Both are needed: general principles enable transfer, while individual analyses capture meaning."]
+],
+"1-2":[
+["objectivity2","Objectivity","objectiv|interactive objectivity|douglas|blind|intersubjectiv","Procedural objectivity (such as blinding) and interactive objectivity (critical community) reduce individual bias."],
+["inductiverisk","Inductive risk and value-free science","inductive risk|value-free|rudner|value-laden","How much evidence is enough depends on the consequences of error, which involves values."],
+["verifiability","Verifiability","verif|ayer|self-refuting|existential statement","Positivists' meaning criterion. Existential statements are verifiable but not falsifiable; the principle itself appears self-refuting."],
+["falsifiability","Falsifiability","falsif|risky|informative|weakly|unfalsif","Popper's criterion: claims must be able to fail. Bold, precise conjectures have more content."],
+["sophisticated","Naive and sophisticated falsificationism","naive|sophisticated|lakatos","Lakatos: judge theories against rivals by their novel predictions, not by single anomalies."],
+["pvalues","Statistical tests and falsification","statistical hypothesis testing|p-value|crud|meehl|equivalence|tost|bayes","p-values give probabilistic, not logical, falsification. Meehl's crud factor makes nil-null tests weak; equivalence tests and Bayes factors can support the null."],
+["auxiliary","Auxiliary hypotheses","auxiliary","Tests involve assumptions about measures, fidelity and compliance; a null may implicate them."],
+["replicability","Replicability and generalisability","replicab|generalisab|many labs|registered replication|rrr|ego|replicat","Consistent results in new samples versus extension to other contexts. Many Labs and RRRs tested replicability."],
+["decline","Decline effect and winner's curse","decline effect|winner","Early, small, significant studies overestimate effects."],
+["reproducibility","Computational reproducibility","reproducib|code on the original","Re-running original code on original data."],
+["phack","p-hacking and multiverse analysis","p-hack|multiverse|steegen","Flexible analysis inflates false positives; a multiverse analysis shows robustness across choices."],
+["verisimilitude","Verisimilitude","verisimilitude","Closeness to truth: theories can be better approximations."],
+["mertonrep","Norms supporting replication","merton norm","Organised scepticism and communalism enable checking."],
+["qualfals","Falsification in qualitative research","qualitative research","Seek disconfirming cases and alternative interpretations."],
+["sharedbias","Limits of replication","shared across studies|systematic error","Shared method bias can replicate reliably but still be wrong."],
+["objideal","Objectivity despite theory-ladenness","theory-ladenness|believes strongly","Public procedures, criticism and replication detect individual bias."]
+],
+"1-3":[
+["interpretivism","Interpretivism and Verstehen","verstehen|weber|interpretiv|dilthey|erklären|subjectiv|reflexiv","Social reality must be understood through meanings (Verstehen), not only explained causally."],
+["schutz","Schutz's second-order constructs","schutz|second-order","Social science concepts build on people's everyday constructs."],
+["construction","Social construction of reality","berger|luckmann|social construction","Externalisation, objectivation and internalisation produce a social reality experienced as objective."],
+["ethnometh","Ethnomethodology","garfinkel|ethnomethodolog|breaching","Studies how people produce everyday social order; breaching experiments reveal hidden rules."],
+["si","Symbolic interactionism","symbolic interaction|blumer|mead","People act on meanings that arise through interaction."],
+["winch","Winch's rule-following argument","winch|form of life|wittgenstein","Understanding action requires grasping participants' rules."],
+["habermas","Habermas's knowledge interests","habermas|knowledge-constitutive|technical interest|practical interest|emancipatory interest","Technical (prediction), practical (understanding) and emancipatory (critique) interests."],
+["frankfurt","Critical theory","frankfurt|adorno|horkheimer|critical theory","Positivism naturalises existing social arrangements and hides power."],
+["hermeneutics","Hermeneutics","gadamer|hermeneutic|fusion of horizons","Understanding through dialogue between the interpreter's horizon and the other's; the hermeneutic circle of parts and whole."],
+["doublehermeneutic","Double hermeneutic and looping effects","double hermeneutic|giddens|looping|hacking|self-fulfilling|reactivity","Social science concepts feed back into social life; classifications change those classified."],
+["emic","Emic and etic perspectives","emic|etic|pike","Insider categories versus analyst-imposed comparative ones."],
+["indigenous","Indigenous psychology and WEIRD","indigenous|weird|henrich|kartavya","Ground psychology in local cultures; most research samples are Western, educated, industrialised, rich and democratic."],
+["postmodern","Crisis of representation and postmodernism","crisis of representation|postmodern|lyotard|metanarrative","Doubts about capturing experience in text, and about grand narratives."],
+["idealtype","Weber's ideal type and value freedom","ideal type|value freedom|wertfreiheit|value relevance","Analytical constructs for comparison; values guide the choice of topic, not the conclusions."],
+["structure","Structure and agency","holism|structuration|bourdieu|habitus|structure and agency","Giddens's duality of structure; Bourdieu's habitus links dispositions and position."],
+["realistcrit","Realist critique of subjectivism","realist|material conditions","Meanings alone can neglect structures and material causes."],
+["feministcrit","Feminist critiques and Gilligan","feminist|gilligan|kohlberg|androcentric","Claimed neutrality masked male-centred assumptions."],
+["response","Responding to the subjectivist critique","strongest reply|respond to the subjectivist|combine validated","Systematic interpretive methods, plus measurement with checks of cultural equivalence and reflexivity."]
+],
+"2-0":[
+["problem","Formulating a research problem","problem statement|research problem|formulated|so what|funnel|significance|wicked|presuppos","State the issue, evidence it matters, the gap and the consequences; test it with 'so what?'; don't presuppose the answer."],
+["gap","Types of research gap","gap|contradictory|population|methodological gap|jangle|jingle","Population, methodological, theoretical and contradictory-evidence gaps; check for jangle (same construct, different names)."],
+["question","Formulating research questions","research question|pico|spider|too broad|researchable|finer","PICO for intervention questions, SPIDER for qualitative ones; FINER criteria; specific and answerable."],
+["delimit","Delimitations and limitations","delimitation","Chosen boundaries versus unavoidable constraints."],
+["sources","Sources of research problems","source|social media|search|database","Practice, literature, theory and systematic searches."],
+["framing","Problem framing","resilience|deficit|framing|india specifically","Framing shapes the design; avoid deficit framing; use local evidence."],
+["applied2","Problem-solving versus knowledge-gap problems","problem-solving","Practical difficulty versus missing understanding."]
+],
+"2-1":[
+["framework","Conceptual and theoretical frameworks","conceptual framework|theoretical framework|integrative|framework diagram|boundary condition|transparency|anchor","A map of constructs and expected relationships, grounded in theory, with stated boundary conditions."],
+["objectives","Aims and objectives","objective|smart|aligned|alignment","General aim broken into specific, SMART objectives aligned with methods and analyses."],
+["mediationfw","Mediation and moderation in frameworks","mediat|moderat|dashed arrow","Arrows through a mediator show how; arrows into a path show moderation."],
+["cor","Conservation of resources and JD-R","hobfoll|conservation of resources|demands–resources|jd-r|goode","Stress from resource loss (COR); demands drive strain while resources buffer it (JD-R)."],
+["sensitising","Sensitising concepts","sensitising|blumer|qualitative study's framework","General orienting concepts for qualitative work."],
+["timing","Measurement timing","only at the end|temporal","Mediation needs cause, then mediator, then outcome."],
+["complexity","Framework complexity","12 constructs","Complex models need large samples and add participant burden."],
+["logicmodel","Logic models","logic model","Programme inputs, activities, outputs and outcomes."],
+["preregfw","Pre-registering the model","pre-register","Separates confirmatory tests from post hoc changes."]
+],
+"2-2":[
+["concepts","Concepts, constructs and latent variables","construct|latent|concept|hypothetical construct|intervening variable|maccorquodale|a variable is","Constructs are concepts defined for scientific use and measured through indicators."],
+["types","Variable roles","dependent variable|independent|extraneous|nuisance|attribute|proxy|control variable","Independent, dependent, extraneous, nuisance, attribute and proxy variables."],
+["confound","Confounders, suppressors and colliders","confound|suppressor|collider|dag|directed acyclic|employed women only|garbage|causal path","Adjust for confounders; never for colliders or mediators; use a DAG to decide."],
+["levels2","Levels and coding of variables","ordinal|categorical|dummy|number of children|median split|dichotomis|analysed as|categoris","Measurement levels; dummy coding with k − 1 dummies; avoid median splits."],
+["withinbetween","Within- and between-person effects","time-varying|person-mean|centring|fixed-effects|fixed effects|endogene","Centring separates daily deviations from personal averages; fixed effects control stable confounders."],
+["interaction","Interactions","interaction","The effect of one variable depends on another's level."],
+["gender","Non-manipulable variables","gender","Group differences are associations with many correlated causes."],
+["defs","Conceptual and operational definitions","operational","A conceptual meaning paired with a precise measurement procedure."]
+],
+"2-3":[
+["validity","Unified validity and sources of evidence","messick|unified|standards|sources of validity|response processes|consequences|content validity","Validity is an evaluative judgement about score interpretations, based on content, response processes, internal structure, relations to other variables and consequences."],
+["convergent","Convergent and discriminant validity","convergent|discriminant|mtmm|multitrait|known-groups|incremental|face validity","Correlates with the same construct and not with different ones; MTMM separates trait from method variance."],
+["cmv","Common method variance","common method","Same-source, same-time self-reports inflate correlations."],
+["reliability","Reliability types","reliab|kappa|icc|intraclass|alpha|test-retest|within-person reliability","Internal consistency, test-retest and inter-rater (kappa for categories, ICC for continuous ratings); multilevel reliability for diaries."],
+["attenuation","Reliability limits validity","attenuation|limits validity|relationship between reliability","Unreliable measures cap correlations; correct for attenuation by dividing by √(rxx × ryy)."],
+["campbell","Four types of validity","internal validity|external validity|statistical conclusion|construct validity of the|ecological","Statistical conclusion, internal, construct and external validity (Shadish, Cook and Campbell)."],
+["threats","Threats to internal validity","threat|attrition|instrumentation|wait-list|resentful","History, maturation, instrumentation, attrition, and resentful demoralisation in wait-list designs."],
+["manip","Manipulation checks","manipulation check","Verify the manipulation produced the intended state."]
+],
+"2-4":[
+["hypothesis","Research, statistical and working hypotheses","research hypothesis|statistical hypothesis|working hypothesis|derived from|existence hypothesis|a hypothesis is|hypothesis is best","A research hypothesis predicts; a statistical hypothesis states population parameters; a working hypothesis guides exploration."],
+["tails","One- and two-tailed tests","tailed|directional","Two-tailed unless strong theory justified direction in advance."],
+["point","Point, non-inferiority and quadratic hypotheses","point hypothesis|non-inferiority|quadratic|inverted-u|d ≥|d = 0.5","Precise predictions are riskier; non-inferiority uses a margin; quadratic terms test curves."],
+["null","Null hypotheses","null hypothesis|μ|fails to reject|fail to reject","H0 of no difference against a directional or two-tailed H1."],
+["modmed","Moderation and mediation hypotheses","moderation|mediation|weaken|through increased","Interaction terms for moderation; indirect effects for mediation."],
+["assumptions2","Theoretical and statistical assumptions","assumption|homoscedastic|parametric|chi-square|t test|linear regression","Theoretical assumptions (such as resource scarcity) versus statistical ones (normality of residuals, homoscedasticity, independence)."],
+["multiple","Multiple testing","multiple|bonferroni|holm|false discovery|benjamini|many hypotheses|without correction","Holm controls familywise error; Benjamini–Hochberg controls the false discovery rate."],
+["harking2","HARKing","harking|after examining","Post hoc hypotheses must be labelled as exploratory."]
+]
+};
+
+Object.assign(KC,{
+"7-0":[
+["conditions","Rogers' necessary and sufficient conditions","necessary and sufficient|six|condition|psychological contact|sufficient","Rogers (1957) listed six conditions: contact, client incongruence, therapist congruence, unconditional positive regard, empathy, and the client's perception of these."],
+["empathy","Empathy","empath|as if|carkhuff|truax|interchangeable|reflection of feeling|testing understanding|sympathy|paraphras|advanced empathy|repeats","Sensing the client's world 'as if' it were one's own; Rogers later preferred 'testing understanding' to 'reflection'. Client-perceived empathy predicts outcome (r ≈ .28)."],
+["upr","Unconditional positive regard","unconditional positive regard|prizing|acceptance|conditional approval|warmth","Valuing the client as a person, not approving every behaviour."],
+["congruence","Congruence (genuineness)","congruen|genuine|façade|bored|dislikes","Matching the therapist's experiencing, awareness and communication; Rogers later called it the most basic condition."],
+["worth","Conditions of worth and locus of evaluation","conditions of worth|conditional regard|organismic valuing|locus of evaluation|introject|need for positive regard|lucky","Conditional regard is introjected, so the person values by others' standards; therapy shifts the locus of evaluation inwards."],
+["incongruence","Incongruence, threat and defence","incongruen|subception|distortion|denial|breakdown|disorganis|anxiety arises|vulnerable|adjustment|maladjust|ideal self|ideal-self","Experience inconsistent with the self-concept is subceived as threat, then distorted or denied; adjustment means congruence."],
+["actualising","Actualising tendency and the fully functioning person","actualis|fully functioning|good life|human nature|self-actualisation","An innate growth tendency; the fully functioning person is open, lives existentially and trusts the organism."],
+["self","Self and phenomenal field","self-concept|phenomenal field|proposition|internal frame|the 'self'","The organised self-concept within the perceived world, which is reality for that person."],
+["works","Rogers' key works and theory statements","1942|1951|1957|1959|1961|koch|counseling and psychotherapy|client-centered therapy|nineteen propositions|on becoming","1942 (non-directive counselling), 1951 (19 propositions), 1957 (conditions), 1959 (formal theory), 1961 (On Becoming a Person)."],
+["process","Process conception and research","process conception|seven stages|q-sort|butler|haigh|stephenson|dymond|wisconsin|chicago|recorded|barrett-lennard|relationship inventory|measure rogers' sixth|pioneering|president","Seven-stage process scale; Q-sort self–ideal studies; wait-list (own-control) designs; client-perceived conditions measured by the Barrett-Lennard Relationship Inventory."],
+["experiential","Experiential developments","gendlin|focusing|experiencing scale|felt sense|emotion-focused|greenberg|two-chair|empty-chair|evocative unfolding|unfinished business","Focusing on the felt sense; emotion-focused therapy adds tasks such as two-chair work for self-critical splits."],
+["mi","Motivational interviewing","motivational interviewing|miller","Person-centred spirit, but deliberately directive towards change."],
+["pretherapy","Pre-therapy and relational depth","prouty|pre-therapy|contact reflections|relational depth|mearns|configurations","Contact reflections for clients with impaired contact; Mearns' relational depth and configurations of self."],
+["critiques","Critiques of the person-centred approach","masson|rollo may|cultural critique|buber|india|gloria|three approaches","Masson (power), May (evil), cultural critiques, and Buber (mutuality)."],
+["commonfactors","Common factors and the alliance","dodo|rosenzweig|equivalence paradox|fiedler|common-factors|alliance|bordin|bohart|self-healer","Different therapies show similar outcomes; relationship factors and client agency matter."],
+["nondirective","Non-directivity and practice","non-directive|silence|diagnosis|transference|homework|expert|direction|techniques","The client sets direction; no diagnosis, homework or interpretation in classical person-centred therapy; attitudes matter more than techniques."],
+["skills","Helping skills models","egan|skilled helper|soler|immediacy|ivey|microcounsel|carkhuff","Egan's three-stage model, SOLER, immediacy and Ivey's microskills."],
+["applications","Wider applications","freedom to learn|encounter|rust|expressive arts|natalie|person-centred approach|client-centred to|groups","Education, encounter groups, peace work and expressive arts."],
+["research7","Evidence for person-centred therapy","counselling for depression|cfd|iapt|self-determination|assor|elliott|sufficient","Counselling for Depression in the NHS; self-determination theory parallels; research on the conditions."],
+["risk7","Risk and ethics in person-centred practice","suicidal","Empathy alongside risk assessment and safeguarding procedures."]
+],
+"7-1":[
+["cogmodel","Beck's cognitive model","core belief|intermediate|automatic thought|schema|cognitive triad|specificity|beck's model|1976|1979|cognitive therapy of depression|dysfunctional attitude|activated","Automatic thoughts, intermediate beliefs (rules and assumptions) and core beliefs (schemas); content-specificity across disorders."],
+["distortions","Cognitive distortions","distortion|mind reading|emotional reasoning|mental filter|catastroph|personalisation|all-or-nothing|dichotomous|should statement|disqualifying|labelling|lucky","Mind reading, catastrophising, emotional reasoning, all-or-nothing thinking and others: biased styles applied rigidly."],
+["techniques","Cognitive techniques","downward arrow|continuum|pie chart|thought record|hot thought|cost–benefit|cost-benefit|positive data log|padesky|socratic|guided discovery|collaborative empiricism|decentr|head–heart|imagery","Downward arrow, continuum, responsibility pie, thought records, Socratic questioning and positive data logs."],
+["behavioural","Behavioural activation and experiments","behavioural activation|activity scheduling|mastery|graded task|lewinsohn|jacobson|dimidjian|trap|behavioural experiment|premack","Lewinsohn's reinforcement model; behavioural activation alone can match full CT; behavioural experiments test predictions."],
+["attribution","Learned helplessness and hopelessness","helplessness|attribut|hopelessness|abramson|seligman|beck hopelessness","Internal, stable, global attributions predict depression; hopelessness predicts suicide."],
+["rebt","REBT (Ellis)","ellis|rebt|abc|musts|elegant|frustration tolerance|self-acceptance|1955|1993","Activating event, Beliefs, Consequences; disputing core 'musts'; unconditional self-acceptance."],
+["stress","Stress inoculation and problem-solving","meichenbaum|stress inoculation|self-instruction|problem-solving|d'zurilla","Building coping in stages; problem orientation versus problem-solving skills."],
+["structure","CBT session structure and competence","session structure|mood check|ctsr|cts-r|competence|formulation|5 ps|longitudinal|psychoeducation|homework","Agenda-based sessions, homework, case formulation and competence rated on the CTS-R."],
+["anxiety","Cognitive models of anxiety","panic|clark|social anxiety|wells|safety behaviour|reassurance|ocd|salkovskis|responsibility|gad|dugas|uncertainty|borkovec|worry|type 2|metacognit|cognitive attentional","Clark's panic model, Clark and Wells' social anxiety model, safety behaviours, Salkovskis on OCD, and Dugas, Borkovec and Wells on worry."],
+["exposure","Exposure and learning theory","exposure|erp|inhibitory|craske|systematic desensitisation|wolpe|suds|flooding|mowrer|two-factor|extinction|assertiveness","Exposure works by violating expectancies (inhibitory learning); Mowrer's two-factor theory explains avoidance."],
+["ptsd","PTSD model","ehlers|ptsd","Negative appraisals and poorly elaborated trauma memories maintain the sense of current threat."],
+["thirdwave","Third-wave therapies","acceptance and commitment|hayes|defusion|hexaflex|relational frame|dbt|linehan|biosocial|mbct|mindfulness|segal|teasdale|differential activation|breathing space","ACT (defusion, values), DBT (skills, biosocial theory) and MBCT (relapse prevention)."],
+["schema","Schema and compassion-focused therapy","schema therapy|young|schema mode|reparenting|compassion|gilbert|threat, drive","Young's early maladaptive schemas and modes; Gilbert's threat, drive and soothing systems."],
+["perfectionism","Clinical perfectionism","perfectionism|shafran","Self-worth over-dependent on meeting demanding standards."],
+["rumination","Rumination","rumination|nolen-hoeksema","Repetitive, passive focus on distress, more common in women."],
+["evidence7","Evidence and delivery","derubeis|internet|icbt|low-intensity|stepped care|cultural adaptation|naeem|homework adherence|criticism of applying","Cognitive therapy can match medication in skilled hands; guided internet CBT works; cultural adaptation improves outcomes."],
+["emotion","CBT view of emotion","view of emotion|interpretations","Appraisals, not events alone, shape emotions."]
+],
+"7-2":[
+["freud","Freud's structural and topographical models","structural model|id, ego|topograph|oedipal|psychosexual|repetition compulsion","Id, ego and superego; conscious, preconscious and unconscious; repetition compulsion."],
+["defences","Defence mechanisms","defence|defense|reaction formation|displacement|isolation of affect|undoing|rationalis|intellectualis|splitting|sublimation|altruism|identification with the aggressor|anna freud|vaillant|perry","Anna Freud's catalogue and Vaillant's hierarchy, from mature defences (sublimation, altruism) to immature ones; rated with Perry's DMRS."],
+["objectrelations","Object relations","klein|projective identification|depressive position|paranoid|winnicott|good-enough|transitional|false self|bion|containment|fairbairn|kernberg|borderline personality organisation|tfp|transference-focused","Klein's positions and projective identification; Winnicott's good-enough mother and false self; Bion's containment; Kernberg's personality organisation."],
+["selfpsych","Self psychology","kohut|selfobject|mirroring|transmuting|narcissism","Mirroring, idealising and twinship needs; healthy narcissism."],
+["mentalisation","Mentalisation and attachment","mentalis|fonagy|bateman|mbt|internal working|attachment","Understanding behaviour through mental states; internal working models."],
+["technique","Psychoanalytic technique","free association|resistance|working through|interpretation|neutrality|abstinence|frame|late|supportive|expressive|ego strength","Free association, interpretation, resistance, working through, neutrality, abstinence and the frame."],
+["dreams","Dream analysis","dream|condensation|manifest|latent","Manifest content disguises latent wishes through condensation and displacement."],
+["countertransference","Transference and countertransference","transference|countertransference|heimann|racker|concordant|complementary|corrective emotional|two-person|relational|mitchell","Countertransference as a source of information (Heimann); concordant and complementary types (Racker); relational, two-person views."],
+["brief","Brief dynamic therapies","malan|triangle|luborsky|ccrt|mann|davanloo|istdp|strupp|tldp|time-limited","Malan's triangles, Luborsky's CCRT, Mann's 12 sessions, ISTDP and TLDP."],
+["ipt","Interpersonal psychotherapy","interpersonal psychotherapy|ipt|klerman|role transition|sullivan","Grief, role disputes, role transitions and interpersonal deficits."],
+["evidence72","Evidence and diagnosis","shedler|pdm|efficacy of psychodynamic","Psychodynamic effects are comparable to other therapies (Shedler, 2010); the PDM-2 describes personality and functioning."],
+["jung","Jung's analytical psychology","jung|collective unconscious|archetype|persona|shadow|individuation","Archetypes, persona and shadow, and individuation."],
+["adler","Adler and Horney","adler|social interest|style of life|fictional finalism|horney|tyranny of the shoulds|basic anxiety|moving towards","Adler's social interest and style of life; Horney's 'shoulds' and three neurotic trends."],
+["hartmann","Ego psychology","hartmann|conflict-free","Ego functions that develop outside conflict."],
+["frankl","Frankl's logotherapy","frankl|logotherapy|will to meaning|paradoxical intention|dereflection|concentration camp|creative work","The will to meaning; paradoxical intention and dereflection."],
+["existential","Existential therapy","existential|yalom|ultimate concerns|rollo may|binswanger|umwelt|laing|ontological|sartre|bad faith|spinelli|epoché|tillich|existential guilt|existential isolation","Yalom's four concerns, May on anxiety, Binswanger's modes of being, Laing, Sartre's bad faith, and Spinelli's phenomenological method."],
+["groups","Yalom's therapeutic factors","therapeutic factors|universality|women's leadership counselling group","Universality, hope, altruism, cohesion and interpersonal learning."],
+["gestalt","Gestalt therapy","gestalt|perls|beisser|paradoxical theory|retroflection|introjection|confluence|deflection|projection|zinker|cycle of experience|top dog|unfinished business|here and now","Awareness in the here and now; contact disturbances; Beisser's paradoxical theory of change."],
+["maslow","Maslow and humanistic psychology","maslow|third force|deficiency needs|being needs|self-actualisation","The hierarchy of needs; humanistic psychology as the 'third force'."],
+["ta","Transactional analysis","berne|transactional|ego states|karpman|drama triangle|crossed transaction","Parent, Adult and Child ego states; crossed transactions; the drama triangle."],
+["aims72","Aims of psychodynamic therapy","aims mainly","Self-understanding of unconscious patterns, leading to greater freedom."]
+],
+"7-3":[
+["bowen","Bowen family systems theory","bowen|differentiation|emotional cutoff|family projection|nuclear family emotional|multigenerational|sibling position|toman|societal emotional|chronic anxiety|fusion|i-position|coaching|nimh|dsi|skowron","Eight concepts including differentiation of self, triangles, emotional cutoff and multigenerational transmission."],
+["triangles","Triangles and coalitions","triang|cross-generational|coalition|keeping peace","Tension between two people is absorbed by a third; cross-generational coalitions cross boundaries."],
+["genogram","Genograms","genogram|mcgoldrick|gerson|squares|three generations","Three-generation family maps (McGoldrick and Gerson)."],
+["structural","Structural family therapy","minuchin|structural|subsystem|boundar|enmesh|disengag|joining|enactment|unbalancing|family map|psychosomatic|parental child|spousal|answers every question","Subsystems, boundaries (clear, diffuse, rigid), joining, enactment and unbalancing."],
+["strategic","Strategic and MRI therapy","haley|strategic|ordeal|hierarchy|mri|mental research|attempted solution|watzlawick|second-order change|first-order change|paradox|prescribing the symptom|reframing|directive|tasks","Directives and ordeals (Haley); 'the solution is the problem' (MRI); first-order versus second-order change."],
+["cybernetics","Systems thinking and cybernetics","bateson|double bind|homeostasis|jackson|circular causality|first-order cybernetics|second-order|pseudomutuality|wynne|lidz|schism|skew|ackerman|identified patient","Homeostasis, circular causality, the double bind, and early studies of family communication."],
+["milan","Milan systemic therapy","milan|selvini|circular question|positive connotation|cecchin|curiosity|invariant prescription|reflecting team|andersen|anderson|goolishian|collaborative","Hypothesising, circularity and neutrality (later curiosity); circular questions; reflecting teams."],
+["satir","Satir and experiential family therapy","satir|placating|blaming|sculpting|whitaker|symbolic-experiential|conjoint","Satir's communication stances and family sculpting; Whitaker's use of self."],
+["sfbt","Solution-focused brief therapy","solution-focused|de shazer|berg|miracle|exception|scaling|visitor|customer|complainant|without exploring","Miracle, exception and scaling questions; visitor, complainant and customer relationships."],
+["narrative","Narrative therapy","narrative|white|epston|externalis|unique outcome|definitional ceremony|outsider witness|bad mother","Externalising problems, unique outcomes and re-authoring identity stories."],
+["models","Family assessment models","olson|circumplex|faces|cohesion|mcmaster|family assessment device","Olson's circumplex model (cohesion, flexibility) and the McMaster model."],
+["lifecycle","Family life cycle","life cycle|carter|vertical stressor|horizontal","Developmental stages; vertical stressors are intergenerational legacies, horizontal stressors are developmental and unpredictable events."],
+["contextual","Contextual therapy","boszormenyi|contextual|ledger|invisible loyalt|destructive entitlement|parentification|fairness","Relational ethics: loyalty, fairness and the intergenerational ledger."],
+["couples","Couple therapies","emotionally focused couples|sue johnson|pursue|gottman|four horsemen|contempt|5 to 1|integrative behavioural couple|christensen|acceptance|eft for couples","EFT for couples (attachment and negative cycles); Gottman's four horsemen; IBCT's acceptance."],
+["ee","Expressed emotion and psychoeducation","expressed emotion|camberwell|psychoeducation|indian studies","High expressed emotion predicts relapse; levels are often lower in Indian families."],
+["feminist73","Feminist critique and violence","feminist|hare-mustin|goldner|domestic violence|circular formulation","Neutrality and circularity can hide power and inequality."],
+["work73","Systems view of work–family strain","crossover|westman|work–family role strain|joint families","Crossover between partners and joint-family dynamics shape role strain."],
+["evidence73","Evidence for family therapy","research is most accurate|anorexia|maudsley|fbt|carr","Family-based treatment for adolescent anorexia; evidence across several problems."]
+],
+"7-4":[
+["alliance","Working alliance","alliance|bordin|wai|working alliance inventory|flückiger|rapport|bond","Goals, tasks and bond (Bordin); alliance–outcome r ≈ .28."],
+["rupture","Ruptures and repair","rupture|safran|muran|withdrawal|confrontation|repair|eubanks|change counsellor","Withdrawal and confrontation ruptures; repair predicts better outcomes."],
+["principles","Ethical principles","kitchener|non-maleficence|nonmaleficence|beneficence|fidelity|justice|autonomy|apa ethical principles|general principles","Autonomy, beneficence, non-maleficence, justice and fidelity."],
+["confidentiality","Confidentiality and its limits","confidential|tarasoff|privileged|duty to protect|disclosure of confidential|group counselling","Explained at the start; limited by risk and law (Tarasoff); privilege is a legal right."],
+["indianlaw","Indian law and guidance","mental healthcare act|section 115|advance directive|rci|rehabilitation council|pocso|tele-manas|digital personal data|icmr|ctri","The Mental Healthcare Act 2017 (confidentiality, decriminalised suicide attempts, advance directives), RCI, POCSO reporting, the data protection act, ICMR guidelines and CTRI registration."],
+["boundaries","Boundaries and dual relationships","boundar|dual relationship|gutheil|gabbard|lazarus|gift|social media|friend request|sexual intimacies|business","Boundary crossings versus violations; dual relationships; gifts and social media policies."],
+["consent","Informed consent and structuring","informed consent|structuring|role induction|treatment contract|limits of confidentiality","Ongoing consent covering the nature of counselling, fees, confidentiality limits and withdrawal; role induction reduces dropout."],
+["competence","Competence, fitness and self-care","competence|fitness to practise|self-care|impair|maslach|burnout|compassion fatigue|figley|vicarious","Stay within competence; burnout and compassion fatigue are ethical risks."],
+["supervision","Supervision models","supervis|bernard|discrimination model|stoltenberg|idm|hawkins|seven-eyed|parallel process|vicarious liability","Bernard's discrimination model, Stoltenberg's IDM, the seven-eyed model and parallel process."],
+["outcome","Outcome monitoring and change","dose|howard|good-enough|barkham|reliable change|jacobson and truax|routine outcome|feedback-informed|ors|srs|session rating|goal attainment|kiresuk|individual women","Dose–effect curves, the reliable change index, routine outcome monitoring (ORS and SRS) and goal attainment scaling."],
+["dropout","Premature termination","premature|dropout|swift","About 20% drop out; preparation reduces it."],
+["factors","Common factors and therapist effects","lambert|pie|therapist effects|deliberate practice|contextual model|wampold|client expectations|expectations","Lambert's estimate is a heuristic; therapist effects are 5–8%; Wampold's contextual model."],
+["stages74","Stages of change and counselling stages","prochaska|stages of change|precontemplat|contemplation|hill|exploration, insight|hackney|stage model|termination|open questions|summary|challenging|soap|paraphras","The transtheoretical model, Hill's three stages, and the counselling process from relationship to termination."],
+["selfdisclosure","Self-disclosure","self-disclosure|hill and knox","Brief, infrequent, relevant to the client, then refocus on them."],
+["multicultural","Multicultural competence and humility","multicultural|sue's|cultural humility|microaggression|caste|collectivist","Awareness, knowledge and skills; humility about power and identity."],
+["research74","Research ethics in counselling","recruit her own|debriefing|wait-list control group|research interviews|independent person|employer|own clients","Independent recruitment, distress protocols, wait-list safety and debriefing."],
+["crisis","Crisis and suicide risk","crisis|roberts|suicidal thoughts|asking directly","Safety first; asking about suicide does not increase risk."],
+["decisions","Ethical decision-making","decision-making model|consultation|record keeping|ethics and law|countertransference","Identify the issue, consult codes, law and colleagues, choose, act, document and evaluate."],
+["online74","Online counselling ethics","online","Identity, location, platform security and emergency planning."]
+]
+});
+
+const kcRx={};function kcMatch(k,stem,ans,expl){const L=KC[k];if(!L)return null;const f=[[stem,3],[ans||"",2],[expl||"",1]];
+ let best=null,bs=0,bl=0;for(const c of L){let s=0,l=0;const rs=kcRx[c[0]+k]||(kcRx[c[0]+k]=c[2].split("|").filter(Boolean).map(a=>[new RegExp("(^|[^a-z0-9])"+a.toLowerCase().replace(/[.*+?^${}()[\]\\]/g,"\\$&"),"i"),a.length]));
+ for(const [r,len] of rs)for(const [x,w] of f)if(r.test(x)){s+=w;l=Math.max(l,len)}
+ if(s>bs||(s===bs&&s>0&&l>bl)){best=c;bs=s;bl=l}}return best?best[0]:null}
+
 st.hp=st.hp||{q:{},s:[]};st.ip=st.ip||{q:{},s:[]};
+
+const KCT={};Object.entries(KC).forEach(([k,L])=>L.forEach(c=>KCT[k+"|"+c[0]]=c));
+const HKC=HQ.map(q=>kcMatch(q[0],q[2],q[3][q[4]],q[5])),IKC=IQ.map(q=>kcMatch(q[0],q[2],q[3].join(" "),""));
+const KCN={};HKC.forEach((c,i)=>{if(c){const x=HQ[i][0]+"|"+c;KCN[x]=(KCN[x]||0)+1}});
+const METH=k=>+k.split("-")[0]<=6;
+const kcLinks=(k,t)=>{const q=encodeURIComponent(t.replace(/\s*\(.*?\)\s*/g," ").replace(/[:'’]/g," ").trim()),g=s=>"https://www.google.com/search?q="+encodeURIComponent("site:"+s+" ")+q;
+ return [["Stanford Encyclopedia",g("plato.stanford.edu")],["Simply Psychology",g("simplypsychology.org")],...(METH(k)?[["Scribbr",g("scribbr.com")]]:[]),["Google Scholar","https://scholar.google.com/scholar?q="+q]].map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("")};
+const kcBlock=k=>{const L=KC[k];if(!L)return "";return `<details class="kcw" id="kcw${k}"><summary>Key concepts · ${L.length}</summary><ol class="kcl">${L.map(c=>`<li id="kc-${k}-${c[0]}"><b>${esc(c[1])}</b><span>${esc(c[3])}</span><span class="kcr">Learn more: ${kcLinks(k,c[1])}</span>${KCN[k+"|"+c[0]]?`<span class="kcq"><button data-kq="${k}|${c[0]}">Practise ${KCN[k+"|"+c[0]]} question${KCN[k+"|"+c[0]]>1?"s":""}</button></span>`:""}</li>`).join("")}</ol></details>`};
+const kcBtn=(k,c,cls)=>c&&KCT[k+"|"+c]?`<button class="${cls||""}" data-kc="${k}|${c}">Learn this concept: ${esc(KCT[k+"|"+c][1])}</button>`:"";
+function gotoKc(v){const [k,c]=v.split("|");if(st.tab!=="path")showTab("path");const i=+k.split("-")[0];$("wk"+i).open=true;const d=$("kcw"+k);if(!d){$("tp"+k).scrollIntoView({behavior:"smooth",block:"center"});return}d.open=true;const li=$("kc-"+k+"-"+c);
+ document.querySelectorAll(".kcl li.hl").forEach(x=>x.classList.remove("hl"));if(li){li.classList.add("hl");setTimeout(()=>li.scrollIntoView({behavior:"smooth",block:"center"}),60);setTimeout(()=>li.classList.remove("hl"),6000)}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-kc]");if(b){gotoKc(b.dataset.kc);return}
+ const q=e.target.closest("[data-kq]");if(q){const [k,c]=q.dataset.kq.split("|");showTab("test");hStart(shuffle(HQ.map((x,i)=>({i,q:x})).filter(x=>x.q[0]===k&&HKC[x.i]===c)),KCT[k+"|"+c][1])}});
+
 const hid=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)};
 const HID=HQ.map(q=>hid(q[0]+"|"+q[2])),IID=IQ.map(q=>hid(q[0]+"|"+q[2]));
 if(st.hp.v!==2){const m=(o,ids)=>{const n={};Object.entries(o||{}).forEach(([i,p])=>{if(ids[+i])n[ids[+i]]=p});return n};st.hp.q=m(st.hp.q,HID);st.hp.v=2;st.ip.q=m(st.ip.q,IID);st.ip.v=2;save()}
@@ -3093,16 +3486,16 @@ function hAsk(){const box=$("hRun"),{i,q}=hs.list[hs.n],ord=shuffle([...q[3].key
  box.innerHTML=`<div class="hmeta"><span class="dl d${q[1]}">${DL[q[1]]}</span>${topicLine(q[0])}<span class="tag">· ${hs.n+1} of ${hs.list.length}</span>${hs.timed?`<span class="tmr" id="hT">1:30</span>`:""}</div><p class="q">${esc(q[2])}</p><div class="opts">${ord.map(j=>`<button data-hj="${j}">${esc(q[3][j])}</button>`).join("")}</div><div id="hFb" aria-live="polite"></div>`;
  if(hs.timed)hs.iv=setInterval(()=>{const left=90-Math.floor((Date.now()-hs.t0)/1000),t=$("hT");if(!t){clearInterval(hs.iv);return}t.textContent=`${Math.floor(Math.max(0,left)/60)}:${String(Math.max(0,left)%60).padStart(2,"0")}`;t.classList.toggle("low",left<=15);if(left<=0)hAnswer(-1)},250)}
 function hAnswer(j){if(!hs||hs.done)return;hs.done=true;clearInterval(hs.iv);const box=$("hRun"),{i,q}=hs.list[hs.n],ms=Date.now()-hs.t0,ok=j===q[4];
- const p=st.hp.q[HID[i]]||(st.hp.q[HID[i]]={a:0,c:0,t:0,l:0});p.a++;p.c+=ok?1:0;p.t+=ms;p.l=ok?1:0;p.d=Date.now();save();
+ const p=st.hp.q[HID[i]]||(st.hp.q[HID[i]]={a:0,c:0,t:0,l:0});p.a++;p.c+=ok?1:0;p.t+=ms;p.l=ok?1:0;p.d=Date.now();save();renderHRev();
  hs.c+=ok?1:0;hs.ms+=ms;hs.res.push({i,ok,d:q[1]});
  box.querySelectorAll("[data-hj]").forEach(b=>{b.disabled=true;if(+b.dataset.hj===q[4])b.classList.add("right");if(+b.dataset.hj===j&&!ok)b.classList.add("wrong")});
  const last=hs.n+1>=hs.list.length;
- $("hFb").innerHTML=`<p class="fbk2"><b>${ok?"Correct.":j<0?"Time's up.":"Not quite."}</b> ${esc(q[5])}</p><div class="qbar"><button class="primary" id="hNext">${last?"See results":"Next question"}</button><button data-go="${q[0]}">Open this topic</button></div>`;
+ $("hFb").innerHTML=`<p class="fbk2"><b>${ok?"Correct.":j<0?"Time's up.":"Not quite."}</b> ${esc(q[5])}</p><div class="qbar"><button class="primary" id="hNext">${last?"See results":"Next question"}</button>${kcBtn(q[0],HKC[i])}<button data-go="${q[0]}">Open this topic</button></div>`;
  $("hNext").onclick=()=>{hs.n++;if(last)hEnd();else hAsk()};$("hNext").focus()}
 function hEnd(){const n=hs.res.length,by=d=>{const r=hs.res.filter(x=>x.d===d);return [r.length,r.filter(x=>x.ok).length]};
  st.hp.s.unshift({d:Date.now(),l:hs.label,n,c:hs.c,ms:hs.ms,h:by(1),v:by(2),k:by(0),tm:hs.timed?1:0});st.hp.s=st.hp.s.slice(0,40);save();
  const wr=hs.res.filter(x=>!x.ok);
- $("hRun").innerHTML=`<p class="q">You scored ${hs.c} of ${n} (${pct(hs.c,n)}).</p><p class="tag">${by(0)[0]?`Core: ${by(0)[1]} of ${by(0)[0]} · `:""}Hard: ${by(1)[1]} of ${by(1)[0]} · Very hard: ${by(2)[1]} of ${by(2)[0]} · average ${Math.round(hs.ms/n/1000)} s a question.</p>${wr.length?`<h4 style="margin:12px 0 6px">Topics to revisit</h4><div class="pl2">${[...new Set(wr.map(x=>HQ[x.i][0]))].map(k=>`<div><span>${esc(tk(k).t)}</span><button data-go="${k}">Open topic</button></div>`).join("")}</div>`:""}${(()=>{const ks=new Set(hs.res.map(x=>HQ[x.i][0])),k=ks.size===1?[...ks][0]:null;return k&&!MIX[k]&&hs.c/n>=.75&&R(k)<2?`<p class="tag" style="margin-top:10px">75% or more on ${esc(tk(k).t)}: that is Knowledge level.</p><div class="qbar"><button class="primary" data-liftk="${k}">Mark as Knowledge</button></div>`:""})()}<div class="qbar" style="margin-top:12px"><button class="primary" id="hAgain">Another set</button></div>`;
+ $("hRun").innerHTML=`<p class="q">You scored ${hs.c} of ${n} (${pct(hs.c,n)}).</p><p class="tag">${by(0)[0]?`Core: ${by(0)[1]} of ${by(0)[0]} · `:""}Hard: ${by(1)[1]} of ${by(1)[0]} · Very hard: ${by(2)[1]} of ${by(2)[0]} · average ${Math.round(hs.ms/n/1000)} s a question.</p>${wr.length?`<h4 style="margin:12px 0 6px">Concepts to revisit</h4><div class="pl2">${[...new Map(wr.map(x=>[HQ[x.i][0]+"|"+(HKC[x.i]||""),[HQ[x.i][0],HKC[x.i]]])).values()].map(([k,c])=>`<div><span>${c?`${esc(KCT[k+"|"+c][1])} <span class="tag">· ${esc(tk(k).t)}</span>`:esc(tk(k).t)}</span>${c?`<button data-kc="${k}|${c}">Learn this concept</button>`:""}<button data-go="${k}">Open topic</button></div>`).join("")}</div>`:""}${(()=>{const ks=new Set(hs.res.map(x=>HQ[x.i][0])),k=ks.size===1?[...ks][0]:null;return k&&!MIX[k]&&hs.c/n>=.75&&R(k)<2?`<p class="tag" style="margin-top:10px">75% or more on ${esc(tk(k).t)}: that is Knowledge level.</p><div class="qbar"><button class="primary" data-liftk="${k}">Mark as Knowledge</button></div>`:""})()}<div class="qbar" style="margin-top:12px"><button class="primary" id="hAgain">Another set</button></div>`;
  $("hAgain").onclick=()=>hStart(hBuild());hs=null;renderHPerf()}
 function renderHPerf(){const Qs=st.hp.q;let a=0,c=0,t=0,seen=0;const D={0:[0,0],1:[0,0],2:[0,0]},U={},K={};
  HQ.forEach((q,i)=>{const p=Qs[HID[i]];if(!p)return;seen++;a+=p.a;c+=p.c;t+=p.t;D[q[1]][0]+=p.a;D[q[1]][1]+=p.c;const u=unitOf(q[0]);U[u]=U[u]||[0,0];U[u][0]+=p.a;U[u][1]+=p.c;K[q[0]]=K[q[0]]||[0,0];K[q[0]][0]+=p.a;K[q[0]][1]+=p.c});
@@ -3127,12 +3520,12 @@ function iStart(list,label){clearInterval(is&&is.iv);const box=$("iRun");box.hid
  is={list,n:0,res:[],label:label||$("iScope").selectedOptions[0].textContent};iAsk();box.scrollIntoView({behavior:"smooth",block:"start"})}
 function iAsk(){const box=$("iRun"),{i,q}=is.list[is.n];is.t0=0;clearInterval(is.iv);
  box.innerHTML=`<div class="hmeta"><span class="dl d${q[1]}">${DL[q[1]]}</span>${topicLine(q[0])}<span class="tag">· ${is.n+1} of ${is.list.length}</span><span class="tmr" id="iT" hidden>2:00</span></div><p class="q" style="font-size:18px">${esc(q[2])}</p>
- <div class="qbar"><button class="primary" id="iTimer">Start 2-minute answer</button><button id="iShow">Show what a strong answer covers</button><button data-go="${q[0]}">Open topic</button></div>
+ <div class="qbar"><button class="primary" id="iTimer">Start 2-minute answer</button><button id="iShow">Show what a strong answer covers</button>${kcBtn(q[0],IKC[i])}<button data-go="${q[0]}">Open topic</button></div>
  <div id="iPts" hidden><ul class="pts">${q[3].map(p=>`<li>${esc(p)}</li>`).join("")}</ul><p class="tag" style="margin-bottom:8px">How did your answer do against these points?</p><div class="rate">${[1,2,3,4].map(r=>`<button data-ir="${r}" title="${IRH[r]}">${r} · ${IRL[r]}</button>`).join("")}</div></div>`;
  $("iTimer").onclick=()=>{is.t0=Date.now();const t=$("iT");t.hidden=false;$("iTimer").disabled=true;is.iv=setInterval(()=>{const left=120-Math.floor((Date.now()-is.t0)/1000);if(!t.isConnected){clearInterval(is.iv);return}t.textContent=left>0?`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`:"Time";t.classList.toggle("low",left<=15);if(left<=0){clearInterval(is.iv)}},250)};
  $("iShow").onclick=()=>{$("iPts").hidden=false;$("iShow").disabled=true;if(is.t0&&!is.tUsed)is.tUsed=Math.min(Date.now()-is.t0,600000)}}
 function iRate(r){if(!is)return;clearInterval(is.iv);const {i,q}=is.list[is.n];const p=st.ip.q[IID[i]]||(st.ip.q[IID[i]]={r:[],t:0,tn:0});p.r.push(r);p.d=Date.now();
- const used=is.tUsed||(is.t0?Math.min(Date.now()-is.t0,600000):0);if(used){p.t+=used;p.tn++}save();is.res.push({i,r,t:used});is.tUsed=0;
+ const used=is.tUsed||(is.t0?Math.min(Date.now()-is.t0,600000):0);if(used){p.t+=used;p.tn++}save();renderIRev();is.res.push({i,r,t:used});is.tUsed=0;
  is.n++;if(is.n<is.list.length)iAsk();else iEnd()}
 function iEnd(){const n=is.res.length,avg=is.res.reduce((s,x)=>s+x.r,0)/n;st.ip.s.unshift({d:Date.now(),l:is.label,n,avg,dist:[1,2,3,4].map(r=>is.res.filter(x=>x.r===r).length)});st.ip.s=st.ip.s.slice(0,40);save();
  $("iRun").innerHTML=`<p class="q">Average rating ${avg.toFixed(1)} of 4 across ${n} question${n>1?"s":""}.</p><div class="pl2">${is.res.map(x=>`<div><span>${esc(IQ[x.i][2])}</span><span class="tag">${x.r} · ${IRL[x.r]}${x.t?` · ${Math.round(x.t/1000)} s`:""}</span>${x.r<=2?`<button data-ik="${x.i}">Try again</button>`:""}</div>`).join("")}</div><div class="qbar" style="margin-top:12px"><button class="primary" id="iAgain">Another round</button></div>`;
@@ -3149,7 +3542,23 @@ function renderIPerf(){const lr=i=>{const p=st.ip.q[IID[i]];return p&&p.r.length
  resetBtn("iReset","Reset interview performance",()=>{st.ip={q:{},s:[]};save();renderIPerf()})}
 
 $("hScope").innerHTML=scopeOpts(HQ);$("iScope").innerHTML=scopeOpts(IQ);
-$("hGo").onclick=()=>hStart(hBuild());$("iGo").onclick=()=>iStart(iBuild());
+$("hGo").onclick=()=>hStart(hBuild());
+
+let hRevN=30,iRevN=30;
+function renderHRev(){const d=$("hRevD");if(!d||!d.open)return;const sc=$("hScope").value,df=$("hDiff").value,f=$("hRevF").value;
+ const L=HQ.map((q,i)=>({i,q,p:st.hp.q[HID[i]]})).filter(x=>x.p&&inScope(sc,x.q[0])&&(df==="all"||(df==="hv"?x.q[1]>0:x.q[1]===+df))&&(f==="all"||(f==="wrong"?!x.p.l:x.p.l))).sort((a,b)=>(a.p.l-b.p.l)||((b.p.d||0)-(a.p.d||0)));
+ $("hRevC").textContent=`${L.length} question${L.length===1?"":"s"}`;
+ $("hRev").innerHTML=L.length?L.slice(0,hRevN).map(({i,q,p})=>`<article class="rv${p.l?"":" bad"}"><div class="hmeta"><span class="dl d${q[1]}">${DL[q[1]]}</span>${topicLine(q[0])}<span class="tag">· ${p.l?"Right":"Wrong"} last time · ${p.c} of ${p.a} correct</span></div><p class="q">${esc(q[2])}</p><p class="rva"><b>Answer:</b> ${esc(q[3][q[4]])}</p><p class="tag">${esc(q[5])}</p><div class="qbar">${kcBtn(q[0],HKC[i])}<button data-go="${q[0]}">Open this topic</button></div></article>`).join("")+(L.length>hRevN?`<button id="hRevMore">Show ${Math.min(30,L.length-hRevN)} more</button>`:""):`<p class="tag">No answered questions match. Answer some questions, or change Scope, Level or Show.</p>`;
+ const m=$("hRevMore");if(m)m.onclick=()=>{hRevN+=30;renderHRev()}}
+function renderIRev(){const d=$("iRevD");if(!d||!d.open)return;const sc=$("iScope").value,df=+$("iDiff").value,f=$("iRevF").value;
+ const L=IQ.map((q,i)=>({i,q,p:st.ip.q[IID[i]]})).filter(x=>x.p&&x.p.r.length&&inScope(sc,x.q[0])&&(!df||x.q[1]===df)).map(x=>({...x,r:x.p.r[x.p.r.length-1]})).filter(x=>f==="all"||(f==="weak"?x.r<=2:x.r>=3)).sort((a,b)=>(a.r-b.r)||((b.p.d||0)-(a.p.d||0)));
+ $("iRevC").textContent=`${L.length} question${L.length===1?"":"s"}`;
+ $("iRev").innerHTML=L.length?L.slice(0,iRevN).map(({i,q,r,p})=>`<article class="rv${r<=2?" bad":""}"><div class="hmeta"><span class="dl d${q[1]}">${DL[q[1]]}</span>${topicLine(q[0])}<span class="tag">· Your latest rating: ${r} · ${IRL[r]}${p.r.length>1?` (${p.r.length} attempts)`:""}</span></div><p class="q">${esc(q[2])}</p><p class="rva"><b>A strong answer covers:</b></p><ul class="pts">${q[3].map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="qbar"><button data-ik="${i}">Practise again</button>${kcBtn(q[0],IKC[i])}<button data-go="${q[0]}">Open topic</button></div></article>`).join("")+(L.length>iRevN?`<button id="iRevMore">Show ${Math.min(30,L.length-iRevN)} more</button>`:""):`<p class="tag">No practised questions match. Practise some questions, or change Scope, Level or Show.</p>`;
+ const m=$("iRevMore");if(m)m.onclick=()=>{iRevN+=30;renderIRev()}}
+["hScope","hDiff","hRevF"].forEach(id=>$(id).addEventListener("change",()=>{hRevN=30;renderHRev()}));
+["iScope","iDiff","iRevF"].forEach(id=>$(id).addEventListener("change",()=>{iRevN=30;renderIRev()}));
+$("hRevD").addEventListener("toggle",renderHRev);$("iRevD").addEventListener("toggle",renderIRev);
+$("iGo").onclick=()=>iStart(iBuild());
 document.addEventListener("click",e=>{
  const tb=e.target.closest("[data-tab]");if(tb){showTab(tb.dataset.tab);return}
  const hj=e.target.closest("[data-hj]");if(hj){hAnswer(+hj.dataset.hj);return}
