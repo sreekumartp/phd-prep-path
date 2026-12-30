@@ -55,7 +55,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .goal label{display:flex;gap:10px;align-items:center;font-size:14px;color:#5f5468;margin-top:12px;flex-wrap:wrap}
 .goal input{font-size:16px;min-height:44px;border:1px solid #d9cfe0;border-radius:10px;padding:6px 10px;color:#1d1424;background:#fff}
 .path{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:24px}
-.path.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.path.six{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:6px}
+.plbl{margin:20px 0 -14px;font:700 12px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.plbl+.path.six{margin-top:22px}
+@media(max-width:860px){.path.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pl{display:flex;gap:6px;margin:0 0 10px}.pl button{min-height:32px;padding:3px 12px;font-size:13px;border-radius:999px}
 .pl button[aria-pressed="true"]{background:#1d1424;color:#fff;border-color:#1d1424}
 .p6{padding:28px 0 8px}.p6 h2{font-size:26px}
@@ -104,7 +107,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
     <label for="start">Started on <input type="date" id="start"></label>
    </aside>
   </div>
-  <nav class="path" id="path" aria-label="Weeks"></nav>
+  <p class="plbl">12-week plan</p>
+  <nav class="path" id="path" aria-label="12-week plan weeks"></nav>
+  <p class="plbl">6-week plan</p>
+  <nav class="path six" id="path6" aria-label="6-week plan weeks"></nav>
  </div>
 </header>
 <nav class="tabs" aria-label="Sections"><div class="tabw" role="tablist">
@@ -1008,7 +1014,7 @@ const R=k=>st.rung[k]||0;
 const unitQs=u=>Q.filter(q=>q.u===u);
 const learned=i=>W[i].topics.filter((_,j)=>R(i+"-"+j)>=2).length;
 
-function weekNow(){const [y,m,d]=st.start.split("-").map(Number);const s=new Date(y,m-1,d),n=new Date();n.setHours(0,0,0,0);return Math.min(NW_(),Math.max(1,Math.floor((n-s)/864e5/7)+1))}
+function weekNow(cap){const [y,m,d]=st.start.split("-").map(Number);const s=new Date(y,m-1,d),n=new Date();n.setHours(0,0,0,0);return Math.min(cap||NW_(),Math.max(1,Math.floor((n-s)/864e5/7)+1))}
 
 function renderGoal(){
  const wk=weekNow(),done=all.filter(x=>R(x.k)>=2).length;
@@ -1027,11 +1033,10 @@ function renderGoal(){
 }
 
 function renderPath(){
- const wk=weekNow()-1;
- $("path").classList.toggle("six",st.plan===6);
- if(st.plan===6){$("path").innerHTML=P6.map((w,i)=>{const n=w.ks.length,c=[1,2,3,4].map(r=>w.ks.filter(k=>R(k)===r).length);return `<button class="step ${i===wk?"now":""}" data-p6="${i}" aria-label="Plan week ${i+1}: ${esc(w.t)}"><b>${i+1}</b><span>${esc(w.u)}</span><div class="m">${c.map((v,r)=>`<i style="width:${v/n*100}%;background:${RC[r+1]}"></i>`).join("")}</div></button>`}).join("");$("best").textContent=st.best!=null?`Your best score: ${st.best} of 25.`:"";return}
+ const wk=weekNow(12)-1,wk6=weekNow(6)-1;
+ $("path6").innerHTML=P6.map((w,i)=>{const n=w.ks.length,c=[1,2,3,4].map(r=>w.ks.filter(k=>R(k)===r).length);return `<button class="step ${st.plan===6&&i===wk6?"now":""}" data-p6="${i}" aria-label="6-week plan, week ${i+1}: ${esc(w.t)}"><b>Wk ${i+1}</b><span>${esc(w.u)}</span><div class="m">${c.map((v,r)=>`<i style="width:${v/n*100}%;background:${RC[r+1]}"></i>`).join("")}</div></button>`}).join("");
  $("path").innerHTML=W.map((w,i)=>{const n=w.topics.length,c=[1,2,3,4].map(r=>w.topics.filter((_,j)=>R(i+"-"+j)===r).length);
-  return `<button class="step ${i===wk?"now":""}" data-w="${i}" aria-label="Week ${i+1}: ${esc(w.t)}, ${learned(i)} of ${n} at Knowledge or above"><b>${i+1}</b><span>${esc(w.unit)}</span><div class="m">${c.map((v,r)=>`<i style="width:${v/n*100}%;background:${RC[r+1]}"></i>`).join("")}</div></button>`}).join("");
+  return `<button class="step ${st.plan!==6&&i===wk?"now":""}" data-w="${i}" aria-label="Week ${i+1}: ${esc(w.t)}, ${learned(i)} of ${n} at Knowledge or above"><b>${i+1}</b><span>${esc(w.unit)}</span><div class="m">${c.map((v,r)=>`<i style="width:${v/n*100}%;background:${RC[r+1]}"></i>`).join("")}</div></button>`}).join("");
  $("best").textContent=st.best!=null?`Your best score: ${st.best} of 25.`:"";
 }
 
@@ -1090,10 +1095,10 @@ const P6=[
 const P6K=P6.flatMap(w=>w.ks);
 const NW_=()=>st.plan===6?6:12;
 const order=()=>st.plan===6?P6K.map(k=>all.find(x=>x.k===k)):all;
-function renderP6(){const s=$("p6");s.hidden=st.plan!==6;if(st.plan!==6)return;const wk=weekNow();
+function renderP6(){const s=$("p6");const on=st.plan===6||st.p6show;s.hidden=!on;if(!on)return;const wk=weekNow(6);
  $("p6list").innerHTML=P6.map((w,i)=>{const d=w.ks.filter(k=>R(k)>=2).length;return `<article class="p6w${i+1===wk?" now":""}" id="p6w${i}"><div class="p6h"><b>Week ${i+1}</b><span class="tag">${esc(w.u)} · ${d} of ${w.ks.length} at Knowledge</span></div><h3>${esc(w.t)}</h3><p class="tag">${esc(w.n)}</p><div class="p6t">${w.ks.map(k=>{const x=tk(k),r=R(k);return `<button data-go="${k}" title="${esc(x.t)} · ${RL[r]}"><i style="background:${r?RC[r]:"var(--line)"};border-left-color:${UC[W[x.i].u]}">${r?RN[r]:""}</i>${esc(x.t)}</button>`}).join("")}</div></article>`}).join("")}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if(b){st.plan=+b.dataset.plan;save();refresh();return}
- const p=e.target.closest("[data-p6]");if(p){$("p6w"+p.dataset.p6).scrollIntoView({behavior:"smooth",block:"start"})}});
+ const p=e.target.closest("[data-p6]");if(p){if(st.tab&&st.tab!=="path")showTab("path");st.p6show=true;save();renderP6();$("p6w"+p.dataset.p6).scrollIntoView({behavior:"smooth",block:"start"})}});
 
 let sel=null,mode="pre",zoom=1;
 function closure(k,m){const g=m==="pre"?PRE:POST,s=new Set([k]),st=[k];while(st.length){const n=st.pop();(g[n]||[]).forEach(p=>{if(!s.has(p)){s.add(p);st.push(p)}})}return s}
